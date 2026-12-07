@@ -274,8 +274,10 @@ intervention signals for normalization and distribution.
 
 Agent supervisory plane is the Agent assurance capabilities which are used to manage, monitor, and
 regulate autonomous agents on behalf of human operators. It is logically decoupled from the
-agent enforcement plane. Note that agent supervisory plane might include other technical and
-operational pillars such as agent lifecycle management, which are out of the scope of this draft.
+agent enforcement plane.  Every supervisor agent sits inside the enforcement plane of a higher
+supervisory plane, and that the chain must terminate at a human-operated plane. Note that agent
+supervisory plane might include other technical and operational pillars such as agent lifecycle
+management, which are out of the scope of this draft.
 
 
  * Observability:
