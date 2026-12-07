@@ -449,6 +449,56 @@ The observability requirements are organized into the following categories:
      latency including Time to First Token (TTFT) and Time Per Output
      Token (TPOT), task completion rates and Mean Time To Repair (MTTR).
 
+  OBS-11: Behavioral and Performance Drift Detection
+  :  The framework MUST support continuous detection of agent behavioral,
+     reasoning, and performance drift relative to an operator-defined
+     baseline. To enable operators to verify compliance, the observability
+     subsystem MUST expose measurable detection metrics and verifiable
+     pass/fail criteria, including:
+
+     - Measurable Metrics: Operators MUST be able to measure detection
+       latency (time elapsed from the onset of a baseline deviation to
+       alert generation), true positive rate (recall of injected or known
+       drift events), and false positive rate (rate of false drift alerts
+       during steady-state operation) across key indicators such as
+       tool-selection distribution shifts, intent-to-action deviation
+       rates, and reasoning latency (TTFT/TPOT).
+
+     - Verification Criteria (Passing Result): A deployment satisfies this
+       requirement when, under controlled validation tests (such as synthetic
+       policy or context perturbations), the observability mechanism detects
+       baseline deviations within an operator-configured maximum detection
+       latency threshold while meeting minimum precision/recall bounds defined
+       by the operator's assurance policy.
+
+### Observability Verification and Evaluation
+
+  OBS-12: Measurable Verification Criteria for Observability Capabilities
+  :   Every observability capability specified in Section 5.1 MUST be accompanied
+      by operator-verifiable metrics and explicit pass/fail acceptance criteria so
+      that supervision mechanisms can be empirically tested prior to and during
+      production deployment. Specifically:
+
+      - Trajectory Completeness (verifying OBS-1 through OBS-4): Operators MUST
+        be able to measure trajectory capture completeness (ratio of recorded
+        reasoning steps, tool inputs/outputs, and inter-agent messages to actual
+        runtime invocations) and telemetry export latency. A passing result requires
+        zero unrecorded tool executions (100% action capture) and export delivery
+        within the operator-configured observability window.
+
+      - Integrity and Redaction Efficacy (verifying OBS-5 and OBS-6): Operators MUST
+        be able to verify cryptographic tamper-evidence via automated hash-chain
+        validation (passing result: 100% verification success on unaltered logs and
+        deterministic detection of any modified or omitted record) and measure
+        redaction accuracy against test datasets containing sensitive patterns
+        (passing result: zero leakage of restricted credentials or PII without
+        stripping required diagnostic fields).
+
+      - Benchmarking Alignment: Benchmarking methodologies, reference workloads,
+        and standardized test procedures for evaluating these observability metrics
+        SHOULD align with relevant benchmarking frameworks developed in the IETF
+        Benchmarking and Performance Measurement Working Group (BPM).
+
 ## Control Requirements
 
 The control requirements are organized into the following categories:
