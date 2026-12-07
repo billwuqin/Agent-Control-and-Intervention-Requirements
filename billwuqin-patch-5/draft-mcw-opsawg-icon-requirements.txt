@@ -341,12 +341,13 @@ Table of Contents
    Agent supervisory plane is the Agent assurance capabilities which are
    used to manage, monitor, and regulate autonomous agents on behalf of
    human operators.  It is logically decoupled from the agent
-   enforcement plane.  Every supervisor agent sits inside the
-   enforcement plane of a higher supervisory plane, and that the chain
-   must terminate at a human-operated plane.  Note that agent
-   supervisory plane might include other technical and operational
-   pillars such as agent lifecycle management, which are out of the
-   scope of this draft.
+   enforcement plane.  It is possible to support multi-level agent
+   supervisory.  Every supervisor agent sits inside the enforcement
+   plane of a higher supervisory plane, and that the chain must
+   terminate at a human-operated plane with highest precedence
+   authority-precedence.  Note that agent supervisory plane might
+   include other technical and operational pillars such as agent
+   lifecycle management, which are out of the scope of this draft.
 
    *  Observability:  It receives observation streams transmitted from
          downstream agent enforcement plane.  It provides human
@@ -631,12 +632,13 @@ Table of Contents
    MUST be halted until conflicts are resolved or overridden by a human
    supervisor.
 
-   CTL-12: Deterministic Authority Precedence : The framework must
-   enforce a deterministic hierarchy across four control sources: Human
-   Operators (highest precedence), Supervisor Agents, Orchestrators, and
-   Autonomous Agents.  When conflicting instructions are received,
-   higher-precedence sources MUST preempt lower-precedence ones, and
-   lower-precedence sources MUST receive preemption notifications.
+   CTL-12: Deterministic Authority Precedence {#authority-precedence} :
+   The framework must enforce a deterministic hierarchy across four
+   control sources: Human Operators (highest precedence), Supervisor
+   Agents, Orchestrators, and Autonomous Agents.  When conflicting
+   instructions are received, higher-precedence sources MUST preempt
+   lower-precedence ones, and lower-precedence sources MUST receive
+   preemption notifications.
 
    CTL-13: Intent Validation and Alignment : The framework must ensure
    agents validate high-level network intents received from operators or
