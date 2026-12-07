@@ -539,9 +539,9 @@ Table of Contents
       Mean Time To Repair (MTTR).  Where an agent manages AI
       infrastructure or model-serving endpoints, the observability
       framework should also distinguish between metrics characterizing
-      the agent's own inference performance and corresponding service-
-      level metrics (such as serving-stack TTFT and TPOT) collected from
-      the managed environment to assess operational impact.
+      the agent's own inference performance and corresponding Agent
+      operational metrics (such as TTFT and TPOT) collected from the
+      managed environment to assess operational impact.
 
 5.2.  Control Requirements
 
