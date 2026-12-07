@@ -427,7 +427,12 @@ The observability requirements are organized into the following categories:
      distributed components. This ensures that agent reasoning steps,
      tool invocations, and network state changes are associated
      with a globally consistent timestamp baseline across distributed
-     environments.
+     environments. Note that a timestamp is only reliable
+     evidence when the quality of the underlying clock is known. The trajectory
+     record should include clock-quality metadata for each recorded event:
+     - Synchronization state of the clock
+     - Estimated clock offset
+     - Error bound
 
   OBS-9: Telemetry Pipeline Resilience
   :  The observability pipeline must support adaptive backpressure,
