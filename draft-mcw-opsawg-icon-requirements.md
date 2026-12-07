@@ -406,8 +406,8 @@ The observability requirements are organized into the following categories:
      including prompt text, network topology information, Personally
      Identifiable Information (PII), and credentials before telemetry
      data is persisted or exported. The redaction process must be
-     context-aware and must not impede the diagnostic value of the
-     telemetry for authorized operators.
+     context-aware and applied only when disclosing views. It must not
+     impede the diagnostic value of the telemetry for authorized operators.
 
   OBS-7: Accountability
   :  The framework must support immutable audit logging of agent
