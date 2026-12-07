@@ -4,42 +4,45 @@
 <meta charset="utf-8">
 <meta content="Common,Latin" name="scripts">
 <meta content="initial-scale=1.0" name="viewport">
-<title>Architecture and Requirements for Observability, Control and Intervention of Network Management Agents</title>
+<title>Architecture and Requirements for Autonomous Agent Observability, Control and Intervention</title>
 <meta content="Qin Wu" name="author">
 <meta content="Daniele Ceccarelli" name="author">
 <meta content="Luis. M. Contreras" name="author">
 <meta content="Daniel King" name="author">
 <meta content="Giuseppe Fioccola" name="author">
+<meta content="Cheng Zhou" name="author">
 <meta content="
        This document defines architecture and a set of requirements for Observability, Control,
-and Intervention for Network Management Agents. 
+and Intervention for Autonomous Agents. The Autonomous Agents can be any Agents such as Network management
+Agents or Security Agents. 
        It identifies gaps in existing mechanisms and specifies required interaction capabilities
-between Agent supervision systems and network management agents across multi-vendor
+between Agent supervision systems and Autonomous Agents (such as Network Management Agents) across multi-vendor
 environments, specifically observability, control, and runtime intervention. The
-requirements aim to guarantee comprehensive, lifecycle control over AI agents and enable
+requirements aim to guarantee comprehensive, lifecycle control over Autonomous Agents and enable
 observation, constraint, intervention, and correction to ensure network operational
 resilience and continuity. 
     " name="description">
-<meta content="xml2rfc 3.34.1" name="generator">
-<meta content="Network Management Agents" name="keyword">
+<meta content="xml2rfc 3.35.0" name="generator">
+<meta content="Autonomous Agents" name="keyword">
+<meta content="Network Management Agent" name="keyword">
 <meta content="Observability" name="keyword">
 <meta content="Control" name="keyword">
 <meta content="Intervention" name="keyword">
 <meta content="draft-mcw-opsawg-icon-requirements-latest" name="ietf.draft">
 <!-- Generator version information:
-  xml2rfc 3.34.1
-    Python 3.14.8
-    ConfigArgParse 1.8.0
+  xml2rfc 3.35.0
+    Python 3.14.10
+    ConfigArgParse 1.10.2
     google-i18n-address 3.1.1
     intervaltree 3.2.1
     Jinja2 3.1.6
-    lxml 6.1.1
+    lxml 6.2.1
     natsort 8.4.0
-    platformdirs 4.13.4
+    platformdirs 4.14.9
     pycountry 24.6.1
-    PyYAML 6.0.3
-    requests 2.33.1
-    wcwidth 0.9.2
+    PyYAML 6.0.4
+    requests 2.34.2
+    wcwidth 0.9.6
 -->
 <link href="draft-mcw-opsawg-icon-requirements.xml" rel="alternate" type="application/rfc+xml">
 <link href="#copyright" rel="license">
@@ -1040,7 +1043,7 @@ svg {
   & :is([stroke="white"], [stroke^="#fff"]) {
     stroke: var(--background-color);
   }
-  & :is([fill="black"], [fill^="#000"], :not([fill])) {
+  & :is([fill="black"], [fill^="#000"], :not([fill], [fill] *)) {
     fill: var(--text-color);
   }
   & :is([fill="white"], [fill^="#fff"]) {
@@ -1055,11 +1058,11 @@ svg {
 <thead><tr>
 <td class="left">Internet-Draft</td>
 <td class="center">icon requirements</td>
-<td class="right">October 2026</td>
+<td class="right">December 2026</td>
 </tr></thead>
 <tfoot><tr>
 <td class="left">Wu, et al.</td>
-<td class="center">Expires 4 May 2027</td>
+<td class="center">Expires 10 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1072,12 +1075,12 @@ svg {
 <dd class="internet-draft">draft-mcw-opsawg-icon-requirements-latest</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-10-31" class="published">31 October 2026</time>
+<time datetime="2026-12-07" class="published">7 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Informational</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-05-04">4 May 2027</time></dd>
+<dd class="expires"><time datetime="2027-06-10">10 June 2027</time></dd>
 <dt class="label-authors">Authors:</dt>
 <dd class="authors">
 <div class="author">
@@ -1100,18 +1103,23 @@ svg {
       <div class="author-name">G. Fioccola</div>
 <div class="org">Huawei</div>
 </div>
+<div class="author">
+      <div class="author-name">C. Zhou</div>
+<div class="org">CMCC</div>
+</div>
 </dd>
 </dl>
 </div>
-<h1 id="title">Architecture and Requirements for Observability, Control and Intervention of Network Management Agents</h1>
+<h1 id="title">Architecture and Requirements for Autonomous Agent Observability, Control and Intervention</h1>
 <section id="section-abstract">
       <h2 id="abstract"><a href="#abstract" class="selfRef">Abstract</a></h2>
 <p id="section-abstract-1">This document defines architecture and a set of requirements for Observability, Control,
-and Intervention for Network Management Agents.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
+and Intervention for Autonomous Agents. The Autonomous Agents can be any Agents such as Network management
+Agents or Security Agents.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
 <p id="section-abstract-2">It identifies gaps in existing mechanisms and specifies required interaction capabilities
-between Agent supervision systems and network management agents across multi-vendor
+between Agent supervision systems and Autonomous Agents (such as Network Management Agents) across multi-vendor
 environments, specifically observability, control, and runtime intervention. The
-requirements aim to guarantee comprehensive, lifecycle control over AI agents and enable
+requirements aim to guarantee comprehensive, lifecycle control over Autonomous Agents and enable
 observation, constraint, intervention, and correction to ensure network operational
 resilience and continuity.<a href="#section-abstract-2" class="pilcrow">¶</a></p>
 </section>
@@ -1142,7 +1150,7 @@ resilience and continuity.<a href="#section-abstract-2" class="pilcrow">¶</a></
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 4 May 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 10 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -1173,12 +1181,17 @@ resilience and continuity.<a href="#section-abstract-2" class="pilcrow">¶</a></
 <nav class="toc"><ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.1">
             <p id="section-toc.1-1.1.1" class="keepWithNext"><a href="#section-1" class="auto internal xref">1</a>.  <a href="#name-introduction" class="internal xref">Introduction</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.1.2.1">
+                <p id="section-toc.1-1.1.2.1.1" class="keepWithNext"><a href="#section-1.1" class="auto internal xref">1.1</a>.  <a href="#name-observability-control-and-i" class="internal xref">Observability, Control and Intervention Workflow of Autonomous Agents</a></p>
+</li>
+            </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.2">
             <p id="section-toc.1-1.2.1" class="keepWithNext"><a href="#section-2" class="auto internal xref">2</a>.  <a href="#name-conventions-and-definitions" class="internal xref">Conventions and Definitions</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3">
-            <p id="section-toc.1-1.3.1" class="keepWithNext"><a href="#section-3" class="auto internal xref">3</a>.  <a href="#name-existing-mechanisms-for-age" class="internal xref">Existing Mechanisms for Agent Observability, Control, and Intervention</a></p>
+            <p id="section-toc.1-1.3.1"><a href="#section-3" class="auto internal xref">3</a>.  <a href="#name-existing-mechanisms-for-age" class="internal xref">Existing Mechanisms for Agent Observability, Control, and Intervention</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4">
             <p id="section-toc.1-1.4.1"><a href="#section-4" class="auto internal xref">4</a>.  <a href="#name-architectural-framework-for" class="internal xref">Architectural Framework for ICON</a></p>
@@ -1187,7 +1200,7 @@ resilience and continuity.<a href="#section-abstract-2" class="pilcrow">¶</a></
                 <p id="section-toc.1-1.4.2.1.1"><a href="#section-4.1" class="auto internal xref">4.1</a>.  <a href="#name-human-oversight" class="internal xref">Human Oversight</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4.2.2">
-                <p id="section-toc.1-1.4.2.2.1"><a href="#section-4.2" class="auto internal xref">4.2</a>.  <a href="#name-agent-management-plane" class="internal xref">Agent Management Plane</a></p>
+                <p id="section-toc.1-1.4.2.2.1"><a href="#section-4.2" class="auto internal xref">4.2</a>.  <a href="#name-agent-supervisory-plane" class="internal xref">Agent Supervisory Plane</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4.2.3">
                 <p id="section-toc.1-1.4.2.3.1"><a href="#section-4.3" class="auto internal xref">4.3</a>.  <a href="#name-agent-enforcement-plane" class="internal xref">Agent Enforcement Plane</a></p>
@@ -1206,7 +1219,7 @@ resilience and continuity.<a href="#section-abstract-2" class="pilcrow">¶</a></
                 <p id="section-toc.1-1.5.2.1.1"><a href="#section-5.1" class="auto internal xref">5.1</a>.  <a href="#name-observability-requirements" class="internal xref">Observability Requirements</a></p>
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.1.2.1">
-                    <p id="section-toc.1-1.5.2.1.2.1.1"><a href="#section-5.1.1" class="auto internal xref">5.1.1</a>.  <a href="#name-agent-execution-trajectory-" class="internal xref">Agent Execution Trajectory and Decision Logic</a></p>
+                    <p id="section-toc.1-1.5.2.1.2.1.1"><a href="#section-5.1.1" class="auto internal xref">5.1.1</a>.  <a href="#name-execution-trajectory-and-de" class="internal xref">Execution Trajectory and Decision Logic</a></p>
 </li>
                   <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.1.2.2">
                     <p id="section-toc.1-1.5.2.1.2.2.1"><a href="#section-5.1.2" class="auto internal xref">5.1.2</a>.  <a href="#name-data-governance-and-account" class="internal xref">Data Governance and Accountability</a></p>
@@ -1290,7 +1303,7 @@ resilience and continuity.<a href="#section-abstract-2" class="pilcrow">¶</a></
       <h2 id="name-introduction">
 <a href="#section-1" class="section-number selfRef">1. </a><a href="#name-introduction" class="section-name selfRef">Introduction</a>
       </h2>
-<p id="section-1-1">AI agents are increasingly deployed for network management tasks <span>[<a href="#I-D.wmz-nmrg-agent-ndt-arch" class="cite xref">I-D.wmz-nmrg-agent-ndt-arch</a>]</span>
+<p id="section-1-1">Autonomous Agents are increasingly deployed for network management tasks <span>[<a href="#I-D.wmz-nmrg-agent-ndt-arch" class="cite xref">I-D.wmz-nmrg-agent-ndt-arch</a>]</span>
 — including service provisioning and network configuration change, service assurance and automated
 incident diagnosis and resolution. While the introduction of agents significantly improves the
 efficiency for network management, it also inevitably brings challenges such as hallucination
@@ -1303,18 +1316,65 @@ agentic systems produce novel actions or reasoning paths that fall outside prede
 boundaries, it might lead to risks such as unintended configuration changes, policy violations,
 or cascading failures in the network.<a href="#section-1-2" class="pilcrow">¶</a></p>
 <p id="section-1-3">The operational problems, architectural challenges, and technical gaps regarding the observability,
-control, and intervention of autonomous network management agents are thoroughly detailed in
+control, and intervention of autonomous agents are thoroughly detailed in
 <span>[<a href="#I-D.wnd-opsawg-icon-ps" class="cite xref">I-D.wnd-opsawg-icon-ps</a>]</span>.<a href="#section-1-3" class="pilcrow">¶</a></p>
 <p id="section-1-4">This document builds upon those identified gaps to specify a set of essential requirements that
 supervisors need when deploying agents in real networks for agent observability, control, and
 intervention. Furthermore, it also defines an architecure for ICON — Intervention, Control, and
-Observability for Network Management Agents.<a href="#section-1-4" class="pilcrow">¶</a></p>
+Observability for Autonomous Agents.<a href="#section-1-4" class="pilcrow">¶</a></p>
 <p id="section-1-5">This document specifies the architecture and communication requirements between the agent and
 the supervision system. It does not standardize the internal LLM architecture, planning
-algorithms, or training methodologies of the network management agents themselves.<a href="#section-1-5" class="pilcrow">¶</a></p>
+algorithms, or training methodologies of the Autonomous Agents themselves.<a href="#section-1-5" class="pilcrow">¶</a></p>
 <p id="section-1-6">This document does not specify a particular protocol, data model, or implementation API.
 Those topics are orthogonal to the operational requirements defined here, which are
 intended to be solution-neutral.<a href="#section-1-6" class="pilcrow">¶</a></p>
+<div id="observability-control-and-intervention-workflow-of-autonomous-agents">
+<section id="section-1.1">
+        <h3 id="name-observability-control-and-i">
+<a href="#section-1.1" class="section-number selfRef">1.1. </a><a href="#name-observability-control-and-i" class="section-name selfRef">Observability, Control and Intervention Workflow of Autonomous Agents</a>
+        </h3>
+<p id="section-1.1-1">When AIOPS Assistant exchanges the user intent with an untrusted Autonomous Agent
+or an Autonomous Agent (e.g., Network management Agent) with lowest trust score, the Agent Observability process and
+Evaluation process will be intitialized to collect and evaluate Agent behavior information.
+In case of high risk operation or agent deviating from what Agents are expected to do, the
+decision will be escalated to the human. Human operation will use Intervention signal or
+control signal to provide guardrail protection for Agent behavior.<a href="#section-1.1-1" class="pilcrow">¶</a></p>
+<span id="name-sample-workflow"></span><div id="flow">
+<figure id="figure-1">
+          <div class="alignCenter art-text artwork" id="section-1.1-2.1">
+<pre>
+                           +---------------+
+  +------------------+     | Human Operator|
+  |                  |     |               |
+  |  AIOPS Asssitant |     +----+----+-----+
+  |                  |          |    |
+  +--------^---------+      +---V----V-----+
+           |    +-----------|              |
+           |    |  |--------| AI Guardrail |
+           |Control|        +-----^--------+
+           |Signal |              |Report
+   Intent  |    |  |        +--------------+
+  Request  |    | Intervene |   Agent      |
+ /Response |    |  |Signal  | Evaluation   |
+           |    |  |        |   Process    |
+           |    |  |        +-----^--------+
+           |    |  |              |Report
+  +--------V----V--V-+      +-----|-------+
+  |Network Management|      |    Agent    |
+  |     Agent        +------&gt;Observability|
+  +------------------+      |   Process   |
+                            +-------------+
+                   Observability
+                 Signal interface
+
+</pre>
+</div>
+<figcaption><a href="#figure-1" class="selfRef">Figure 1</a>:
+<a href="#name-sample-workflow" class="selfRef">Sample Workflow</a>
+          </figcaption></figure>
+</div>
+</section>
+</div>
 </section>
 </div>
 <div id="conventions-and-definitions">
@@ -1346,7 +1406,7 @@ appear in all capitals, as shown here.<a href="#section-2-1" class="pilcrow">¶<
         <dt id="section-2-5.1">context:</dt>
         <dd style="margin-left: 1.5em" id="section-2-5.2">
           <p id="section-2-5.2.1">The network operational data, interaction history, and situational network parameters
-that allow AI agents to remember the history of a specific interaction over multiple
+that allow Autonomous Agents to remember the history of a specific interaction over multiple
 turns.<a href="#section-2-5.2.1" class="pilcrow">¶</a></p>
 </dd>
       <dd class="break"></dd>
@@ -1364,12 +1424,12 @@ decide to invoke multiple external tools, retrieve vector databases (RAG), or re
 information from the supervisor.<a href="#section-3-1" class="pilcrow">¶</a></p>
 <p id="section-3-2">Existing telemetry mechanisms are excellent for tracking traditional network infrastructure
 or software which are built for deterministic systems. However, as analyzed in <span>[<a href="#I-D.wnd-opsawg-icon-ps" class="cite xref">I-D.wnd-opsawg-icon-ps</a>]</span>,
-they are facing severe limitations when applied to AI agents. For example, existing logging practices
+they are facing severe limitations when applied to Autonomous Agents. For example, existing logging practices
 only record what action was taken, completely missing why it was taken, including the agent's internal
 reasoning provenance and confidence scores. Existing tracing mechanism designed for static and linear
-execution path also cannot capture the complex and dynamic execution trajectories of AI agents.<a href="#section-3-2" class="pilcrow">¶</a></p>
+execution path also cannot capture the complex and dynamic execution trajectories of Autonomous Agents.<a href="#section-3-2" class="pilcrow">¶</a></p>
 <p id="section-3-3">Existing AI guardrails primarily operate at static boundaries, such as input/output validation and
-pre-action checks. These mechanisms are designed to constrain AI agents within predefined operational
+pre-action checks. These mechanisms are designed to constrain Autonomous Agents within predefined operational
 and compliance boundaries, but they assume that all possible violations can be anticipated and encoded
 in static rules. As AI systems increasingly operate in non‑deterministic environments, these static
 measures are proving insufficient as they cannot detect, interrupt, and recover from unanticipated
@@ -1385,53 +1445,42 @@ and intervention defined in <a href="#architecture" class="auto internal xref">S
       <h2 id="name-architectural-framework-for">
 <a href="#section-4" class="section-number selfRef">4. </a><a href="#name-architectural-framework-for" class="section-name selfRef">Architectural Framework for ICON</a>
       </h2>
-<p id="section-4-1">This section describes the reference architecture for ICON. The architecture defined in <a href="#arch" class="auto internal xref">Figure 1</a>
+<p id="section-4-1">This section describes the reference architecture for ICON. The architecture defined in <a href="#arch" class="auto internal xref">Figure 2</a>
 serves as the structural foundation to derive the requirements specified in <a href="#requirements" class="auto internal xref">Section 5</a>.<a href="#section-4-1" class="pilcrow">¶</a></p>
 <span id="name-icon-architecture"></span><div id="arch">
-<figure id="figure-1">
+<figure id="figure-2">
         <div class="alignCenter art-text artwork" id="section-4-2.1">
 <pre>
- +----------------------------------+    +---------------+
- | OSS/Orchestrator Layer           |    |               |
- |+-------------------------------+ |    |Agent Management
- || Agent Enforcement Plane(Agent | | (a)|    Plane      |
- ||  +-------+  +-------+ Fabric) | &lt;----&gt;               |
- ||  |       |  |       |         | |    |               |
- ||  |Agent 1|  |Agent 2| ...     | |    |+-------------+|
- ||  |       |  |       |         | |    ||Observability||
- ||  +---^---+  +---^---+         | |    |+-------------+|
- ||      |          |             | |    |               | +---------+
- ||  +---v- --------------------+ | | (b)|               | |         |
- ||  |Function Modules &amp; Tools  | | &lt;----&gt;               | | Human   |
- ||  +--------------------------+ | |    |               &lt;-&gt;         |
- |+-------------------------------+ |    |+-------------+| |         |
- |                                  |    ||   Control   || |Oversight|
- +----------------------------------+    |+-------------+| |         |
-                                         |               | +---------+
- +----------------------------------+    |               |
- | Network Controller Layer         |    |               |
- |+-------------------------------+ |    |               |
- || Agent Enforcement Plane(Agent | |    |+-------------+|
- ||  +-------+  +-------+ Fabric) | |    || Intervention||
- ||  |       |  |       |         | | (a)|+-------------+|
- ||  |Agent 1|  |Agent 2|...      | &lt;----&gt;               |
- ||  |       |  |       |         | |    |               |
- ||  +---^---+  +---^---+         | |    |               |
- ||      |          |             | |    |               |
- ||  +---v- -------------------+  | |    |               |
- ||  |Function Modules &amp; Tools |  | | (b)|               |
- ||  +-------------------------+  | &lt;----&gt;               |
- |+----------------------------- -+ |    |               |
- |                                  |    |               |
- +--------------+-------------------+    |---------------+
-                |
-                |                   Legend:
- +--------------V------------------+(a)Observability Interface
- |      Network Infrastructure     |(b)Intervention and Control
- +---------------------------------+   Interface
+   +-----------------------------------------------------+
+   |                    Human Oversight                  |
+   +--------------------------^--------------------------+
+                              |
+                              |
+   +--------------------------v--------------------------+
+   |   Agent Supervisory Plane                            |
+   |                                                     |
+   |   +-------------+    +-------+    +------------+    |
+   |   |Observability|    |Control|    |Intervention|    |
+   |   +-------^-----+    +---|---+    +-----^------+    |
+   +-----------|--------------|--------------|-----------+
+      Agent    |         Agent Control       | Agent
+ Observability |           Signals           | Intervention
+  Data Streaming              |              |    Signal
+   +-----------|--------------v--------------V-----------+
+   |  Agent Enforcement Plane                            |
+   |  +-----------+    +-----------+       +-----------+ |
+   |  |           |    |           |       |           | |
+   |  |  Agent 1  &lt;----&gt;  Agent 2  &lt;--...--&gt;  Agent n  | |
+   |  |           |    |           |       |           | |
+   |  +-----^-----+    +-----^-----+       +-----^-----+ |
+   |        |                |                   |       |
+   |  +-----v----------------v-------------------v-----+ |
+   |  |              Function Modules &amp; Tools          | |
+   |  +------------------------------------------------+ |
+   +--------------------------^--------------------------+
 </pre>
 </div>
-<figcaption><a href="#figure-1" class="selfRef">Figure 1</a>:
+<figcaption><a href="#figure-2" class="selfRef">Figure 2</a>:
 <a href="#name-icon-architecture" class="selfRef">ICON Architecture</a>
         </figcaption></figure>
 </div>
@@ -1496,19 +1545,21 @@ high-level intervention commands during crises or anomalies.<a href="#section-4.
         </ul>
 <p id="section-4.1-3">It is worth mentioning that human operators rarely send raw agent control or intervention protocol
 payloads directly. They could use more flexible and human-friendly formatting such as natural
-language which is relayed to the agent management plane to translate into structured control or
+language which is relayed to the agent supervisory plane to translate into structured control or
 intervention signals for normalization and distribution.<a href="#section-4.1-3" class="pilcrow">¶</a></p>
 </section>
 </div>
-<div id="agent-management-plane">
+<div id="agent-supervisory-plane">
 <section id="section-4.2">
-        <h3 id="name-agent-management-plane">
-<a href="#section-4.2" class="section-number selfRef">4.2. </a><a href="#name-agent-management-plane" class="section-name selfRef">Agent Management Plane</a>
+        <h3 id="name-agent-supervisory-plane">
+<a href="#section-4.2" class="section-number selfRef">4.2. </a><a href="#name-agent-supervisory-plane" class="section-name selfRef">Agent Supervisory Plane</a>
         </h3>
-<p id="section-4.2-1">Agent management plane is the Agent assurance capabilities which are used to manage, monitor, and
-regulate autonomous AI agents on behalf of human operators. It is logically decoupled from the
-agent enforcement plane. Note that agent management plane might include other technical and
-operational pillars such as agent lifecycle management, which are out of the scope of this draft.<a href="#section-4.2-1" class="pilcrow">¶</a></p>
+<p id="section-4.2-1">Agent supervisory plane is the Agent assurance capabilities which are used to manage, monitor, and
+regulate autonomous agents on behalf of human operators. It is logically decoupled from the
+agent enforcement plane.  Every supervisor agent sits inside the enforcement plane of a higher
+supervisory plane, and that the chain must terminate at a human-operated plane. Note that agent
+supervisory plane might include other technical and operational pillars such as agent lifecycle
+management, which are out of the scope of this draft.<a href="#section-4.2-1" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-4.2-2.1">
             <span class="break"></span><dl class="dlParallel" id="section-4.2-2.1.1">
@@ -1549,7 +1600,7 @@ intervention.<a href="#section-4.2-2.3.1.2.1" class="pilcrow">¶</a></p>
 </dl>
 </li>
         </ul>
-<p id="section-4.2-3">In practical deployments, the agent management plane may be embedded within network management
+<p id="section-4.2-3">In practical deployments, the agent supervisory plane may be embedded within network management
 systems/OSS, an external Agent supervision or management platform, or even an upper-layer
 supervisor Agent.<a href="#section-4.2-3" class="pilcrow">¶</a></p>
 </section>
@@ -1559,7 +1610,7 @@ supervisor Agent.<a href="#section-4.2-3" class="pilcrow">¶</a></p>
         <h3 id="name-agent-enforcement-plane">
 <a href="#section-4.3" class="section-number selfRef">4.3. </a><a href="#name-agent-enforcement-plane" class="section-name selfRef">Agent Enforcement Plane</a>
         </h3>
-<p id="section-4.3-1">The Agent Enfocement Plane is the runtime environment in which AI agents operate, perform
+<p id="section-4.3-1">The Agent Enfocement Plane is the runtime environment in which Autonomous Agents operate, perform
 reasoning and planning, collaborate with other agents, and invoke capabilities exposed through
 the Function Modules &amp; Tools layer described in <a href="#functions" class="auto internal xref">Section 4.3.1</a>. Through that layer, agents
 obtain network information and translate their reasoning outcomes into operations on the
@@ -1571,21 +1622,21 @@ calls, APIs, knowledge retrieval interfaces, or reusable agent skills exposed th
 Function Modules &amp; Tools layer.<a href="#section-4.3-2" class="pilcrow">¶</a></p>
 <p id="section-4.3-3">During and after task execution, the Agent Enforcement Plane collects execution status,
 operational logs, tool invocation records, and resulting network observations. It provides
-the corresponding agent observability data to the Agent Management Plane for supervision.<a href="#section-4.3-3" class="pilcrow">¶</a></p>
+the corresponding agent observability data to the Agent supervisory Plane for supervision.<a href="#section-4.3-3" class="pilcrow">¶</a></p>
 <p id="section-4.3-4">The Agent Enfocement Plane supports policy enforcement at critical points throughout task
 execution, including before task processing, before tool invocation or network actions,
 and before delivering a final response. It also accepts and applies Agent Control and
-Intervention Signals received from the Agent Management Plane.<a href="#section-4.3-4" class="pilcrow">¶</a></p>
+Intervention Signals received from the Agent supervisory Plane.<a href="#section-4.3-4" class="pilcrow">¶</a></p>
 <div id="functions">
 <section id="section-4.3.1">
           <h4 id="name-function-modules-tools">
 <a href="#section-4.3.1" class="section-number selfRef">4.3.1. </a><a href="#name-function-modules-tools" class="section-name selfRef">Function Modules &amp; Tools</a>
           </h4>
-<p id="section-4.3.1-1">As depicted in <a href="#arch" class="auto internal xref">Figure 1</a>, agents in the Agent Enforcement Plane act on the network
+<p id="section-4.3.1-1">As depicted in <a href="#arch" class="auto internal xref">Figure 2</a>, agents in the Agent Enforcement Plane act on the network
 infrastructure via the Function Modules &amp; Tools layer rather than interacting with
 network devices directly. Agents invoke this layer to translate their reasoning
 decisions into concrete operational actions on the underlying network.<a href="#section-4.3.1-1" class="pilcrow">¶</a></p>
-<p id="section-4.3.1-2">Although represented as a single functional block in <a href="#arch" class="auto internal xref">Figure 1</a>, this layer could
+<p id="section-4.3.1-2">Although represented as a single functional block in <a href="#arch" class="auto internal xref">Figure 2</a>, this layer could
 abstract a richer and heterogeneous set of functions and tools. It may encompass,
 for example, the tool and function-calling interfaces exposed to agents, network
 management protocol adapters and clients (e.g., NETCONF <span>[<a href="#RFC6241" class="cite xref">RFC6241</a>]</span>, RESTCONF
@@ -1594,7 +1645,7 @@ RAG or vector-database lookups), reusable agent skills, and automation scripts.<
 <p id="section-4.3.1-3">The internal composition, interfaces, and orchestration are implementation specific.
 A detailed decomposition of this layer is outside the scope of this document, which
 focuses on the requirements of observability, control, and intervention interactions
-between the Agent Management Plane and the Agent Enforcement Plane. Consequently, this
+between the Agent supervisory Plane and the Agent Enforcement Plane. Consequently, this
 layer is intentionally treated as an abstract entity in this framework.<a href="#section-4.3.1-3" class="pilcrow">¶</a></p>
 </section>
 </div>
@@ -1615,7 +1666,7 @@ layer is intentionally treated as an abstract entity in this framework.<a href="
 <p id="section-5.1-1">The observability requirements are organized into the following categories:<a href="#section-5.1-1" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-5.1-2.1">
-            <p id="section-5.1-2.1.1">Agent Execution Trajectory and Decision Logic (<a href="#obs-trace" class="auto internal xref">Section 5.1.1</a>)<a href="#section-5.1-2.1.1" class="pilcrow">¶</a></p>
+            <p id="section-5.1-2.1.1">Execution Trajectory and Decision Logic (<a href="#obs-trace" class="auto internal xref">Section 5.1.1</a>)<a href="#section-5.1-2.1.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-5.1-2.2">
             <p id="section-5.1-2.2.1">Data Governance, Accountability (<a href="#obs-governance" class="auto internal xref">Section 5.1.2</a>)<a href="#section-5.1-2.2.1" class="pilcrow">¶</a></p>
@@ -1629,8 +1680,8 @@ layer is intentionally treated as an abstract entity in this framework.<a href="
         </ul>
 <div id="obs-trace">
 <section id="section-5.1.1">
-          <h4 id="name-agent-execution-trajectory-">
-<a href="#section-5.1.1" class="section-number selfRef">5.1.1. </a><a href="#name-agent-execution-trajectory-" class="section-name selfRef">Agent Execution Trajectory and Decision Logic</a>
+          <h4 id="name-execution-trajectory-and-de">
+<a href="#section-5.1.1" class="section-number selfRef">5.1.1. </a><a href="#name-execution-trajectory-and-de" class="section-name selfRef">Execution Trajectory and Decision Logic</a>
           </h4>
 <span class="break"></span><dl class="dlParallel" id="section-5.1.1-1">
             <dt id="section-5.1.1-1.1">OBS-1: Step-by-Step CoT and Execution Trajectory Capture</dt>
@@ -1847,6 +1898,12 @@ Token (TPOT), task completion rates and Mean Time To Repair (MTTR).<a href="#sec
       operations as requiring explicit human approval before execution. It
       <span class="bcp14">SHOULD</span> support configurable escalation chains and communication channels
       to route approval requests sequentially to designated personnel.<a href="#section-5.2.2-3" class="pilcrow">¶</a></p>
+<p id="section-5.2.2-4">CTL-9: Progressive Authorization Upgrade and Downgrade
+    : The framework must support a progressive authorization mechanism for
+      Autonomous Agents during the deployment (e.g., from read-only,
+      to restricted write, to autonomous execution), and the ability to
+      downgrade authorization levels during operation based on assessment
+      results.<a href="#section-5.2.2-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="ctl-concurrency">
@@ -1854,27 +1911,27 @@ Token (TPOT), task completion rates and Mean Time To Repair (MTTR).<a href="#sec
           <h4 id="name-policy-precedence-and-concu">
 <a href="#section-5.2.3" class="section-number selfRef">5.2.3. </a><a href="#name-policy-precedence-and-concu" class="section-name selfRef">Policy Precedence and Concurrency Control</a>
           </h4>
-<p id="section-5.2.3-1">CTL-9: Change Attribution and Distributed Locking
+<p id="section-5.2.3-1">CTL-10: Change Attribution and Distributed Locking
     : The framework must support change attribution tracking and distributed
       locking mechanisms for concurrent multi-agent or human-agent operations.
       An agent <span class="bcp14">MUST</span> acquire a lock (containing owner identity, target scope,
       and expiration time) on target resources prior to initiating changes.
       Conflicting requests <span class="bcp14">MUST</span> be queued or rejected with clear conflict
       notifications.<a href="#section-5.2.3-1" class="pilcrow">¶</a></p>
-<p id="section-5.2.3-2">CTL-10: Cross-Domain Policy Conflict Resolution
+<p id="section-5.2.3-2">CTL-11: Cross-Domain Policy Conflict Resolution
       : The framework must implement deterministic cross-domain policy conflict
       resolution. When an action spans multiple policy domains (e.g., routing,
       security, QoS, multi-vendor domains) and generates conflicts, the
       framework <span class="bcp14">MUST</span> resolve them using configurable priority models (e.g.,
       security policies take precedence over routing policies). Actions <span class="bcp14">MUST</span>
       be halted until conflicts are resolved or overridden by a human supervisor.<a href="#section-5.2.3-2" class="pilcrow">¶</a></p>
-<p id="section-5.2.3-3">CTL-11: Deterministic Authority Precedence
+<p id="section-5.2.3-3">CTL-12: Deterministic Authority Precedence
       : The framework must enforce a deterministic hierarchy across four control
       sources: Human Operators (highest precedence), Supervisor Agents,
       Orchestrators, and Autonomous Agents. When conflicting instructions are
       received, higher-precedence sources <span class="bcp14">MUST</span> preempt lower-precedence ones,
       and lower-precedence sources <span class="bcp14">MUST</span> receive preemption notifications.<a href="#section-5.2.3-3" class="pilcrow">¶</a></p>
-<p id="section-5.2.3-4">CTL-12: Intent Validation and Alignment
+<p id="section-5.2.3-4">CTL-13: Intent Validation and Alignment
       : The framework must ensure agents validate high-level network intents
       received from operators or upstream agents before execution. Agents <span class="bcp14">MUST</span>
       verify that generated configuration syntax and semantics strictly align
@@ -1886,25 +1943,25 @@ Token (TPOT), task completion rates and Mean Time To Repair (MTTR).<a href="#sec
           <h4 id="name-agent-control-resilience">
 <a href="#section-5.2.4" class="section-number selfRef">5.2.4. </a><a href="#name-agent-control-resilience" class="section-name selfRef">Agent Control Resilience</a>
           </h4>
-<p id="section-5.2.4-1">CTL-13: Degraded Behavior on Control Plane Unreachability
+<p id="section-5.2.4-1">CTL-14: Degraded Behavior on Control Plane Unreachability
     : The framework must define deterministic degradation behaviors when an
       agent loses connectivity with the ICON control/management plane. Agents
       <span class="bcp14">MUST</span> support at least one configurable fallback mode: (a) Fail-Safe
       (abort active/pending actions and enter read-only state), (b) Fail-Hold
       (complete current action but reject new requests), or (c) Fail-Local
       (continue execution using local cached authorizations).<a href="#section-5.2.4-1" class="pilcrow">¶</a></p>
-<p id="section-5.2.4-2">CTL-14: Management Plane High Availability and Geographic Isolation
+<p id="section-5.2.4-2">CTL-15: Management Plane High Availability and Geographic Isolation
       : The framework must support high availability and geographically isolated
       deployments for ICON management plane components across multiple availability
       zones with automated failover. Active operations <span class="bcp14">MUST</span> be safely recovered
       or re-evaluated by the backup primary control plane without duplicate
       executions or data loss.<a href="#section-5.2.4-2" class="pilcrow">¶</a></p>
-<p id="section-5.2.4-3">CTL-15: Intended vs. Actual State Reconciliation
+<p id="section-5.2.4-3">CTL-16: Intended vs. Actual State Reconciliation
       : The framework must support continuous reconciliation between intended
       network state and actual state derived from telemetry. When state drift
       is detected, agents <span class="bcp14">MUST</span> trigger idempotent automated remediation
       workflows unless explicitly disabled by operators.<a href="#section-5.2.4-3" class="pilcrow">¶</a></p>
-<p id="section-5.2.4-4">CTL-16: Dynamic Boundary Adaptation
+<p id="section-5.2.4-4">CTL-17: Dynamic Boundary Adaptation
       : The framework must support the injection of global coordination policies
       across multi-agent environments and enable dynamic adjustment of
       operational boundaries (e.g., tightening permissions from read-write to
@@ -1941,21 +1998,48 @@ Token (TPOT), task completion rates and Mean Time To Repair (MTTR).<a href="#sec
 <span class="break"></span><dl class="dlParallel" id="section-5.3.1-1">
             <dt id="section-5.3.1-1.1">INT-1: Execution Interruption</dt>
             <dd style="margin-left: 1.5em" id="section-5.3.1-1.2">
-              <p id="section-5.3.1-1.2.1">The supervisor must be able to immediately stop or redirect a running
- agent's runtime execution. The framework must support a temporary
- operational pause that preserves the execution state (e.g., giving
- human operators time to analyze before deciding on further action),
- as well as a hard stop that terminates execution with or without
- instant configuration rollback when an agent is actively causing
- network instability. Emergency intervention operations (e.g.,
- pausing, terminating) must be executed independently of the agent's
- internal LLM reasoning state or responsiveness. I.e., the framework
- <span class="bcp14">MUST</span> support out-of-band emergency pause or kill-switch signals in
- cases where an agent encounters a major failure (e.g., infinite
- reasoning loops, deadlocks) or becomes totally unresponsive.<a href="#section-5.3.1-1.2.1" class="pilcrow">¶</a></p>
+              <p id="section-5.3.1-1.2.1">The supervisor must be able to immediately stop or redirect or isolate or report a running
+ agent's runtime execution.<a href="#section-5.3.1-1.2.1" class="pilcrow">¶</a></p>
 </dd>
           <dd class="break"></dd>
 </dl>
+<ul class="normal">
+<li class="normal" id="section-5.3.1-2.1">
+              <span class="break"></span><dl class="dlParallel" id="section-5.3.1-2.1.1">
+                <dt id="section-5.3.1-2.1.1.1">Pause and Stop</dt>
+                <dd style="margin-left: 1.5em" id="section-5.3.1-2.1.1.2">
+                  <p id="section-5.3.1-2.1.1.2.1">The framework must support a temporary operational pause that preserves the execution
+state (e.g., giving human operators time to analyze before  deciding on further action),
+as well as a hard stop that terminates execution with or without instant configuration
+rollback when an agent is actively causing network instability.<a href="#section-5.3.1-2.1.1.2.1" class="pilcrow">¶</a></p>
+</dd>
+              <dd class="break"></dd>
+</dl>
+</li>
+            <li class="normal" id="section-5.3.1-2.2">
+              <span class="break"></span><dl class="dlParallel" id="section-5.3.1-2.2.1">
+                <dt id="section-5.3.1-2.2.1.1">Emergency Intervention</dt>
+                <dd style="margin-left: 1.5em" id="section-5.3.1-2.2.1.2">
+                  <p id="section-5.3.1-2.2.1.2.1">Emergency intervention operations (e.g., pausing, terminating) must be executed
+independently of the agent's internal LLM reasoning state or responsiveness or
+other agent's runtime execution, i.e., the framework <span class="bcp14">MUST</span> support out-of-band
+emergency pause or kill-switch signals in cases where an agent encounters a major
+failure (e.g., infinite reasoning loops, deadlocks) or becomes totally unresponsive
+without affecting the other agent's runtime execution.<a href="#section-5.3.1-2.2.1.2.1" class="pilcrow">¶</a></p>
+</dd>
+              <dd class="break"></dd>
+</dl>
+</li>
+            <li class="normal" id="section-5.3.1-2.3">
+              <p id="section-5.3.1-2.3.1">Verification and reporting
+：The framework must support explicit acknowledgement and effect reporting for
+intervention commands (e.g., termination, pause, stop), distinguishing between
+"command accepted" and "command applied". The agent enforcement plane must return
+the state of the intervention target before and after the command, the intervention
+result (completed, partially completed, failed, unknown), and the failure reason,
+and should support timeout reporting and retry semantics.<a href="#section-5.3.1-2.3.1" class="pilcrow">¶</a></p>
+</li>
+          </ul>
 </section>
 </div>
 <div id="int-rollback">
@@ -1976,7 +2060,7 @@ Based on the severity and impact of the failure, the rollback granularities
 <ul class="normal">
 <li class="normal" id="section-5.3.2-2.1">
               <span class="break"></span><dl class="dlParallel" id="section-5.3.2-2.1.1">
-                <dt id="section-5.3.2-2.1.1.1">Agent workflow level</dt>
+                <dt id="section-5.3.2-2.1.1.1">Agent Workflow Level</dt>
                 <dd style="margin-left: 1.5em" id="section-5.3.2-2.1.1.2">
                   <p id="section-5.3.2-2.1.1.2.1">Reverts a specific step or a subset of execution steps within the agent's
  execution chain, without canceling the overall task. This is applicable
@@ -1989,7 +2073,7 @@ Based on the severity and impact of the failure, the rollback granularities
 </li>
             <li class="normal" id="section-5.3.2-2.2">
               <span class="break"></span><dl class="dlParallel" id="section-5.3.2-2.2.1">
-                <dt id="section-5.3.2-2.2.1.1">Agent task level</dt>
+                <dt id="section-5.3.2-2.2.1.1">Agent Task Level</dt>
                 <dd style="margin-left: 1.5em" id="section-5.3.2-2.2.1.2">
                   <p id="section-5.3.2-2.2.1.2.1">Reverts an entire task execution, performing a comprehensive rollback of all
  network operations introduced since the initiation of the task. This is used as
@@ -2003,7 +2087,7 @@ Based on the severity and impact of the failure, the rollback granularities
 </li>
             <li class="normal" id="section-5.3.2-2.3">
               <span class="break"></span><dl class="dlParallel" id="section-5.3.2-2.3.1">
-                <dt id="section-5.3.2-2.3.1.1">Agent context level</dt>
+                <dt id="section-5.3.2-2.3.1.1">Agent Context Level</dt>
                 <dd style="margin-left: 1.5em" id="section-5.3.2-2.3.1.2">
                   <p id="section-5.3.2-2.3.1.2.1">Reverts all network operations across multiple related tasks bound by the
  same context. This acts as an ultimate rollback mechanism to reset the entire
@@ -2055,7 +2139,7 @@ any of the following mechanisms:<a href="#section-5.3.4-1.2.1" class="pilcrow">�
 <ul class="normal">
 <li class="normal" id="section-5.3.4-2.1">
               <span class="break"></span><dl class="dlParallel" id="section-5.3.4-2.1.1">
-                <dt id="section-5.3.4-2.1.1.1">Providing clearer intent</dt>
+                <dt id="section-5.3.4-2.1.1.1">Providing Refined Intent</dt>
                 <dd style="margin-left: 1.5em" id="section-5.3.4-2.1.1.2">
                   <p id="section-5.3.4-2.1.1.2.1">Clarifying or refining the high-level intent when the agent misinterprets
  the operational goal.<a href="#section-5.3.4-2.1.1.2.1" class="pilcrow">¶</a></p>
@@ -2065,7 +2149,7 @@ any of the following mechanisms:<a href="#section-5.3.4-1.2.1" class="pilcrow">�
 </li>
             <li class="normal" id="section-5.3.4-2.2">
               <span class="break"></span><dl class="dlParallel" id="section-5.3.4-2.2.1">
-                <dt id="section-5.3.4-2.2.1.1">Injecting additional operational constraints</dt>
+                <dt id="section-5.3.4-2.2.1.1">Injecting Additional Operational Constraints</dt>
                 <dd style="margin-left: 1.5em" id="section-5.3.4-2.2.1.2">
                   <p id="section-5.3.4-2.2.1.2.1">Appending runtime network constraints or specific limits.<a href="#section-5.3.4-2.2.1.2.1" class="pilcrow">¶</a></p>
 </dd>
@@ -2074,7 +2158,7 @@ any of the following mechanisms:<a href="#section-5.3.4-1.2.1" class="pilcrow">�
 </li>
             <li class="normal" id="section-5.3.4-2.3">
               <span class="break"></span><dl class="dlParallel" id="section-5.3.4-2.3.1">
-                <dt id="section-5.3.4-2.3.1.1">Providing missing or correcting network context</dt>
+                <dt id="section-5.3.4-2.3.1.1">Providing Missing or Correcting network context</dt>
                 <dd style="margin-left: 1.5em" id="section-5.3.4-2.3.1.2">
                   <p id="section-5.3.4-2.3.1.2.1">supplying missing, updated or corrected network knowledge, telemetry data,
  or topological information that the agent relied on during its reasoning loop.<a href="#section-5.3.4-2.3.1.2.1" class="pilcrow">¶</a></p>
@@ -2084,7 +2168,7 @@ any of the following mechanisms:<a href="#section-5.3.4-1.2.1" class="pilcrow">�
 </li>
             <li class="normal" id="section-5.3.4-2.4">
               <span class="break"></span><dl class="dlParallel" id="section-5.3.4-2.4.1">
-                <dt id="section-5.3.4-2.4.1.1">Modifying pending actions or planned configuration changes</dt>
+                <dt id="section-5.3.4-2.4.1.1">Modifying Pending Actions or Planned Configuration Changes</dt>
                 <dd style="margin-left: 1.5em" id="section-5.3.4-2.4.1.2">
                   <p id="section-5.3.4-2.4.1.2.1">Adjusting the agent's generating configuration, tool selections, parameters,
  or execution order before they are applied to the network.<a href="#section-5.3.4-2.4.1.2.1" class="pilcrow">¶</a></p>
@@ -2105,7 +2189,7 @@ any of the following mechanisms:<a href="#section-5.3.4-1.2.1" class="pilcrow">�
 <a href="#section-6" class="section-number selfRef">6. </a><a href="#name-security-considerations" class="section-name selfRef">Security Considerations</a>
       </h2>
 <p id="section-6-1">This document defines a set of functional requirements for observability, control,
-and intervention of AI agents in the context of network management.<a href="#section-6-1" class="pilcrow">¶</a></p>
+and intervention of Autonomous Agents in the context of network management.<a href="#section-6-1" class="pilcrow">¶</a></p>
 <p id="section-6-2">The requirements themselves do not introduce additional security vulnerabilities.
 Rather, this document requirements some security safeguards such as access control,
 identity authentication, and integrity guarantees that should be enforced by the
@@ -2133,7 +2217,7 @@ implementation and deployed systems.<a href="#section-6-2" class="pilcrow">¶</a
 <dl class="references">
 <dt id="I-D.wnd-opsawg-icon-ps">[I-D.wnd-opsawg-icon-ps]</dt>
         <dd>
-<span class="refAuthor">Wu, Q.</span>, <span class="refAuthor">Ceccarelli, D.</span>, <span class="refAuthor">Li, Z.</span>, <span class="refAuthor">Contreras, L. M.</span>, and <span class="refAuthor">D. King</span>, <span class="refTitle">"Problem Statement for Observability, Intervention and Control (I&amp;C) in Multi-Agent Autonomous Networks"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-wnd-opsawg-icon-ps-01</span>, <time datetime="2026-10-30" class="refDate">30 October 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-wnd-opsawg-icon-ps-01">https://datatracker.ietf.org/doc/html/draft-wnd-opsawg-icon-ps-01</a>&gt;</span>. </dd>
+<span class="refAuthor">Wu, Q.</span>, <span class="refAuthor">Ceccarelli, D.</span>, <span class="refAuthor">Li, Z.</span>, <span class="refAuthor">Contreras, L. M.</span>, and <span class="refAuthor">D. King</span>, <span class="refTitle">"Problem Statement for Autonomous Agent Observability, Intervention and Control (I&amp;C) in Multi-Agent Autonomous Networks"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-wnd-opsawg-icon-ps-02</span>, <time datetime="2026-11-16" class="refDate">16 November 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-wnd-opsawg-icon-ps-02">https://datatracker.ietf.org/doc/html/draft-wnd-opsawg-icon-ps-02</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC2119">[RFC2119]</dt>
         <dd>
@@ -2180,7 +2264,7 @@ implementation and deployed systems.<a href="#section-6-2" class="pilcrow">¶</a
       </h2>
 <p id="appendix-A-1">The authors of this document would also like to thank Benoit Claise, Swamynathan B, Laurent Ciavaglia,
 Parisa Foroughi, Reza Rokui, Luis M. Contreras, Oscar Gonzalez de Dios, ZhenQiang Li, Cheng Zhou,
-Daniele Ceccarelli, Dan Voyer, Thomas Graf, Alex Huang Feng for review and comments.<a href="#appendix-A-1" class="pilcrow">¶</a></p>
+Daniele Ceccarelli, Dan Voyer, Thomas Graf, Alex Huang Feng, Yuanyuan Yang for review and comments.<a href="#appendix-A-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="contributors">
@@ -2197,23 +2281,19 @@ Daniele Ceccarelli, Dan Voyer, Thomas Graf, Alex Huang Feng for review and comme
 </div>
 </address>
 <address class="vcard">
+        <div dir="auto" class="left"><span class="fn nameRole">Shailesh Prabhu</span></div>
+<div dir="auto" class="left"><span class="org">Nokia</span></div>
+<div class="email">
+<span>Email:</span>
+<a href="mailto:shailesh.prabhu@nokia.com" class="email">shailesh.prabhu@nokia.com</a>
+</div>
+</address>
+<address class="vcard">
         <div dir="auto" class="left"><span class="fn nameRole">Qiufang Ma</span></div>
 <div dir="auto" class="left"><span class="org">Huawei</span></div>
 <div class="email">
 <span>Email:</span>
 <a href="mailto:maqiufang1@huawei.com" class="email">maqiufang1@huawei.com</a>
-</div>
-</address>
-<address class="vcard">
-        <div dir="auto" class="left"><span class="fn nameRole">Yuanyuan Yang</span></div>
-<div dir="auto" class="left"><span class="org">Huawei</span></div>
-<div dir="auto" class="left"><span class="street-address">101 Software Avenue, Yuhua District</span></div>
-<div dir="auto" class="left"><span class="locality">Jiangsu</span></div>
-<div dir="auto" class="left"><span class="postal-code">210012</span></div>
-<div dir="auto" class="left"><span class="country-name">China</span></div>
-<div class="email">
-<span>Email:</span>
-<a href="mailto:yangyuanyuan55@huawei.com" class="email">yangyuanyuan55@huawei.com</a>
 </div>
 </address>
 </section>
@@ -2261,6 +2341,14 @@ Daniele Ceccarelli, Dan Voyer, Thomas Graf, Alex Huang Feng for review and comme
 <div class="email">
 <span>Email:</span>
 <a href="mailto:giuseppe.fioccola@huawei.com" class="email">giuseppe.fioccola@huawei.com</a>
+</div>
+</address>
+<address class="vcard">
+        <div dir="auto" class="left"><span class="fn nameRole">Cheng Zhou</span></div>
+<div dir="auto" class="left"><span class="org">CMCC</span></div>
+<div class="email">
+<span>Email:</span>
+<a href="mailto:zhouchengyjy@chinamobile.com" class="email">zhouchengyjy@chinamobile.com</a>
 </div>
 </address>
 </section>
