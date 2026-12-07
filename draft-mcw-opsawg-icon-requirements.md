@@ -458,7 +458,7 @@ The observability requirements are organized into the following categories:
      Where an agent manages AI infrastructure or model-serving endpoints,
      the observability framework should also distinguish between metrics
      characterizing the agent's own inference performance and corresponding
-     service-level metrics (such as serving-stack TTFT and TPOT) collected
+     Agent operational metrics (such as TTFT and TPOT) collected
      from the managed environment to assess operational impact.
 
 ## Control Requirements
