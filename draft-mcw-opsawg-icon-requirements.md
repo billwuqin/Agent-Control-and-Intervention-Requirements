@@ -618,17 +618,17 @@ INT-1: Execution Interruption
 : Emergency intervention operations (e.g., pausing, terminating) must be executed
   independently of the agent's internal LLM reasoning state or responsiveness or
   other agent's runtime execution, i.e., the framework MUST support out-of-band
-  emergency pause or kill-switch signals in cases where an agent encounters a major
-  failure (e.g., infinite reasoning loops, deadlocks) or becomes totally unresponsive
-  without affecting the other agent's runtime execution.
+  emergency pause or kill-switch signals with bound intervention latency in cases
+  where an agent encounters a major failure (e.g., infinite reasoning loops, deadlocks)
+  or becomes totally unresponsive without affecting the other agent's runtime execution.
 
 * Verification and reporting
 ：The framework must support explicit acknowledgement and effect reporting for
   intervention commands (e.g., termination, pause, stop), distinguishing between
   "command accepted" and "command applied". The agent enforcement plane must return
-  the state of the intervention target before and after the command, the intervention
-  result (completed, partially completed, failed, unknown), and the failure reason,
-  and should support timeout reporting and retry semantics.
+  the state of the intervention target within bound intervention latency before and after
+  the command, the intervention result (completed, partially completed, failed, unknown),
+  and the failure reason, and should support timeout reporting and retry semantics.
 
 ### Post-execution Rollback {#int-rollback}
 
