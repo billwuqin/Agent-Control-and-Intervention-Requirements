@@ -336,8 +336,9 @@ infrastructure via the Function Modules & Tools layer rather than interacting wi
 network devices directly. Agents invoke this layer to translate their reasoning
 decisions into concrete operational actions on the underlying environment.
 In managed AI data center deployments, while the infrastructure operator remains
-accountable for the underlying physical and virtual resources, an agent's operational
-actions may span both the network fabric and the model-serving or accelerator layers.
+accountable for the underlying physical and virtual resources and the actions of
+autonomous agents, an agent's operational actions may span both the network fabric
+and the model-serving or accelerator layers.
 
 Although represented as a single functional block in {{arch}}, this layer could
 abstract a richer and heterogeneous set of functions and tools. It may encompass,
