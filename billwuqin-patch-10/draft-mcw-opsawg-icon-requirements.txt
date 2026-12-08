@@ -5,7 +5,7 @@
 Network Working Group                                              Q. Wu
 Internet-Draft                                                    Huawei
 Intended status: Informational                             D. Ceccarelli
-Expires: 10 June 2027                                              Cisco
+Expires: 11 June 2027                                              Cisco
                                                          L. M. Contreras
                                                               Telefonica
                                                                  D. King
@@ -14,7 +14,7 @@ Expires: 10 June 2027                                              Cisco
                                                                   Huawei
                                                                  C. Zhou
                                                                     CMCC
-                                                         7 December 2026
+                                                         8 December 2026
 
 
    Architecture and Requirements for Autonomous Agent Observability,
@@ -60,7 +60,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 10 June 2027.
+   This Internet-Draft will expire on 11 June 2027.
 
 Copyright Notice
 
@@ -414,9 +414,9 @@ Table of Contents
    this layer to translate their reasoning decisions into concrete
    operational actions on the underlying environment.  In managed AI
    data center deployments, while the infrastructure operator remains
-   accountable for the underlying physical and virtual resources, an
-   agent's operational actions may span both the network fabric and the
-   model-serving or accelerator layers.
+   accountable for the underlying physical and virtual resources and the
+   actions of autonomous agents, an agent's operational actions may span
+   both the network fabric and the model-serving or accelerator layers.
 
    Although represented as a single functional block in Figure 2, this
    layer could abstract a richer and heterogeneous set of functions and
