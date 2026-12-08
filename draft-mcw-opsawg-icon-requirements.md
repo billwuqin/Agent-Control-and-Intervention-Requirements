@@ -334,11 +334,19 @@ Intervention Signals received from the Agent supervisory Plane.
 As depicted in {{arch}}, agents in the Agent Enforcement Plane act on the network
 infrastructure via the Function Modules & Tools layer rather than interacting with
 network devices directly. Agents invoke this layer to translate their reasoning
-decisions into concrete operational actions on the underlying environment.
-In managed AI data center deployments, while the infrastructure operator remains
-accountable for the underlying physical and virtual resources and the actions of
-autonomous agents, an agent's operational actions may span both the network fabric
-and the model-serving or accelerator layers.
+decisions into concrete operational actions on the underlying environment. In
+managed AI data center deployments, accountability and attribution are strictly
+separated: the human infrastructure operator (and their organization) remains
+legally, operationally, and regulatorily accountable for both the physical/virtual
+resources and the outcomes of autonomous agent actions, as deploying an agent is
+an operational decision analogous to deploying traditional automation scripts.
+Conversely, autonomous agents operate as attributable actors under bounded,
+delegated authority. Therefore, the Function Modules & Tools layer and the
+supervisory plane must preserve end-to-end attribution and traceability—recording
+which agent instance, prompt context, and reasoning step triggered each
+operational action across the network fabric and the model-serving or
+accelerator layers—so the accountable operator can debug, contain incidents.
+
 
 Although represented as a single functional block in {{arch}}, this layer could
 abstract a richer and heterogeneous set of functions and tools. It may encompass,
