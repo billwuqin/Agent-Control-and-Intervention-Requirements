@@ -615,13 +615,16 @@ The control requirements are organized into the following categories:
 
 ### Policy Precedence and Concurrency Control {#ctl-concurrency}
 
-   CTL-10: Change Attribution and Distributed Locking
-    : The framework must support change attribution tracking and distributed
-      locking mechanisms for concurrent multi-agent or human-agent operations.
-      An agent MUST acquire a lock (containing owner identity, target scope,
-      and expiration time) on target resources prior to initiating changes.
-      Conflicting requests MUST be queued or rejected with clear conflict
-      notifications.
+   CTL-10: Change Attribution and Concurrency Control
+    :  The framework MUST support change attribution tracking and concurrency
+       control mechanisms to detect and resolve conflicting concurrent operations
+       across multiple agents, automation loops, or human operators acting on
+       shared managed resources. The framework MUST coordinate access to target
+       resources—reusing existing managed-domain concurrency or transaction
+       mechanisms where available, without prescribing a specific locking protocol
+       — and MUST queue, serialize, or reject conflicting requests with clear
+       conflict notifications while respecting domain policies (CTL-11) and
+       authority precedence (CTL-12).
 
    CTL-11: Cross-Domain Policy Conflict Resolution
       : The framework must implement deterministic cross-domain policy conflict
