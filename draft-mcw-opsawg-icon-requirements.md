@@ -613,6 +613,12 @@ The control requirements are organized into the following categories:
       downgrade authorization levels during operation based on assessment
       results.
 
+   CTRL-10: Authority Preservation and Delegation Boundaries
+    :  Agent control mechanisms MUST reuse existing domain authorization policies,
+       preserve resource access constraints, and MUST NOT allow delegated agents
+       or supervisory systems to expand permissions beyond their authorized
+       operational scope.
+
 ### Policy Precedence and Concurrency Control {#ctl-concurrency}
 
    CTL-10: Change Attribution and Distributed Locking
