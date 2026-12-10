@@ -1230,6 +1230,9 @@ resilience and continuity.<a href="#section-abstract-2" class="pilcrow">¶</a></
                   <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.1.2.4">
                     <p id="section-toc.1-1.5.2.1.2.4.1"><a href="#section-5.1.4" class="auto internal xref">5.1.4</a>.  <a href="#name-agent-metrics-collection" class="internal xref">Agent Metrics Collection</a></p>
 </li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.1.2.5">
+                    <p id="section-toc.1-1.5.2.1.2.5.1"><a href="#section-5.1.5" class="auto internal xref">5.1.5</a>.  <a href="#name-observability-verification-" class="internal xref">Observability Verification and Evaluation</a></p>
+</li>
                 </ul>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.2">
@@ -1815,6 +1818,76 @@ not limited to failed tool/API invocation rates, action execution
 latency, configuration rollback rates, token consumption, reasoning
 latency including Time to First Token (TTFT) and Time Per Output
 Token (TPOT), task completion rates and Mean Time To Repair (MTTR).<a href="#section-5.1.4-1.2.1" class="pilcrow">¶</a></p>
+</dd>
+            <dd class="break"></dd>
+<dt id="section-5.1.4-1.3">OBS-11: Behavioral and Performance Drift Detection</dt>
+            <dd style="margin-left: 1.5em" id="section-5.1.4-1.4">
+              <p id="section-5.1.4-1.4.1">The framework <span class="bcp14">MUST</span> support continuous detection of agent behavioral,
+reasoning, and performance drift relative to an operator-defined
+baseline. To enable operators to verify compliance, the observability
+subsystem <span class="bcp14">MUST</span> expose measurable detection metrics and verifiable
+pass/fail criteria, including:<a href="#section-5.1.4-1.4.1" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-5.1.4-1.4.2.1">
+                  <p id="section-5.1.4-1.4.2.1.1">Measurable Metrics: Operators <span class="bcp14">MUST</span> be able to measure detection
+latency (time elapsed from the onset of a baseline deviation to
+alert generation), true positive rate (recall of injected or known
+drift events), and false positive rate (rate of false drift alerts
+during steady-state operation) across key indicators such as
+tool-selection distribution shifts, intent-to-action deviation
+rates, and reasoning latency (TTFT/TPOT).<a href="#section-5.1.4-1.4.2.1.1" class="pilcrow">¶</a></p>
+</li>
+                <li class="normal" id="section-5.1.4-1.4.2.2">
+                  <p id="section-5.1.4-1.4.2.2.1">Verification Criteria (Passing Result): A deployment satisfies this
+requirement when, under controlled validation tests (such as synthetic
+policy or context perturbations), the observability mechanism detects
+baseline deviations within an operator-configured maximum detection
+latency threshold while meeting minimum precision/recall bounds defined
+by the operator's assurance policy.<a href="#section-5.1.4-1.4.2.2.1" class="pilcrow">¶</a></p>
+</li>
+              </ul>
+</dd>
+          <dd class="break"></dd>
+</dl>
+</section>
+</div>
+<div id="observability-verification-and-evaluation">
+<section id="section-5.1.5">
+          <h4 id="name-observability-verification-">
+<a href="#section-5.1.5" class="section-number selfRef">5.1.5. </a><a href="#name-observability-verification-" class="section-name selfRef">Observability Verification and Evaluation</a>
+          </h4>
+<span class="break"></span><dl class="dlParallel" id="section-5.1.5-1">
+            <dt id="section-5.1.5-1.1">OBS-12: Measurable Verification Criteria for Observability Capabilities</dt>
+            <dd style="margin-left: 1.5em" id="section-5.1.5-1.2">
+              <p id="section-5.1.5-1.2.1">Every observability capability specified in Section 5.1 <span class="bcp14">MUST</span> be accompanied
+by operator-verifiable metrics and explicit pass/fail acceptance criteria so
+that supervision mechanisms can be empirically tested prior to and during
+production deployment. Specifically:<a href="#section-5.1.5-1.2.1" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-5.1.5-1.2.2.1">
+                  <p id="section-5.1.5-1.2.2.1.1">Trajectory Completeness (verifying OBS-1 through OBS-4): Operators <span class="bcp14">MUST</span>
+be able to measure trajectory capture completeness (ratio of recorded
+reasoning steps, tool inputs/outputs, and inter-agent messages to actual
+runtime invocations) and telemetry export latency. A passing result requires
+zero unrecorded tool executions (100% action capture) and export delivery
+within the operator-configured observability window.<a href="#section-5.1.5-1.2.2.1.1" class="pilcrow">¶</a></p>
+</li>
+                <li class="normal" id="section-5.1.5-1.2.2.2">
+                  <p id="section-5.1.5-1.2.2.2.1">Integrity and Redaction Efficacy (verifying OBS-5 and OBS-6): Operators <span class="bcp14">MUST</span>
+be able to verify cryptographic tamper-evidence via automated hash-chain
+validation (passing result: 100% verification success on unaltered logs and
+deterministic detection of any modified or omitted record) and measure
+redaction accuracy against test datasets containing sensitive patterns
+(passing result: zero leakage of restricted credentials or PII without
+stripping required diagnostic fields).<a href="#section-5.1.5-1.2.2.2.1" class="pilcrow">¶</a></p>
+</li>
+                <li class="normal" id="section-5.1.5-1.2.2.3">
+                  <p id="section-5.1.5-1.2.2.3.1">Benchmarking Alignment: Benchmarking methodologies, reference workloads,
+and standardized test procedures for evaluating these observability metrics
+<span class="bcp14">SHOULD</span> align with relevant benchmarking frameworks developed in the IETF
+Benchmarking and Performance Measurement Working Group (BPM).<a href="#section-5.1.5-1.2.2.3.1" class="pilcrow">¶</a></p>
+</li>
+              </ul>
 </dd>
           <dd class="break"></dd>
 </dl>
