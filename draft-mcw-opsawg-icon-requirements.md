@@ -385,11 +385,13 @@ The observability requirements are organized into the following categories:
   :  The framework must support visibility into complete agent
      execution trajectories, including reasoning CoT, actions planning,
      executed steps, and network observations.  In a network change
-     scenario, e.g., it must include capturing the specific mapping
-     from the agents' reasoning chain and action planning to the
-     generated network configuration diffs (e.g., CLI changes, Yang patches)
-     and the subsequent network state observations, enabling end-to-end
-     traceability from thinking to network effect.
+     scenario, e.g., it must include capturing the specific mapping from
+     the agents' reasoning chain and action planning to the generated
+     network configuration diffs (e.g., CLI changes, Yang patches)
+     and the subsequent network state observations including baseline
+     (pre-change) and post-change states tied to the affected network
+     resources, enabling end-to-end traceability from thinking to network
+     effect.
 
   OBS-2: Reasoning and Knowledge Provenance
   :  The framework must support visibility into reasoning provenance,
@@ -403,7 +405,8 @@ The observability requirements are organized into the following categories:
   OBS-3: Tool Invocation Capture
   :  The framework must capture the complete input/output of
      all tools (Skills, APIs, CLIs, scripts) invoked by the agent, including
-     tool selection logic and parameter bindings, and execution results.
+     tool selection logic and parameter bindings, and execution results (distinct
+     from downstream network and service outcomes captured under OBS-5).
 
   OBS-4: Human-on-the-Loop and Multi-Agent Delegation
   :  It must capture human expert interventions (e.g., kill switch, pause, rollback),
@@ -411,15 +414,27 @@ The observability requirements are organized into the following categories:
      In case of multi-agent collaboration, the framework must track inter-agent
      communication messages, task delegation paths, anddynamic collaboration.
 
+ OSB-5: Network-Aware Outcome Correlation (Optional)
+ :  Agent execution traces and tool invocation results alone do not establish whether
+    an operation achieved its intended network or service objective. While operators
+    typically rely on existing network assurance and telemetry mechanisms to verify
+    operational success, an agent observability interface MAY additionally correlate
+    and expose agent actions alongside affected network resources (e.g.,network topology,
+    devices, interfaces), operational intent, relevant network-state changes, and
+    observed service outcomes (e.g.,Post-change service health, SLA/KPI metrics). When
+    supported, this correlation SHOULD distinguish between successful agent execution
+    (e.g., a successful API call) and successful network operation (e.g., service recovery
+    or SLA compliance).
+
 ###  Data Governance and Accountability {#obs-governance}
 
-  OBS-5: Telemetry Integrity and Completeness Protection
+  OBS-6: Telemetry Integrity and Completeness Protection
   :  The framework must support tamper-evident mechanisms (e.g.,
      cryptographic hashing) to prevent unauthorized alteration or omission
      of execution trajectories.
      This ensures the integrity and completeness of observability data.
 
-  OBS-6: Privacy Protection
+  OBS-7: Privacy Protection
   :  The framework must apply dynamic redaction to sensitive data,
      including prompt text, network topology information, Personally
      Identifiable Information (PII), and credentials before telemetry
@@ -427,7 +442,7 @@ The observability requirements are organized into the following categories:
      context-aware and applied only when disclosing views. It must not
      impede the diagnostic value of the telemetry for authorized operators.
 
-  OBS-7: Accountability
+  OBS-8: Accountability
   :  The framework must support immutable audit logging of agent
      execution, enabling attribution of network outcomes (e.g., service
      degradation, configuration drift, new alarms) to specific intent
@@ -439,7 +454,7 @@ The observability requirements are organized into the following categories:
 
 ###  Observability Infrastructure Requirements {#obs-infrastructure}
 
-  OBS-8: Authoritative Clock Synchronization & Event Ordering
+  OBS-9: Authoritative Clock Synchronization & Event Ordering
   :  The framework must provide an authoritative clock source and a
      causal event-ordering model (Event-Ordering Model) across all
      distributed components. This ensures that agent reasoning steps,
@@ -452,7 +467,7 @@ The observability requirements are organized into the following categories:
      - Estimated clock offset
      - Error bound
 
-  OBS-9: Telemetry Pipeline Resilience
+  OBS-10: Telemetry Pipeline Resilience
   :  The observability pipeline must support adaptive backpressure,
      dynamic sampling, and retention policies to prevent
      telemetry storms from overwhelming collectors caused by, e.g.,
@@ -464,7 +479,7 @@ The observability requirements are organized into the following categories:
 
 ###  Agent Metrics Collection {#obs-metrics}
 
-  OBS-10: Operational Health, Resource, and Efficiency Metrics
+  OBS-11: Operational Health, Resource, and Efficiency Metrics
   :  The framework must support the collection of metrics characterizing
      agent operational health, cost, and efficiency. This includes, but is
      not limited to failed tool/API invocation rates, action execution
@@ -477,7 +492,7 @@ The observability requirements are organized into the following categories:
      Agent operational metrics (such as TTFT and TPOT) collected
      from the managed environment to assess operational impact.
 
-  OBS-11: Behavioral and Performance Drift Detection
+  OBS-12: Behavioral and Performance Drift Detection
   :  The framework MUST support continuous detection of agent behavioral,
      reasoning, and performance drift relative to an operator-defined
      baseline. To enable operators to verify compliance, the observability
@@ -501,7 +516,7 @@ The observability requirements are organized into the following categories:
 
 ### Observability Verification and Evaluation
 
-  OBS-12: Measurable Verification Criteria for Observability Capabilities
+  OBS-13: Measurable Verification Criteria for Observability Capabilities
   :   Every observability capability specified in Section 5.1 MUST be accompanied
       by operator-verifiable metrics and explicit pass/fail acceptance criteria so
       that supervision mechanisms can be empirically tested prior to and during
