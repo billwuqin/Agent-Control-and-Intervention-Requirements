@@ -610,8 +610,8 @@ The control requirements are organized into the following categories:
     : The framework must support a progressive authorization mechanism for
       Autonomous Agents during the deployment (e.g., from read-only,
       to restricted write, to autonomous execution), and the ability to
-      downgrade authorization levels during operation based on assessment
-      results.
+      immediately downgrade or or revoke operational authority during execution
+      based on assessment results or policy triggers.
 
    CTRL-10: Authority Preservation and Delegation Boundaries
     :  Agent control mechanisms MUST reuse existing domain authorization policies,
