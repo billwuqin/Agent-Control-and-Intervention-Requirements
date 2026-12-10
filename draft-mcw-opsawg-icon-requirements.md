@@ -462,6 +462,16 @@ The observability requirements are organized into the following categories:
      detect data loss, transmission latency, or connectivity
      disruptions at telemetry collectors in real time.
 
+  OBS-10: Integration with Existing Network Telemetry Infrastructure 
+  :  ICON MUST NOT require a separate or duplicate network observability
+     infrastructure where existing network management and telemetry mechanisms
+     (e.g., YANG-Push, BMP, IPFIX, syslog, and alarm management systems) can be
+     reused. Instead, agent observability mechanisms SHOULD expose standardized
+     correlation identifiers (such as execution IDs, timestamps, and target
+     resource identifiers) to support correlation with existing network events,
+     alarms, performance measurements, topology, and configuration state, including
+     external outcome verification.
+
 ###  Agent Metrics Collection {#obs-metrics}
 
   OBS-10: Operational Health, Resource, and Efficiency Metrics
@@ -498,6 +508,14 @@ The observability requirements are organized into the following categories:
        baseline deviations within an operator-configured maximum detection
        latency threshold while meeting minimum precision/recall bounds defined
        by the operator's assurance policy.
+
+  OBS-12: Operational Outcome Metrics
+  :  In addition to tracking internal agent execution and model performance
+     (e.g., reasoning latency, token consumption, and tool invocation success
+     rates), agent metrics SHOULD capture operational task outcomes—such as
+     intent fulfillment rate, rollback/intervention frequency, and post-action
+     verification status—derived from correlation with existing network
+     assurance mechanisms.
 
 ### Observability Verification and Evaluation
 
