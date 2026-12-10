@@ -237,6 +237,12 @@ serves as the structural foundation to derive the requirements specified in {{re
 ~~~~
 {: #arch title="ICON Architecture" artwork-align="center"}
 
+The Agent Supervision Plane and Agent Enforcement Plane represent logical functional roles
+rather than a requirement for a centralized platform. In multi-domain environments, autonomous
+agents may operate inside independently administered domain controllers that retain authoritative
+network context and local execution control, while exposing standardized ICON interfaces for
+federated, cross-domain supervision.
+
 ## Human Oversight
 
 Human oversight represents the top-level authority of the agent management. It provides the
@@ -646,7 +652,7 @@ The control requirements are organized into the following categories:
 
 ### Agent Control Resilience {#ctl-resilience}
 
- CTL-14: Degraded Behavior on Control Plane Unreachability
+   CTL-14: Degraded Behavior on Control Plane Unreachability
     : The framework must define deterministic degradation behaviors when an
       agent loses connectivity with the ICON control/management plane. Agents
       MUST support at least one configurable fallback mode: (a) Fail-Safe
@@ -672,6 +678,14 @@ The control requirements are organized into the following categories:
       across multi-agent environments and enable dynamic adjustment of
       operational boundaries (e.g., tightening permissions from read-write to
       read-only) based on real-time network operational health and threat levels.
+
+   CTL-18: Federated Multi-Domain Supervision
+      :  ICON MUST support interoperable supervision across independently administered
+      network domains without requiring a centralized supervisory platform or a common
+      agent runtime. Local domain controllers MUST retain authoritative network context
+      and domain-level operational authority while adhering to deterministic
+      degraded-mode behaviors (CTL-14) if cross-domain supervisory connectivity is
+      interrupted.
 
 ## Intervention Requirements
 
