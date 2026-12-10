@@ -80,19 +80,22 @@ resilience and continuity.
 
 # Introduction
 
-Autonomous Agents are increasingly deployed for network management tasks {{?I-D.wmz-nmrg-agent-ndt-arch}}
+Autonomous Agents are increasingly deployed for AI driven network operation {{?I-D.wmz-nmrg-agent-ndt-arch}}
 — including service provisioning and network configuration change, service assurance and automated
-incident diagnosis and resolution. While the introduction of agents significantly improves the
-efficiency for network management, it also inevitably brings challenges such as hallucination
-and execution unreliability.
+incident diagnosis and resolution. In high-scale AI data center environments, for example, agents already
+execute fault diagnosis and remediation at machine speed across both the underlying network fabric and the
+model-serving stack. While the introduction of autonomous agents significantly improves the
+efficiency for network management, it also inevitably brings challenges such as hallucination and execution
+unreliability.
 
 Existing mechanisms for agent assurance typically rely on static guardrails (e.g., input/output
-validation, operation allowlists/blocklists, pre-action approval), while assuming that all agent
-failure modes can be predefined. Unlike deterministic software systems, however, LLM-based agents
+validation, operation allowlists/blocklists, pre-action approval), while assuming that all autonomous
+software agent failure modes can be predefined. Unlike deterministic software systems, however, LLM-based agents
 exhibit emergent behaviors that cannot be fully anticipated or encoded in static rules. When
 agentic systems produce novel actions or reasoning paths that fall outside predefined static
 boundaries, it might lead to risks such as unintended configuration changes, policy violations,
-or cascading failures in the network.
+or cascading failures in the network — for instance, an erroneous remediation action in an AI data
+center that degrades or disrupts thousands of interconnected accelerators simultaneously.
 
 The operational problems, architectural challenges, and technical gaps regarding the observability,
 control, and intervention of autonomous agents are thoroughly detailed in
@@ -309,8 +312,8 @@ supervisor Agent.
 The Agent Enfocement Plane is the runtime environment in which Autonomous Agents operate, perform
 reasoning and planning, collaborate with other agents, and invoke capabilities exposed through
 the Function Modules & Tools layer described in {{functions}}. Through that layer, agents
-obtain network information and translate their reasoning outcomes into operations on the
-network infrastructure.
+obtain operational telemetry and translate their reasoning outcomes into operations on the
+managed infrastructure.
 
 The Agent Enforcement Plane receives high-level intents originating from network operators or
 upstream agents and executes the corresponding tasks step by step. An agent may delegate
@@ -333,13 +336,26 @@ Intervention Signals received from the Agent supervisory Plane.
 As depicted in {{arch}}, agents in the Agent Enforcement Plane act on the network
 infrastructure via the Function Modules & Tools layer rather than interacting with
 network devices directly. Agents invoke this layer to translate their reasoning
-decisions into concrete operational actions on the underlying network.
+decisions into concrete operational actions on the underlying environment. In
+managed AI data center deployments, accountability and attribution are strictly
+separated: the human infrastructure operator (and their organization) remains
+legally, operationally, and regulatorily accountable for both the physical/virtual
+resources and the outcomes of autonomous agent actions, as deploying an agent is
+an operational decision analogous to deploying traditional automation scripts.
+Conversely, autonomous agents operate as attributable actors under bounded,
+delegated authority. Therefore, the Function Modules & Tools layer and the
+supervisory plane must preserve end-to-end attribution and traceability—recording
+which agent instance, prompt context, and reasoning step triggered each
+operational action across the network fabric and the model-serving or
+accelerator layers—so the accountable operator can debug, contain incidents.
+
 
 Although represented as a single functional block in {{arch}}, this layer could
 abstract a richer and heterogeneous set of functions and tools. It may encompass,
 for example, the tool and function-calling interfaces exposed to agents, network
 management protocol adapters and clients (e.g., NETCONF {{?RFC6241}}, RESTCONF
-{{?RFC8040}}), API gateways, retrieval and knowledge access components (e.g.,
+{{?RFC8040}}), infrastructure and model-serving orchestration APIs, API gateways,
+retrieval and knowledge access components (e.g.,
 RAG or vector-database lookups), reusable agent skills, and automation scripts.
 
 The internal composition, interfaces, and orchestration are implementation specific.
@@ -452,9 +468,14 @@ The observability requirements are organized into the following categories:
   :  The framework must support the collection of metrics characterizing
      agent operational health, cost, and efficiency. This includes, but is
      not limited to failed tool/API invocation rates, action execution
-     latency, configuration rollback rates, token consumption, reasoning
-     latency including Time to First Token (TTFT) and Time Per Output
+     latency, configuration rollback rates, token consumption, Agent
+     reasoning latency including Time to First Token (TTFT) and Time Per Output
      Token (TPOT), task completion rates and Mean Time To Repair (MTTR).
+     Where an agent manages AI infrastructure or model-serving endpoints,
+     the observability framework should also distinguish between metrics
+     characterizing the agent's own inference performance and corresponding
+     Agent operational metrics (such as TTFT and TPOT) collected
+     from the managed environment to assess operational impact.
 
   OBS-11: Behavioral and Performance Drift Detection
   :  The framework MUST support continuous detection of agent behavioral,
@@ -531,18 +552,23 @@ The control requirements are organized into the following categories:
    CTL-2: Maximum Blast Radius Limits
       : The framework must enforce a configurable maximum blast radius for
       each agent action, restricting potential impact across device counts,
-      link counts, service impact, customer scope, and traffic volume. The
-      agent must evaluate the blast radius before execution and abort any
-      action exceeding configured thresholds unless explicitly overridden by
-      a human operator.
+      link counts, compute or accelerator nodes,service impact, customer
+      scope, and traffic volume. For example, in AI data center operations,
+      blast radius limits prevent an automated fault-remediation action
+      from simultaneously disrupting or draining thousands of interconnected
+      GPU/accelerator nodes. The agent must evaluate the blast radius before
+      execution and abort any action exceeding configured thresholds unless
+      explicitly overridden by a human operator.
 
    CTL-3: Rate Limiting and Concurrency Control
       : The framework must enforce rate limits and concurrency controls on
-      agent actions to prevent automation storms from overwhelming network
-      devices or the management plane. Agents must comply with per-device,
-      per-operator, and global rate limits, as well as maximum concurrent
-      task thresholds. Exceeded actions must be queued or rejected with
-      explicit feedback.
+      agent actions to prevent automation storms from overwhelming managed
+      infrastructure or the management plane — such as machine-speed remediation
+      loops issuing rapid, cascading configuration or workload-drain changes
+      across a high-density fabric and serving cluster. Agents must comply
+      with per-device, per endpoint, per-operator, and global rate limits,
+      as well as maximum concurrent task thresholds. Exceeded actions must be
+      queued or rejected with explicit feedback.
 
    CTL-4: Action Cancellation Semantics
     : The framework must define and support explicit cancellation semantics
