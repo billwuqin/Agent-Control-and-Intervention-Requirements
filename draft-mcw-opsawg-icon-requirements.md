@@ -462,7 +462,7 @@ The observability requirements are organized into the following categories:
      detect data loss, transmission latency, or connectivity
      disruptions at telemetry collectors in real time.
 
-  OBS-10: Integration with Existing Network Telemetry Infrastructure 
+  OBS-10: Integration with Existing Network Telemetry Infrastructure
   :  ICON MUST NOT require a separate or duplicate network observability
      infrastructure where existing network management and telemetry mechanisms
      (e.g., YANG-Push, BMP, IPFIX, syslog, and alarm management systems) can be
