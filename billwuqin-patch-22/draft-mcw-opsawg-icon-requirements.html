@@ -1798,6 +1798,12 @@ associated with a globally consistent timestamp baseline. ICON <span class="bcp1
 existing network time-synchronization mechanisms — such as PTP
 <span>[<a href="#IEEE-1588" class="cite xref">IEEE-1588</a>]</span>, or NTP <span>[<a href="#RFC5905" class="cite xref">RFC5905</a>]</span> where PTP is unavailable — and
 identify the clock domain to which each timestamp belongs.<a href="#section-5.1.3-1.2.1" class="pilcrow">¶</a></p>
+<p id="section-5.1.3-1.2.2">Where the supervised agent holds administrative authority over the
+synchronization plane that stamps its own trajectory records (e.g.,
+managing PTP grandmaster selection or failover), existing
+synchronization-plane metadata (synchronization state, estimated
+offset, and error bound) <span class="bcp14">SHOULD</span> be observed independently of the
+supervised agent and carried alongside the timestamp and clock domain.<a href="#section-5.1.3-1.2.2" class="pilcrow">¶</a></p>
 </dd>
             <dd class="break"></dd>
 <dt id="section-5.1.3-1.3">OBS-9: Telemetry Pipeline Resilience</dt>
