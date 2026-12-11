@@ -696,7 +696,6 @@ INT-1: Execution Interruption
     state (e.g., giving human operators time to analyze before  deciding on further action),
     as well as a hard stop that terminates execution with or without instant configuration
     rollback when an agent is actively causing network instability.
-  
   * Emergency Intervention
   : Emergency intervention operations (e.g., pausing, terminating) must be executed
     independently of the agent's internal LLM reasoning state or responsiveness or
