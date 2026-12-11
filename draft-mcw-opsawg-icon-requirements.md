@@ -413,11 +413,17 @@ The observability requirements are organized into the following categories:
 
 ###  Data Governance and Accountability {#obs-governance}
 
-  OBS-5: Telemetry Integrity and Completeness Protection
-  :  The framework must support tamper-evident mechanisms (e.g.,
-     cryptographic hashing) to prevent unauthorized alteration or omission
-     of execution trajectories.
-     This ensures the integrity and completeness of observability data.
+  OBS-5: Tamper-Proof Logging and Lossless Evidence Emission
+  :  The framework MUST record all agent actions, reasoning steps, and intervention
+     signals in tamper-proof, immutable audit logs so that agents cannot alter or
+     erase their operational history. For network-impacting or state-modifying
+     operations, the observability interface MUST NOT apply destructive sampling or
+     truncation that discards decision evidence, and MUST emit structured, human-readable
+     records enabling supervisors to inspect and evaluate agent behavior. Post-hoc
+     archival retention schedules, cryptographic completeness attestation, and
+     third-party audit verification of these records are out of scope for ICON
+     and are addressed by dedicated auditing frameworks such as
+     {{?I-D.kuehlewind-audit-architecture}}.
 
   OBS-6: Privacy Protection
   :  The framework must apply dynamic redaction to sensitive data,
