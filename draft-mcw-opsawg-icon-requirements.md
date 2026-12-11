@@ -730,31 +730,33 @@ INT-2: Rollback and Recovery
 
  * Agent Task Level
  : Reverts an entire task execution, performing a comprehensive rollback of all
- network operations introduced since the initiation of the task. This is used as
- an emergency mechanism for severe failures where the agent's entire execution is
- failed. For example, when an agent fails to provision a network service, the
- supervisor triggers a full task rollback to wipe out the entire provisioning
- attempts across all affected nodes.
+   network operations introduced since the initiation of the task. This is used as
+   an emergency mechanism for severe failures where the agent's entire execution is
+   failed. For example, when an agent fails to provision a network service, the
+   supervisor triggers a full task rollback to wipe out the entire provisioning
+   attempts across all affected nodes.
 
  * Agent Context Level
  : Reverts all network operations across multiple related tasks bound by the
- same context. This acts as an ultimate rollback mechanism to reset the entire
- multi-turn interaction or back to its original historical baseline. For example,
- during a multi-turn network troubleshooting conversation, an agent executes three
- tasks under the same context to mitigate an anomaly. If supervisor realizes the
- entire investigation pathway was flawed, they may select context level rollback
- to comprehensively wipe out all configuration changes made across all three tasks
- in this specific context.
+   same context. This acts as an ultimate rollback mechanism to reset the entire
+   multi-turn interaction or back to its original historical baseline. For example,
+   during a multi-turn network troubleshooting conversation, an agent executes three
+   tasks under the same context to mitigate an anomaly. If supervisor realizes the
+   entire investigation pathway was flawed, they may select context level rollback
+   to comprehensively wipe out all configuration changes made across all three tasks
+   in this specific context.
 
 ### Escalation {#int-escalation}
 
 INT-3: Escalation
-: The framework must support the mechanism to allow the agent to route operational
-decisions, anomalies, and conflicts to a higher authority. An escalation is used
-when the current level (operator or agent) cannot or should not resolve the
-situation without supervision. During an escalation event, the framework must
-preserve the agent's runtime context and its full reasoning provenance trail
-to enable a seamless handover.
+: The framework MUST support configurable escalation mechanisms allowing an agent or
+  enforcement plane to route operational decisions, anomalies, and conflicts to a higher
+  authority based on operational risk (CTL-1), action type, and authorization policies
+  (CTL-8). Escalation policies SHOULD distinguish between operations permitted to
+  proceed autonomously under progressive autonomy rules (CTL-9), operations suspended
+  for explicit human approval (CTL-8), and operations explicitly denied by policy without
+  escalation. During an escalation event, the framework MUST preserve the agent's runtime
+  context and its full reasoning provenance trail (OBS-2) to enable a seamless handover.
 
 ### Correction {#int-correction}
 
