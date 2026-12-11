@@ -691,27 +691,25 @@ INT-1: Execution Interruption
 : The supervisor must be able to immediately stop or redirect or isolate or report a running
    agent's runtime execution.
 
-* Pause and Stop
-: The framework must support a temporary operational pause that preserves the execution
-  state (e.g., giving human operators time to analyze before  deciding on further action),
-  as well as a hard stop that terminates execution with or without instant configuration
-  rollback when an agent is actively causing network instability.
-
-* Emergency Intervention
-: Emergency intervention operations (e.g., pausing, terminating) must be executed
-  independently of the agent's internal LLM reasoning state or responsiveness or
-  other agent's runtime execution, i.e., the framework MUST support out-of-band
-  emergency pause or kill-switch signals with bound intervention latency in cases
-  where an agent encounters a major failure (e.g., infinite reasoning loops, deadlocks)
-  or becomes totally unresponsive without affecting the other agent's runtime execution.
-
-* Verification and reporting
-：The framework must support explicit acknowledgement and effect reporting for
-  intervention commands (e.g., termination, pause, stop), distinguishing between
-  "command accepted" and "command applied". The agent enforcement plane must return
-  the state of the intervention target within bound intervention latency before and after
-  the command, the intervention result (completed, partially completed, failed, unknown),
-  and the failure reason, and should support timeout reporting and retry semantics.
+  * Pause and Stop
+  : The framework must support a temporary operational pause that preserves the execution
+    state (e.g., giving human operators time to analyze before  deciding on further action),
+    as well as a hard stop that terminates execution with or without instant configuration
+    rollback when an agent is actively causing network instability.
+  * Emergency Intervention
+  : Emergency intervention operations (e.g., pausing, terminating) must be executed
+    independently of the agent's internal LLM reasoning state or responsiveness or
+    other agent's runtime execution, i.e., the framework MUST support out-of-band
+    emergency pause or kill-switch signals with bound intervention latency in cases
+    where an agent encounters a major failure (e.g., infinite reasoning loops, deadlocks)
+    or becomes totally unresponsive without affecting the other agent's runtime execution.
+  * Verification and reporting
+  ：The framework must support explicit acknowledgement and effect reporting for
+    intervention commands (e.g., termination, pause, stop), distinguishing between
+    "command accepted" and "command applied". The agent enforcement plane must return
+    the state of the intervention target within bound intervention latency before and after
+    the command, the intervention result (completed, partially completed, failed, unknown),
+    and the failure reason, and should support timeout reporting and retry semantics.
 
 ### Post-execution Rollback {#int-rollback}
 
@@ -721,30 +719,37 @@ INT-2: Rollback and Recovery
   Based on the severity and impact of the failure, the rollback granularities
   SHOULD include:
 
- * Agent Workflow Level
- : Reverts a specific step or a subset of execution steps within the agent's
-    execution chain, without canceling the overall task. This is applicable
-    for localized errors. For example, When an agent is onboarding a network
-    device, the supervisor rolls back only a failed post-configuration script
-    execution step while keeping the successfully downloaded boot image.
+  * Agent Workflow Level
+  : Reverts a specific step or a subset of execution steps within the agent's
+     execution chain, without canceling the overall task. This is applicable
+     for localized errors. For example, When an agent is onboarding a network
+     device, the supervisor rolls back only a failed post-configuration script
+     execution step while keeping the successfully downloaded boot image.
+  * Agent Task Level
+  : Reverts an entire task execution, performing a comprehensive rollback of all
+  network operations introduced since the initiation of the task. This is used as
+  an emergency mechanism for severe failures where the agent's entire execution is
+  failed. For example, when an agent fails to provision a network service, the
+  supervisor triggers a full task rollback to wipe out the entire provisioning
+  attempts across all affected nodes.
+  * Agent Context Level
+  : Reverts all network operations across multiple related tasks bound by the
+  same context. This acts as an ultimate rollback mechanism to reset the entire
+  multi-turn interaction or back to its original historical baseline. For example,
+  during a multi-turn network troubleshooting conversation, an agent executes three
+  tasks under the same context to mitigate an anomaly. If supervisor realizes the
+  entire investigation pathway was flawed, they may select context level rollback
+  to comprehensively wipe out all configuration changes made across all three tasks
+  in this specific context.
 
- * Agent Task Level
- : Reverts an entire task execution, performing a comprehensive rollback of all
- network operations introduced since the initiation of the task. This is used as
- an emergency mechanism for severe failures where the agent's entire execution is
- failed. For example, when an agent fails to provision a network service, the
- supervisor triggers a full task rollback to wipe out the entire provisioning
- attempts across all affected nodes.
-
- * Agent Context Level
- : Reverts all network operations across multiple related tasks bound by the
- same context. This acts as an ultimate rollback mechanism to reset the entire
- multi-turn interaction or back to its original historical baseline. For example,
- during a multi-turn network troubleshooting conversation, an agent executes three
- tasks under the same context to mitigate an anomaly. If supervisor realizes the
- entire investigation pathway was flawed, they may select context level rollback
- to comprehensively wipe out all configuration changes made across all three tasks
- in this specific context.
+Because stopping an agent does not automatically restore the network to its prior
+state—and direct rollback may not always be possible or safe for partially completed
+or non-reversible network operations—intervention mechanisms SHOULD support coordination
+with existing network-management recovery, validation, and rollback mechanisms (e.g.,
+configuration checkpoints, confirmed commits, or orchestrator transaction recovery)
+as well as compensating actions when direct reversal is unsafe. Following any rollback
+or compensating action, the framework SHOULD verify and report the resulting operational
+state to the supervisor.
 
 ### Escalation {#int-escalation}
 
