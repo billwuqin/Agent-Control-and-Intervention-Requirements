@@ -713,6 +713,15 @@ INT-1: Execution Interruption
   the command, the intervention result (completed, partially completed, failed, unknown),
   and the failure reason, and should support timeout reporting and retry semantics.
 
+* Agent vs. Network Operation State Separation
+: Intervention interfaces MUST distinguish the agent's runtime execution state (e.g.,
+  running, paused, stopped) from the execution state of underlying network operations
+  already initiated by that agent (e.g., pending, in progress, partially completed,
+  completed, or failed). Because halting an agent process does not automatically terminate
+  asynchronous or in-flight network changes, intervention acknowledgments MUST explicitly
+  indicate both whether the agent accepted the intervention command and whether the
+  underlying network operations were halted, left in progress, or require rollback (INT-2).
+
 ### Post-execution Rollback {#int-rollback}
 
 INT-2: Rollback and Recovery
