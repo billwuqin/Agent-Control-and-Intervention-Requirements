@@ -758,6 +758,14 @@ to enable a seamless handover.
 
 ### Correction {#int-correction}
 
+Supervisory systems SHOULD correlate corrective actions with post-execution
+network-state and service-outcome verification—using existing observability
+correlation identifiers (OBS-1, OBS-8) and external network assurance mechanisms
+without requiring additional intervention protocol extensions. Post-action
+verification SHOULD enable the supervisor to identify and report whether the
+corrective action achieved a successful outcome, partial success, unintended
+network changes, or unresolved operational deviations.
+
 INT-4: Correction
 : The supervisor MUST be able to correct an autonomous agent failure through
 any of the following mechanisms:
