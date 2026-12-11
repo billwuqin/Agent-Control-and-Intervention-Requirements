@@ -727,7 +727,6 @@ INT-2: Rollback and Recovery
      for localized errors. For example, When an agent is onboarding a network
      device, the supervisor rolls back only a failed post-configuration script
      execution step while keeping the successfully downloaded boot image.
- 
   * Agent Task Level
   : Reverts an entire task execution, performing a comprehensive rollback of all
   network operations introduced since the initiation of the task. This is used as
