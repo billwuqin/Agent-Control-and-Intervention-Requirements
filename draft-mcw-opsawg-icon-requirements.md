@@ -704,7 +704,6 @@ INT-1: Execution Interruption
     emergency pause or kill-switch signals with bound intervention latency in cases
     where an agent encounters a major failure (e.g., infinite reasoning loops, deadlocks)
     or becomes totally unresponsive without affecting the other agent's runtime execution.
-  
   * Verification and reporting
   ：The framework must support explicit acknowledgement and effect reporting for
     intervention commands (e.g., termination, pause, stop), distinguishing between
