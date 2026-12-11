@@ -454,6 +454,13 @@ The observability requirements are organized into the following categories:
      {{IEEE-1588}}, or NTP {{?RFC5905}} where PTP is unavailable — and
      identify the clock domain to which each timestamp belongs.
 
+     Where the supervised agent holds administrative authority over the
+     synchronization plane that stamps its own trajectory records (e.g.,
+     managing PTP grandmaster selection or failover), existing
+     synchronization-plane metadata (synchronization state, estimated
+     offset, and error bound) SHOULD be observed independently of the
+     supervised agent and carried alongside the timestamp and clock domain.
+
   OBS-9: Telemetry Pipeline Resilience
   :  The observability pipeline must support adaptive backpressure,
      dynamic sampling, and retention policies to prevent
