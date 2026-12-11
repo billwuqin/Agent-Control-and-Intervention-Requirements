@@ -450,9 +450,9 @@ The observability requirements are organized into the following categories:
      reasoning steps, tool invocations, and network state changes are
      associated with a globally consistent timestamp baseline. ICON MUST
      NOT define separate clock-quality semantics; instead, it MUST reuse
-     existing network time-synchronization mechanisms — such as PTP {{IEEE1588}},
-     or NTP {{?RFC5905}} where PTP is unavailable — and identify the clock
-     domain to which each timestamp belongs.
+     existing network time-synchronization mechanisms — such as PTP
+     {{IEEE-1588}}, or NTP {{?RFC5905}} where PTP is unavailable — and
+     identify the clock domain to which each timestamp belongs.
 
   OBS-9: Telemetry Pipeline Resilience
   :  The observability pipeline must support adaptive backpressure,
