@@ -437,6 +437,18 @@ The observability requirements are organized into the following categories:
      state or newly raised alarms to the specific historical reasoning
      or tool/API invocation action that triggered it.
 
+  OBS-8: Input Context Provenance and Freshness References
+  :  To ensure supervisory systems can verify that an agent's reasoning
+     was grounded in valid, authorized inputs without duplicating underlying
+     network telemetry, the agent observability interface SHOULD expose
+     lightweight metadata references describing the operational context
+     consumed during decision-making. Specifically, these references SHOULD
+     identify:
+       - Source Provenance: An identifier or reference to the authoritative source or tool output from which the input context was retrieved.
+       - Data Freshness: The collection timestamp or validity window of the consumed context, enabling supervisors to distinguish current state from stale or cached inputs.
+       - Read Authorization Scope: The identity, role, or access scope under which the agent retrieved the context.
+     Exposing these metadata references MUST NOT require replicating raw operational payloads, sensitive configuration state, or internal model reasoning within the agent observability stream.
+
 ###  Observability Infrastructure Requirements {#obs-infrastructure}
 
   OBS-8: Authoritative Clock Synchronization & Event Ordering
