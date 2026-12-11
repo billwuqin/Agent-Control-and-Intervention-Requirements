@@ -471,11 +471,13 @@ The observability requirements are organized into the following categories:
      latency, configuration rollback rates, token consumption, Agent
      reasoning latency including Time to First Token (TTFT) and Time Per Output
      Token (TPOT), task completion rates and Mean Time To Repair (MTTR).
-     Where an agent manages AI infrastructure or model-serving endpoints,
-     the observability framework should also distinguish between metrics
-     characterizing the agent's own inference performance and corresponding
-     Agent operational metrics (such as TTFT and TPOT) collected
-     from the managed environment to assess operational impact.
+     taking an agent managing AI infrastructure or model-serving endpoints as an example,
+     the observability framework SHOULD distinguish between agent operational
+     telemetry characterizing the agent's own reasoning and inference performance
+     (e.g., agent reasoning TTFT/TPOT, token consumption, and tool-call latency)
+     and inference serving telemetry (e.g., serving-stack TTFT/TPOT, request
+     queue depth, and KV-cache metrics) collected from the managed environment
+     via existing telemetry mechanisms to assess operational impact.
 
   OBS-11: Behavioral and Performance Drift Detection
   :  The framework MUST support continuous detection of agent behavioral,
