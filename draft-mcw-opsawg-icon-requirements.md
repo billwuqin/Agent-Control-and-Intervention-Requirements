@@ -62,6 +62,11 @@ normative:
 
 informative:
 
+  IEEE-1588:
+    title: "Standard for a Precision Clock Synchronization Protocol for Networked Measurement and Control Systems"
+    target: https://ieeexplore.ieee.org/document/4579760
+    date: March 2008
+
 --- abstract
 
 This document defines architecture and a set of requirements for Observability, Control,
@@ -440,17 +445,14 @@ The observability requirements are organized into the following categories:
 ###  Observability Infrastructure Requirements {#obs-infrastructure}
 
   OBS-8: Authoritative Clock Synchronization & Event Ordering
-  :  The framework must provide an authoritative clock source and a
-     causal event-ordering model (Event-Ordering Model) across all
-     distributed components. This ensures that agent reasoning steps,
-     tool invocations, and network state changes are associated
-     with a globally consistent timestamp baseline across distributed
-     environments. Note that a timestamp is only reliable
-     evidence when the quality of the underlying clock is known. The trajectory
-     record should include clock-quality metadata for each recorded event:
-     - Synchronization state of the clock
-     - Estimated clock offset
-     - Error bound
+  :  The framework MUST rely on an authoritative clock source and a causal
+     event-ordering model across all distributed components so that agent
+     reasoning steps, tool invocations, and network state changes are
+     associated with a globally consistent timestamp baseline. ICON MUST
+     NOT define separate clock-quality semantics; instead, it MUST reuse
+     existing network time-synchronization mechanisms — such as PTP {{IEEE1588}},
+     or NTP {{?RFC5905}} where PTP is unavailable — and identify the clock
+     domain to which each timestamp belongs.
 
   OBS-9: Telemetry Pipeline Resilience
   :  The observability pipeline must support adaptive backpressure,
