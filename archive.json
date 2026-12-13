@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-10T13:10:12.045673+00:00",
+  "timestamp": "2026-12-13T11:51:17.999345+00:00",
   "repo": "billwuqin/Agent-Control-and-Intervention-Requirements",
   "labels": [
     {
@@ -347,7 +347,7 @@
       "labels": [],
       "body": "From Swamy:\n2. Section 5.1.2: Data Governance and Accountability\nComment: Operational context and provenance\nThe requirements should clarify how a supervisor can identify the provenance, freshness, and authorization context of operational data used by an agent. This is important for distinguishing decisions based on authoritative network information from decisions based on stale or incomplete context. Such visibility should not require disclosure of sensitive network information or internal model reasoning.\n\nProposed requirement:\nAgent observability SHOULD expose references to the provenance and freshness of operational context used for network-impacting decisions, subject to existing access and data-protection controls.\n",
       "createdAt": "2026-12-10T09:23:36Z",
-      "updatedAt": "2026-12-10T11:47:11Z",
+      "updatedAt": "2026-12-11T03:57:05Z",
       "closedAt": null,
       "comments": [
         {
@@ -435,7 +435,7 @@
       "labels": [],
       "body": "From Swamy:\n7. Section 4 and Section 5.2.4: Architecture and Agent Control Resilience\nComment: Distributed and federated supervision\nNetwork management agents may operate within independent domain controllers and interact with external supervisory systems. The ICON architecture should not assume that all agents execute within a centralized supervisory platform or common agent runtime. Domain controllers should retain authoritative network context and execution control, while enabling interoperable supervision across management domains.\nThe requirements should also clarify expected behavior when supervisory connectivity is lost.\n\nProposed requirement:\nICON MUST support supervision across independently administered domains without requiring a common agent runtime, while preserving domain-level operational authority.\n",
       "createdAt": "2026-12-10T09:28:17Z",
-      "updatedAt": "2026-12-10T09:28:17Z",
+      "updatedAt": "2026-12-11T00:16:21Z",
       "closedAt": null,
       "comments": []
     },
@@ -451,7 +451,7 @@
       "labels": [],
       "body": "From Swamy:\n8. Section 5.3.1: Runtime Execution Intervention\nComment: Distinguishing agent execution from network operation execution\nStopping an agent does not necessarily stop network operations already initiated by that agent. The requirements should distinguish between agent execution states and network operation states, including:\n\u2022\tPending\n\u2022\tIn progress\n\u2022\tPartially completed\n\u2022\tCompleted\n\u2022\tFailed\nIntervention acknowledgments should indicate whether the underlying operation was actually stopped or whether only the agent accepted the intervention request.\n\nProposed requirement:\nIntervention interfaces MUST distinguish agent execution state from the state of network operations initiated by that agent.\n",
       "createdAt": "2026-12-10T09:29:07Z",
-      "updatedAt": "2026-12-10T09:29:07Z",
+      "updatedAt": "2026-12-11T00:16:36Z",
       "closedAt": null,
       "comments": []
     },
@@ -467,7 +467,7 @@
       "labels": [],
       "body": "From Swamy:\n9. Section 5.3.2: Post-execution Rollback\nComment: Safe recovery and compensating actions\nA multi-step network operation may be partially completed when an intervention occurs.Stopping an agent does not automatically restore the network to its previous operational state. Furthermore, rollback may not always be possible or safe. The requirements should support coordination with existing network-management recovery, compensation, validation, and rollback mechanisms.\n\nProposed requirement:\nIntervention mechanisms SHOULD support coordination with existing network-management recovery or compensating actions and report the resulting operational state.\n",
       "createdAt": "2026-12-10T09:29:41Z",
-      "updatedAt": "2026-12-10T09:29:41Z",
+      "updatedAt": "2026-12-11T00:16:04Z",
       "closedAt": null,
       "comments": []
     },
@@ -483,7 +483,7 @@
       "labels": [],
       "body": "From Swamy:\n10. Section 5.3.3: Escalation\nComment: Risk-based human oversight\nThe requirements should support configurable escalation policies based on operational risk. They should distinguish between operations requiring human approval and operations explicitly denied by policy. This would enable progressive autonomy while retaining appropriate human oversight for potentially disruptive operations.\n\nProposed requirement:\nSupervisory systems SHOULD support configurable escalation and human approval policies based on operational risk and action type.\n\n",
       "createdAt": "2026-12-10T09:30:09Z",
-      "updatedAt": "2026-12-10T09:30:09Z",
+      "updatedAt": "2026-12-11T00:38:00Z",
       "closedAt": null,
       "comments": []
     },
@@ -499,7 +499,7 @@
       "labels": [],
       "body": "From Swamy:\n11. Section 5.3.4: Correction\nComment: Post-execution outcome verification\nCorrective actions should be evaluated against the intended network or service outcome rather than relying exclusively on the agent's reported completion status.\nThe requirements should support post-action verification and reporting of:\n\u2022\tSuccessful outcomes\n\u2022\tPartial success\n\u2022\tUnintended network changes\n\u2022\tUnresolved operational deviations\n\nProposed requirement:\nSupervisory systems SHOULD be able to correlate corrective actions with post-execution network-state and service-outcome verification.\n",
       "createdAt": "2026-12-10T09:30:45Z",
-      "updatedAt": "2026-12-10T09:30:45Z",
+      "updatedAt": "2026-12-11T00:38:12Z",
       "closedAt": null,
       "comments": []
     },
@@ -515,7 +515,39 @@
       "labels": [],
       "body": "From Danyang:\nHi Qin & Heshanm,\n\nShould we distinguish whether TTFT and TPOT belong to Agent Operational Telemetry or inference serving telemetry?\n\n- Inference serving telemetry monitors the target workload: TTFT / TPOT here reflects how the managed production model responds to end-user inference requests. Representative metrics include KV-cache hit/eviction rate, batch size, and request queue depth.\n- Agent Operational Telemetry monitors the agent\u2019s decision-making process: TTFT / TPOT in this context describes how quickly the agent\u2019s own LLM \u201cbrain\u201d produces the next reasoning step or tool call. Representative metrics include tool call latency, step-to-step trajectory duration, retry/rollback rate, and reasoning token consumption.\n\nThis distinction helps avoid ambiguity when aligning ICON observability with agent reasoning behavior versus the underlying model serving stack.\n\n[\\\\Cited](file://cited/) from the original mails:\n\nC-3. AI Infrastructure as a Named Use Case (OBS-10, CTL-2, CTL-3, & INT-1)\nOBS-10 reaches into model serving with metrics like time to first token (TTFT) and time per output token (TPOT). These are exactly the right metrics when the supervised agent manages AI infrastructure.\n \n[Qin Wu] Yes, separate agent's own inference performance from service-level metrics (such as serving-stack TTFT and TPOT)\nmake sense, I think when Agent goes wrong, we should also measure causal event chains, and anomaly/drift indicators,\nsome of proposal have been covered by draft-pei-opsawg-agentops-observability, this also clarify how\nICON observability is different from opentelemetry and what AUDIT is doing,\nhere is the proposed change:\nhttps://github.com/billwuqin/Agent-Control-and-Intervention-Requirements/pull/43/changes\n",
       "createdAt": "2026-12-10T09:32:55Z",
-      "updatedAt": "2026-12-10T09:32:55Z",
+      "updatedAt": "2026-12-11T01:26:23Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 67,
+      "id": "I_kwDOScGbnM8AAAABnVsuWQ",
+      "title": "Event Ordering and Timestamp Synchronization",
+      "url": "https://github.com/billwuqin/Agent-Control-and-Intervention-Requirements/issues/67",
+      "state": "OPEN",
+      "author": "billwuqin",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "Hi Cheng,\n\nThank you. I agree with the starting point: ICON should not redefine\nclock-quality semantics, and it should reuse the existing clock source \u2014\nPTP per IEEE 1588, or NTP where PTP is absent \u2014 and name the clock domain\neach timestamp belongs to. The use case asks for something narrower. When\nthe supervised agent itself operates the time-distribution layer, for\nexample by assigning hosts to PTP grandmasters and executing failover, the\nclock that stamps the agent's trajectory record is inside the agent's own\nauthority. In that case, referencing the clock source does not by itself\nmake the record trustworthy evidence, because the agent can change the\ntimeline against which its actions are later judged. The requirement is\ntherefore not a new definition of clock quality. The requirement is that\nthe synchronization state, estimated offset, and error bound already\nproduced by the existing synchronization plane be observed independently of\nthe supervised agent and carried with the record, together with the clock\ndomain. Outside that setting, I agree that referencing the existing clock\nsource and naming the clock domain is enough.\n\nHi Hesham and Qin, \nYour discussion about clock quality is very insightful. Here, I would like to share my opinions from one operator's view.\nOffset, error bound and synchronization state are somehow general concerns for any distributed system \u2014 tracing, log correlation, network telemetry all depend on them \u2014 rather than something specific to agent supervision. ICON's precision need is set by causal ordering of reasoning steps, tool invocations and state changes, which is milliseconds to seconds (vast majority of the time?), while an operator's synchronization plane already runs at microseconds. Unless we can show ICON needs a tighter bound than the network's own sync budget, it may be better to reference the existing clock source rather than redefine clock-quality semantics in ICON.\nConcretely, ICON would expect to reuse PTP per IEEE 1588, or NTP (RFC 5905) where PTP is absent. Alongside that, specifying which clock domain a timestamp belongs to may be enough for ordering purposes. \n\nIn brief, maybe we do not need go that far on defining 'clock quality' for ICON. ",
+      "createdAt": "2026-12-11T02:00:55Z",
+      "updatedAt": "2026-12-11T02:02:00Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 69,
+      "id": "I_kwDOScGbnM8AAAABnV1vuA",
+      "title": "Trajectory Record Retention, Completeness, and Evaluability",
+      "url": "https://github.com/billwuqin/Agent-Control-and-Intervention-Requirements/issues/69",
+      "state": "OPEN",
+      "author": "billwuqin",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "Hi Qin and all,\n\nI would like to raise one gap I see in the current ICON requirements,\nconcerning the life of the trajectory record after it is captured.\n\nThe current requirements address how the agent is observed and how a\nsupervisor intervenes. They say little about how the record is retained:\nhow long traces are kept, whether sampling is permitted to discard parts of\nthe record before any human sees them, whether the completeness of the\nretained record can be attested, and whether a human evaluator can later\nread the record and judge what the agent did. In the multi-level\nsupervision model, the human at the top can only supervise what the storage\nlayer kept. If retention is lossy, the evidence is gone before the human\nlevel ever acts.\n\nFull-fidelity retention at agent scale is now practical in observability\nsystems that are in production,  so I suggest ICON state a requirement in\nthis area: the trajectory record must be retained complete, without\nsampling that destroys evidence, for a stated retention period; its\ncompleteness must be attestable independently of the supervised agent; and\nit must remain readable and can be evaluated by a human supervisor after\nthe fact.",
+      "createdAt": "2026-12-11T02:11:44Z",
+      "updatedAt": "2026-12-11T02:30:21Z",
       "closedAt": null,
       "comments": []
     }
@@ -1626,6 +1658,436 @@
           "body": "",
           "createdAt": "2026-12-10T12:59:23Z",
           "updatedAt": "2026-12-10T12:59:23Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 61,
+      "id": "PR_kwDOScGbnM8AAAABV6VK8g",
+      "title": "Section 4 and Section 5.2.4: Architecture and Agent Control Resilience",
+      "url": "https://github.com/billwuqin/Agent-Control-and-Intervention-Requirements/pull/61",
+      "state": "OPEN",
+      "author": "billwuqin",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "",
+      "createdAt": "2026-12-10T23:56:11Z",
+      "updatedAt": "2026-12-11T03:47:28Z",
+      "baseRepository": "billwuqin/Agent-Control-and-Intervention-Requirements",
+      "baseRefName": "main",
+      "baseRefOid": "0110fab3d64d3d3139668a906b2eb3d2a1217770",
+      "headRepository": "billwuqin/Agent-Control-and-Intervention-Requirements",
+      "headRefName": "billwuqin-patch-16",
+      "headRefOid": "d5f0aef953db8786267ef400d93836babe34ae59",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [],
+      "reviews": [
+        {
+          "id": "PRR_kwDOScGbnM8AAAABdxD52Q",
+          "commit": {
+            "abbreviatedOid": "d5f0aef"
+          },
+          "author": "swamy-b",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-11T03:47:28Z",
+          "updatedAt": "2026-12-11T03:47:28Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 62,
+      "id": "PR_kwDOScGbnM8AAAABV6bRbw",
+      "title": "Section 5.3.1: Runtime Execution Intervention",
+      "url": "https://github.com/billwuqin/Agent-Control-and-Intervention-Requirements/pull/62",
+      "state": "OPEN",
+      "author": "billwuqin",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "",
+      "createdAt": "2026-12-11T00:04:33Z",
+      "updatedAt": "2026-12-11T03:45:36Z",
+      "baseRepository": "billwuqin/Agent-Control-and-Intervention-Requirements",
+      "baseRefName": "main",
+      "baseRefOid": "0110fab3d64d3d3139668a906b2eb3d2a1217770",
+      "headRepository": "billwuqin/Agent-Control-and-Intervention-Requirements",
+      "headRefName": "billwuqin-patch-17",
+      "headRefOid": "4b833c2187c109f29c3c7f83f85408e615eb35ce",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [],
+      "reviews": [
+        {
+          "id": "PRR_kwDOScGbnM8AAAABdxC0-A",
+          "commit": {
+            "abbreviatedOid": "4b833c2"
+          },
+          "author": "swamy-b",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-11T03:45:36Z",
+          "updatedAt": "2026-12-11T03:45:36Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 63,
+      "id": "PR_kwDOScGbnM8AAAABV6jaOw",
+      "title": "Section 5.3.2: Post-execution Rollback",
+      "url": "https://github.com/billwuqin/Agent-Control-and-Intervention-Requirements/pull/63",
+      "state": "OPEN",
+      "author": "billwuqin",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "",
+      "createdAt": "2026-12-11T00:15:50Z",
+      "updatedAt": "2026-12-11T03:50:40Z",
+      "baseRepository": "billwuqin/Agent-Control-and-Intervention-Requirements",
+      "baseRefName": "main",
+      "baseRefOid": "0110fab3d64d3d3139668a906b2eb3d2a1217770",
+      "headRepository": "billwuqin/Agent-Control-and-Intervention-Requirements",
+      "headRefName": "billwuqin-patch-18",
+      "headRefOid": "d71985303fe30a36db46ac218c90ff841a23708b",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [],
+      "reviews": [
+        {
+          "id": "PRR_kwDOScGbnM8AAAABdvQtYg",
+          "commit": {
+            "abbreviatedOid": "1b3ce46"
+          },
+          "author": "github-actions",
+          "authorAssociation": "CONTRIBUTOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-12-11T00:16:22Z",
+          "updatedAt": "2026-12-11T00:16:23Z",
+          "comments": [
+            {
+              "originalPosition": 91,
+              "body": "````suggestion\n\n````",
+              "createdAt": "2026-12-11T00:16:22Z",
+              "updatedAt": "2026-12-11T00:16:23Z"
+            },
+            {
+              "originalPosition": 83,
+              "body": "````suggestion\n\n````",
+              "createdAt": "2026-12-11T00:16:23Z",
+              "updatedAt": "2026-12-11T00:16:23Z"
+            },
+            {
+              "originalPosition": 38,
+              "body": "````suggestion\n\n````",
+              "createdAt": "2026-12-11T00:16:23Z",
+              "updatedAt": "2026-12-11T00:16:23Z"
+            },
+            {
+              "originalPosition": 30,
+              "body": "````suggestion\n\n````",
+              "createdAt": "2026-12-11T00:16:23Z",
+              "updatedAt": "2026-12-11T00:16:23Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOScGbnM8AAAABdvR23Q",
+          "commit": {
+            "abbreviatedOid": "0bc12d7"
+          },
+          "author": "github-actions",
+          "authorAssociation": "CONTRIBUTOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-12-11T00:18:28Z",
+          "updatedAt": "2026-12-11T00:18:29Z",
+          "comments": [
+            {
+              "originalPosition": 83,
+              "body": "````suggestion\n\n````",
+              "createdAt": "2026-12-11T00:18:28Z",
+              "updatedAt": "2026-12-11T00:18:29Z"
+            },
+            {
+              "originalPosition": 38,
+              "body": "````suggestion\n\n````",
+              "createdAt": "2026-12-11T00:18:29Z",
+              "updatedAt": "2026-12-11T00:18:29Z"
+            },
+            {
+              "originalPosition": 30,
+              "body": "````suggestion\n\n````",
+              "createdAt": "2026-12-11T00:18:29Z",
+              "updatedAt": "2026-12-11T00:18:29Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOScGbnM8AAAABdxF47Q",
+          "commit": {
+            "abbreviatedOid": "d719853"
+          },
+          "author": "swamy-b",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-11T03:50:40Z",
+          "updatedAt": "2026-12-11T03:50:40Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 64,
+      "id": "PR_kwDOScGbnM8AAAABV6rFSA",
+      "title": "Section 5.3.3: Escalation",
+      "url": "https://github.com/billwuqin/Agent-Control-and-Intervention-Requirements/pull/64",
+      "state": "OPEN",
+      "author": "billwuqin",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "",
+      "createdAt": "2026-12-11T00:26:52Z",
+      "updatedAt": "2026-12-11T03:47:57Z",
+      "baseRepository": "billwuqin/Agent-Control-and-Intervention-Requirements",
+      "baseRefName": "main",
+      "baseRefOid": "0110fab3d64d3d3139668a906b2eb3d2a1217770",
+      "headRepository": "billwuqin/Agent-Control-and-Intervention-Requirements",
+      "headRefName": "billwuqin-patch-19",
+      "headRefOid": "86df662ed37e32af224cd7775bd2b8a7054f4144",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [],
+      "reviews": [
+        {
+          "id": "PRR_kwDOScGbnM8AAAABdxELUw",
+          "commit": {
+            "abbreviatedOid": "86df662"
+          },
+          "author": "cheneyzhoucheng",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-11T03:47:57Z",
+          "updatedAt": "2026-12-11T03:47:57Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 65,
+      "id": "PR_kwDOScGbnM8AAAABV6yP_Q",
+      "title": "Section 5.3.4: Correction",
+      "url": "https://github.com/billwuqin/Agent-Control-and-Intervention-Requirements/pull/65",
+      "state": "OPEN",
+      "author": "billwuqin",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "",
+      "createdAt": "2026-12-11T00:37:18Z",
+      "updatedAt": "2026-12-11T03:46:19Z",
+      "baseRepository": "billwuqin/Agent-Control-and-Intervention-Requirements",
+      "baseRefName": "main",
+      "baseRefOid": "0110fab3d64d3d3139668a906b2eb3d2a1217770",
+      "headRepository": "billwuqin/Agent-Control-and-Intervention-Requirements",
+      "headRefName": "billwuqin-patch-20",
+      "headRefOid": "1fe04248dd7d74daccfae407b4abe4ee4b15a292",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [],
+      "reviews": [
+        {
+          "id": "PRR_kwDOScGbnM8AAAABdxDNbg",
+          "commit": {
+            "abbreviatedOid": "1fe0424"
+          },
+          "author": "cheneyzhoucheng",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-11T03:46:19Z",
+          "updatedAt": "2026-12-11T03:46:19Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 66,
+      "id": "PR_kwDOScGbnM8AAAABV7Uhlg",
+      "title": "Agent Operational Telemetry vs inference serving telemetry",
+      "url": "https://github.com/billwuqin/Agent-Control-and-Intervention-Requirements/pull/66",
+      "state": "OPEN",
+      "author": "billwuqin",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "",
+      "createdAt": "2026-12-11T01:26:15Z",
+      "updatedAt": "2026-12-11T04:02:33Z",
+      "baseRepository": "billwuqin/Agent-Control-and-Intervention-Requirements",
+      "baseRefName": "main",
+      "baseRefOid": "0110fab3d64d3d3139668a906b2eb3d2a1217770",
+      "headRepository": "billwuqin/Agent-Control-and-Intervention-Requirements",
+      "headRefName": "billwuqin-patch-21",
+      "headRefOid": "94c6f1af73c7d386a8d6e7b7749ff7731cfde2a6",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [],
+      "reviews": [
+        {
+          "id": "PRR_kwDOScGbnM8AAAABdxMZRA",
+          "commit": {
+            "abbreviatedOid": "94c6f1a"
+          },
+          "author": "cheneyzhoucheng",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-11T04:02:33Z",
+          "updatedAt": "2026-12-11T04:02:33Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 68,
+      "id": "PR_kwDOScGbnM8AAAABV7tKcQ",
+      "title": "Event Ordering and Timestamp Synchronization",
+      "url": "https://github.com/billwuqin/Agent-Control-and-Intervention-Requirements/pull/68",
+      "state": "OPEN",
+      "author": "billwuqin",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "",
+      "createdAt": "2026-12-11T02:01:50Z",
+      "updatedAt": "2026-12-11T03:45:04Z",
+      "baseRepository": "billwuqin/Agent-Control-and-Intervention-Requirements",
+      "baseRefName": "main",
+      "baseRefOid": "0110fab3d64d3d3139668a906b2eb3d2a1217770",
+      "headRepository": "billwuqin/Agent-Control-and-Intervention-Requirements",
+      "headRefName": "billwuqin-patch-22",
+      "headRefOid": "e89fdb0fa804eb99e983e045213ff80c2a331b15",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [],
+      "reviews": [
+        {
+          "id": "PRR_kwDOScGbnM8AAAABdxCi6A",
+          "commit": {
+            "abbreviatedOid": "e89fdb0"
+          },
+          "author": "cheneyzhoucheng",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-11T03:45:04Z",
+          "updatedAt": "2026-12-11T03:45:04Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 70,
+      "id": "PR_kwDOScGbnM8AAAABV8AEYg",
+      "title": "Trajectory Record Retention, Completeness, and Evaluability",
+      "url": "https://github.com/billwuqin/Agent-Control-and-Intervention-Requirements/pull/70",
+      "state": "OPEN",
+      "author": "billwuqin",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "",
+      "createdAt": "2026-12-11T02:29:54Z",
+      "updatedAt": "2026-12-11T03:43:43Z",
+      "baseRepository": "billwuqin/Agent-Control-and-Intervention-Requirements",
+      "baseRefName": "main",
+      "baseRefOid": "0110fab3d64d3d3139668a906b2eb3d2a1217770",
+      "headRepository": "billwuqin/Agent-Control-and-Intervention-Requirements",
+      "headRefName": "billwuqin-patch-23",
+      "headRefOid": "fb5dbdafb1069392d9276f1bcfc2151ae7205d53",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [],
+      "reviews": [
+        {
+          "id": "PRR_kwDOScGbnM8AAAABdxBv1g",
+          "commit": {
+            "abbreviatedOid": "fb5dbda"
+          },
+          "author": "cheneyzhoucheng",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-11T03:43:42Z",
+          "updatedAt": "2026-12-11T03:43:42Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 71,
+      "id": "PR_kwDOScGbnM8AAAABV86sYg",
+      "title": " Section 5.1.2: Data Governance and Accountability",
+      "url": "https://github.com/billwuqin/Agent-Control-and-Intervention-Requirements/pull/71",
+      "state": "OPEN",
+      "author": "billwuqin",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "",
+      "createdAt": "2026-12-11T03:56:44Z",
+      "updatedAt": "2026-12-11T04:01:26Z",
+      "baseRepository": "billwuqin/Agent-Control-and-Intervention-Requirements",
+      "baseRefName": "main",
+      "baseRefOid": "0110fab3d64d3d3139668a906b2eb3d2a1217770",
+      "headRepository": "billwuqin/Agent-Control-and-Intervention-Requirements",
+      "headRefName": "billwuqin-patch-24",
+      "headRefOid": "70a46c1681ca51312f92f7a9f60e1ab7c64682f4",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [],
+      "reviews": [
+        {
+          "id": "PRR_kwDOScGbnM8AAAABdxL1Vw",
+          "commit": {
+            "abbreviatedOid": "70a46c1"
+          },
+          "author": "swamy-b",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-11T04:01:26Z",
+          "updatedAt": "2026-12-11T04:01:26Z",
           "comments": []
         }
       ]
