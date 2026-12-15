@@ -585,6 +585,14 @@ The control requirements are organized into the following categories:
 
 ### Authorization and Access Control {#ctl-acl}
 
+ICON consumes authorization decisions from existing mechanisms. Workload
+identity comes from WIMSE, delegated authorization from OAuth 2.0
+{{?RFC6749}}, and fine-grained decisions from an external Policy Decision
+Point {{?RFC3198}} or from the access control model of the managed domain,
+such as NACM {{?RFC8341}}. The requirements in this section apply to the
+interface at which the Agent Enforcement Plane receives such a decision and
+to the record ICON keeps of it.
+
   CTL-6: Separation of Duties
     : The framework must enforce strict separation among five operational
       roles: Read-Only, Propose, Validate, Approve, and Execute. Each role
@@ -605,6 +613,10 @@ The control requirements are organized into the following categories:
       operations as requiring explicit human approval before execution. It
       SHOULD support configurable escalation chains and communication channels
       to route approval requests sequentially to designated personnel.
+      A held operation MUST NOT execute before the approval decision is made.
+      The decision MUST be recorded as a separate entry that references the
+      held operation, and the entry for the held operation MUST NOT be
+      modified.
 
    CTL-9: Progressive Authorization Upgrade and Downgrade
     : The framework must support a progressive authorization mechanism for
@@ -612,6 +624,17 @@ The control requirements are organized into the following categories:
       to restricted write, to autonomous execution), and the ability to
       downgrade authorization levels during operation based on assessment
       results.
+
+   CTL-18: Authorization Decision Record
+    : For each action, the framework MUST record the outcome of the
+      authorization decision together with the result of each check the
+      authorization layer evaluated, in evaluation order, so that the
+      accountability record in OBS-7 can identify the check that permitted,
+      held or denied a given network change. For each check, the record MUST
+      distinguish a check that was not attempted, a check that was attempted
+      without a usable result, and a check that returned a result. Where the
+      authorization layer does not report individual check results, the
+      record MUST state this.
 
 ### Policy Precedence and Concurrency Control {#ctl-concurrency}
 
