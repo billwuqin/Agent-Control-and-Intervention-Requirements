@@ -499,6 +499,25 @@ The observability requirements are organized into the following categories:
        latency threshold while meeting minimum precision/recall bounds defined
        by the operator's assurance policy.
 
+  OBS-12: Quality Gate Evaluation Events
+  :  Complementing the human escalation signals captured under OBS-4, the
+     framework SHOULD expose the results of automated Quality Gate evaluations
+     performed by the Observability component of the Agent Supervisory Plane as
+     standardized observable events. Each event SHOULD identify the evaluation
+     dimension (distinguishing agent performance evaluation from agent failure
+     and safety evaluation), the evaluated workflow checkpoint or action identifier,
+     the criteria or gate policy applied, the evaluation outcome (e.g., pass,
+     fail, hold, or escalate), and a causal link to the triggering trajectory record.
+
+  OBS-13: Externalized Agent Memory Modification Events
+  : Complementing read-side knowledge provenance (OBS-2) and tool invocation logs
+    (OBS-3), when an agent creates, updates, or deletes entries in an externalized
+    or shared agent memory store mediated by the Agent Enforcement Plane, the
+    framework SHOULD emit an observable state-modification event. Each event SHOULD
+    identify the responsible agent instance, the target memory store or namespace,
+    the operation type, and a reference or cryptographic digest of the modified state
+    to enable drift detection and agent state rollback correlation.
+
 ### Observability Verification and Evaluation
 
   OBS-12: Measurable Verification Criteria for Observability Capabilities
