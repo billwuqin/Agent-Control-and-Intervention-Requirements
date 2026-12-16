@@ -613,7 +613,7 @@ The control requirements are organized into the following categories:
       immediately downgrade or or revoke operational authority during execution
       based on assessment results or policy triggers.
 
-   CTRL-10: Authority Preservation and Delegation Boundaries
+   CTRL-X: Authority Preservation and Delegation Boundaries
     :  Agent control mechanisms MUST reuse existing domain authorization policies,
        preserve resource access constraints, and MUST NOT allow delegated agents
        or supervisory systems to expand permissions beyond their authorized
