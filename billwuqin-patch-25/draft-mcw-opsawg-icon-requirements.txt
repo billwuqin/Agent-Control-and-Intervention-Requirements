@@ -5,7 +5,7 @@
 Network Working Group                                              Q. Wu
 Internet-Draft                                                    Huawei
 Intended status: Informational                             D. Ceccarelli
-Expires: 20 May 2027                                               Cisco
+Expires: 19 June 2027                                              Cisco
                                                          L. M. Contreras
                                                               Telefonica
                                                                  D. King
@@ -14,7 +14,7 @@ Expires: 20 May 2027                                               Cisco
                                                                   Huawei
                                                                  C. Zhou
                                                                     CMCC
-                                                        16 November 2026
+                                                        16 December 2026
 
 
    Architecture and Requirements for Autonomous Agent Observability,
@@ -60,7 +60,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 20 May 2027.
+   This Internet-Draft will expire on 19 June 2027.
 
 Copyright Notice
 
@@ -95,6 +95,7 @@ Table of Contents
        5.1.2.  Data Governance and Accountability
        5.1.3.  Observability Infrastructure Requirements
        5.1.4.  Agent Metrics Collection
+       5.1.5.  Observability Verification and Evaluation
      5.2.  Control Requirements
        5.2.1.  Agent Execution Guardrails and Risk Control
        5.2.2.  Authorization and Access Control
@@ -116,24 +117,29 @@ Table of Contents
 
 1.  Introduction
 
-   Autonomous Agents are increasingly deployed for network management
-   tasks [I-D.wmz-nmrg-agent-ndt-arch] — including service provisioning
-   and network configuration change, service assurance and automated
-   incident diagnosis and resolution.  While the introduction of agents
-   significantly improves the efficiency for network management, it also
-   inevitably brings challenges such as hallucination and execution
-   unreliability.
+   Autonomous Agents are increasingly deployed for AI driven network
+   operation [I-D.wmz-nmrg-agent-ndt-arch] — including service
+   provisioning and network configuration change, service assurance and
+   automated incident diagnosis and resolution.  In high-scale AI data
+   center environments, for example, agents already execute fault
+   diagnosis and remediation at machine speed across both the underlying
+   network fabric and the model-serving stack.  While the introduction
+   of autonomous agents significantly improves the efficiency for
+   network management, it also inevitably brings challenges such as
+   hallucination and execution unreliability.
 
    Existing mechanisms for agent assurance typically rely on static
    guardrails (e.g., input/output validation, operation allowlists/
-   blocklists, pre-action approval), while assuming that all agent
-   failure modes can be predefined.  Unlike deterministic software
-   systems, however, LLM-based agents exhibit emergent behaviors that
-   cannot be fully anticipated or encoded in static rules.  When agentic
-   systems produce novel actions or reasoning paths that fall outside
-   predefined static boundaries, it might lead to risks such as
-   unintended configuration changes, policy violations, or cascading
-   failures in the network.
+   blocklists, pre-action approval), while assuming that all autonomous
+   software agent failure modes can be predefined.  Unlike deterministic
+   software systems, however, LLM-based agents exhibit emergent
+   behaviors that cannot be fully anticipated or encoded in static
+   rules.  When agentic systems produce novel actions or reasoning paths
+   that fall outside predefined static boundaries, it might lead to
+   risks such as unintended configuration changes, policy violations, or
+   cascading failures in the network — for instance, an erroneous
+   remediation action in an AI data center that degrades or disrupts
+   thousands of interconnected accelerators simultaneously.
 
    The operational problems, architectural challenges, and technical
    gaps regarding the observability, control, and intervention of
@@ -341,15 +347,38 @@ Table of Contents
    Agent supervisory plane is the Agent assurance capabilities which are
    used to manage, monitor, and regulate autonomous agents on behalf of
    human operators.  It is logically decoupled from the agent
-   enforcement plane.  Note that agent supervisory plane might include
-   other technical and operational pillars such as agent lifecycle
-   management, which are out of the scope of this draft.
+   enforcement plane.  It is possible to support multi-level agent
+   supervisory.  Every supervisor agent sits inside the enforcement
+   plane of a higher supervisory plane, and that the chain must
+   terminate at a human-operated plane with highest precedence
+   authority-precedence.  Note that agent supervisory plane might
+   include other technical and operational pillars such as agent
+   lifecycle management, which are out of the scope of this draft.
 
    *  Observability:  It receives observation streams transmitted from
-         downstream agent enforcement plane.  It provides human
-         operators with comprehensive agent behavioral visibility and
-         the ability to identify operational anomalies or performance
-         drifts.
+         the downstream Agent Enforcement Plane, providing human
+         operators and supervisory logic with comprehensive behavioral
+         visibility and the ability to identify operational anomalies or
+         performance drifts.  Within this component, a Quality Gate
+         Evaluation function assesses incoming streams, workflow
+         checkpoints, and proposed state transitions against predefined
+         criteria across two complementary dimensions:
+
+      -  Agent Performance Evaluation: Assesses goal progress,
+         efficiency, resource consumption, and behavioral drift against
+         operational baselines to inform adaptive policy adjustments,
+         throttling, or trajectory redirection.
+
+      -  Agent Failure and Safety Evaluation: Detects policy or
+         guardrail breaches, invariant violations, tool-execution
+         errors, and cascading faults to trigger immediate runtime
+         intervention (such as action holds, suspension, termination, or
+         recovery).
+
+      Outcomes from both evaluations SHOULD be exposed by the
+      Observability component as standardized observable events that
+      explicitly distinguish performance degradation from failure or
+      safety violations.
 
    *  Policy Control:  It acts as the centralized Policy Decision Point
          (PDP) [RFC3198] that translates human operator intent or
@@ -378,9 +407,9 @@ Table of Contents
    Autonomous Agents operate, perform reasoning and planning,
    collaborate with other agents, and invoke capabilities exposed
    through the Function Modules & Tools layer described in
-   Section 4.3.1.  Through that layer, agents obtain network information
-   and translate their reasoning outcomes into operations on the network
-   infrastructure.
+   Section 4.3.1.  Through that layer, agents obtain operational
+   telemetry and translate their reasoning outcomes into operations on
+   the managed infrastructure.
 
    The Agent Enforcement Plane receives high-level intents originating
    from network operators or upstream agents and executes the
@@ -401,22 +430,44 @@ Table of Contents
    final response.  It also accepts and applies Agent Control and
    Intervention Signals received from the Agent supervisory Plane.
 
+   While internal model weights and transient inference context remain
+   outside the scope of ICON, persistent or shared agent memory stores
+   (e.g., external vector databases, shared knowledge bases, or cross-
+   session context repositories) accessed through mediated interfaces
+   fall within the Agent Enforcement Plane.  Read/write access to these
+   stores is subject to policy enforcement, and modifications to
+   persistent or shared agent memory SHOULD be emitted as observable
+   events.
+
 4.3.1.  Function Modules & Tools
 
    As depicted in Figure 2, agents in the Agent Enforcement Plane act on
    the network infrastructure via the Function Modules & Tools layer
    rather than interacting with network devices directly.  Agents invoke
    this layer to translate their reasoning decisions into concrete
-   operational actions on the underlying network.
+   operational actions on the underlying environment.  In managed AI
+   data center deployments, accountability and attribution are strictly
+   separated: the human infrastructure operator (and their organization)
+   remains legally, operationally, and regulatorily accountable for both
+   the physical/virtual resources and the outcomes of autonomous agent
+   actions, as deploying an agent is an operational decision analogous
+   to deploying traditional automation scripts.  Conversely, autonomous
+   agents operate as attributable actors under bounded, delegated
+   authority.  Therefore, the Function Modules & Tools layer and the
+   supervisory plane must preserve end-to-end attribution and
+   traceability—recording which agent instance, prompt context, and
+   reasoning step triggered each operational action across the network
+   fabric and the model-serving or accelerator layers—so the accountable
+   operator can debug, contain incidents.
 
    Although represented as a single functional block in Figure 2, this
    layer could abstract a richer and heterogeneous set of functions and
    tools.  It may encompass, for example, the tool and function-calling
    interfaces exposed to agents, network management protocol adapters
-   and clients (e.g., NETCONF [RFC6241], RESTCONF [RFC8040]), API
-   gateways, retrieval and knowledge access components (e.g., RAG or
-   vector-database lookups), reusable agent skills, and automation
-   scripts.
+   and clients (e.g., NETCONF [RFC6241], RESTCONF [RFC8040]),
+   infrastructure and model-serving orchestration APIs, API gateways,
+   retrieval and knowledge access components (e.g., RAG or vector-
+   database lookups), reusable agent skills, and automation scripts.
 
    The internal composition, interfaces, and orchestration are
    implementation specific.  A detailed decomposition of this layer is
@@ -486,8 +537,9 @@ Table of Contents
       to sensitive data, including prompt text, network topology
       information, Personally Identifiable Information (PII), and
       credentials before telemetry data is persisted or exported.  The
-      redaction process must be context-aware and must not impede the
-      diagnostic value of the telemetry for authorized operators.
+      redaction process must be context-aware and applied only when
+      disclosing views.  It must not impede the diagnostic value of the
+      telemetry for authorized operators.
 
    OBS-7: Accountability  The framework must support immutable audit
       logging of agent execution, enabling attribution of network
@@ -507,7 +559,11 @@ Table of Contents
       components.  This ensures that agent reasoning steps, tool
       invocations, and network state changes are associated with a
       globally consistent timestamp baseline across distributed
-      environments.
+      environments.  Note that a timestamp is only reliable evidence
+      when the quality of the underlying clock is known.  The trajectory
+      record should include clock-quality metadata for each recorded
+      event: - Synchronization state of the clock - Estimated clock
+      offset - Error bound
 
    OBS-9: Telemetry Pipeline Resilience  The observability pipeline must
       support adaptive backpressure, dynamic sampling, and retention
@@ -525,9 +581,71 @@ Table of Contents
       agent operational health, cost, and efficiency.  This includes,
       but is not limited to failed tool/API invocation rates, action
       execution latency, configuration rollback rates, token
-      consumption, reasoning latency including Time to First Token
+      consumption, Agent reasoning latency including Time to First Token
       (TTFT) and Time Per Output Token (TPOT), task completion rates and
-      Mean Time To Repair (MTTR).
+      Mean Time To Repair (MTTR).  Where an agent manages AI
+      infrastructure or model-serving endpoints, the observability
+      framework should also distinguish between metrics characterizing
+      the agent's own inference performance and corresponding Agent
+      operational metrics (such as TTFT and TPOT) collected from the
+      managed environment to assess operational impact.
+
+   OBS-11: Behavioral and Performance Drift Detection  The framework
+      MUST support continuous detection of agent behavioral, reasoning,
+      and performance drift relative to an operator-defined baseline.
+      To enable operators to verify compliance, the observability
+      subsystem MUST expose measurable detection metrics and verifiable
+      pass/fail criteria, including:
+
+      *  Measurable Metrics: Operators MUST be able to measure detection
+         latency (time elapsed from the onset of a baseline deviation to
+         alert generation), true positive rate (recall of injected or
+         known drift events), and false positive rate (rate of false
+         drift alerts during steady-state operation) across key
+         indicators such as tool-selection distribution shifts, intent-
+         to-action deviation rates, and reasoning latency (TTFT/TPOT).
+
+      *  Verification Criteria (Passing Result): A deployment satisfies
+         this requirement when, under controlled validation tests (such
+         as synthetic policy or context perturbations), the
+         observability mechanism detects baseline deviations within an
+         operator-configured maximum detection latency threshold while
+         meeting minimum precision/recall bounds defined by the
+         operator's assurance policy.
+
+5.1.5.  Observability Verification and Evaluation
+
+   OBS-12: Measurable Verification Criteria for Observability
+   Capabilities  Every observability capability specified in Section 5.1
+      MUST be accompanied by operator-verifiable metrics and explicit
+      pass/fail acceptance criteria so that supervision mechanisms can
+      be empirically tested prior to and during production deployment.
+      Specifically:
+
+      *  Trajectory Completeness (verifying OBS-1 through OBS-4):
+         Operators MUST be able to measure trajectory capture
+         completeness (ratio of recorded reasoning steps, tool inputs/
+         outputs, and inter-agent messages to actual runtime
+         invocations) and telemetry export latency.  A passing result
+         requires zero unrecorded tool executions (100% action capture)
+         and export delivery within the operator-configured
+         observability window.
+
+      *  Integrity and Redaction Efficacy (verifying OBS-5 and OBS-6):
+         Operators MUST be able to verify cryptographic tamper-evidence
+         via automated hash-chain validation (passing result: 100%
+         verification success on unaltered logs and deterministic
+         detection of any modified or omitted record) and measure
+         redaction accuracy against test datasets containing sensitive
+         patterns (passing result: zero leakage of restricted
+         credentials or PII without stripping required diagnostic
+         fields).
+
+      *  Benchmarking Alignment: Benchmarking methodologies, reference
+         workloads, and standardized test procedures for evaluating
+         these observability metrics SHOULD align with relevant
+         benchmarking frameworks developed in the IETF Benchmarking and
+         Performance Measurement Working Group (BPM).
 
 5.2.  Control Requirements
 
@@ -552,19 +670,24 @@ Table of Contents
 
    CTL-2: Maximum Blast Radius Limits : The framework must enforce a
    configurable maximum blast radius for each agent action, restricting
-   potential impact across device counts, link counts, service impact,
-   customer scope, and traffic volume.  The agent must evaluate the
-   blast radius before execution and abort any action exceeding
-   configured thresholds unless explicitly overridden by a human
-   operator.
+   potential impact across device counts, link counts, compute or
+   accelerator nodes,service impact, customer scope, and traffic volume.
+   For example, in AI data center operations, blast radius limits
+   prevent an automated fault-remediation action from simultaneously
+   disrupting or draining thousands of interconnected GPU/accelerator
+   nodes.  The agent must evaluate the blast radius before execution and
+   abort any action exceeding configured thresholds unless explicitly
+   overridden by a human operator.
 
    CTL-3: Rate Limiting and Concurrency Control : The framework must
    enforce rate limits and concurrency controls on agent actions to
-   prevent automation storms from overwhelming network devices or the
-   management plane.  Agents must comply with per-device, per-operator,
-   and global rate limits, as well as maximum concurrent task
-   thresholds.  Exceeded actions must be queued or rejected with
-   explicit feedback.
+   prevent automation storms from overwhelming managed infrastructure or
+   the management plane — such as machine-speed remediation loops
+   issuing rapid, cascading configuration or workload-drain changes
+   across a high-density fabric and serving cluster.  Agents must comply
+   with per-device, per endpoint, per-operator, and global rate limits,
+   as well as maximum concurrent task thresholds.  Exceeded actions must
+   be queued or rejected with explicit feedback.
 
    CTL-4: Action Cancellation Semantics : The framework must define and
    support explicit cancellation semantics across three action states:
@@ -628,12 +751,13 @@ Table of Contents
    MUST be halted until conflicts are resolved or overridden by a human
    supervisor.
 
-   CTL-12: Deterministic Authority Precedence : The framework must
-   enforce a deterministic hierarchy across four control sources: Human
-   Operators (highest precedence), Supervisor Agents, Orchestrators, and
-   Autonomous Agents.  When conflicting instructions are received,
-   higher-precedence sources MUST preempt lower-precedence ones, and
-   lower-precedence sources MUST receive preemption notifications.
+   CTL-12: Deterministic Authority Precedence {#authority-precedence} :
+   The framework must enforce a deterministic hierarchy across four
+   control sources: Human Operators (highest precedence), Supervisor
+   Agents, Orchestrators, and Autonomous Agents.  When conflicting
+   instructions are received, higher-precedence sources MUST preempt
+   lower-precedence ones, and lower-precedence sources MUST receive
+   preemption notifications.
 
    CTL-13: Intent Validation and Alignment : The framework must ensure
    agents validate high-level network intents received from operators or
@@ -701,19 +825,21 @@ Table of Contents
          pausing, terminating) must be executed independently of the
          agent's internal LLM reasoning state or responsiveness or other
          agent's runtime execution, i.e., the framework MUST support
-         out-of-band emergency pause or kill-switch signals in cases
-         where an agent encounters a major failure (e.g., infinite
-         reasoning loops, deadlocks) or becomes totally unresponsive
-         without affecting the other agent's runtime execution.
+         out-of-band emergency pause or kill-switch signals with bound
+         intervention latency in cases where an agent encounters a major
+         failure (e.g., infinite reasoning loops, deadlocks) or becomes
+         totally unresponsive without affecting the other agent's
+         runtime execution.
 
    *  Verification and reporting ：The framework must support explicit
       acknowledgement and effect reporting for intervention commands
       (e.g., termination, pause, stop), distinguishing between "command
       accepted" and "command applied".  The agent enforcement plane must
-      return the state of the intervention target before and after the
-      command, the intervention result (completed, partially completed,
-      failed, unknown), and the failure reason, and should support
-      timeout reporting and retry semantics.
+      return the state of the intervention target within bound
+      intervention latency before and after the command, the
+      intervention result (completed, partially completed, failed,
+      unknown), and the failure reason, and should support timeout
+      reporting and retry semantics.
 
 5.3.2.  Post-execution Rollback
 
