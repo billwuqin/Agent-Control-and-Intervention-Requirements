@@ -298,6 +298,14 @@ Table of Contents
 
                         Figure 2: ICON Architecture
 
+   The Agent Supervision Plane and Agent Enforcement Plane represent
+   logical functional roles rather than a requirement for a centralized
+   platform.  In multi-domain environments, autonomous agents may
+   operate inside independently administered domain controllers that
+   retain authoritative network context and local execution control,
+   while exposing standardized ICON interfaces for federated, cross-
+   domain supervision.
+
 4.1.  Human Oversight
 
    Human oversight represents the top-level authority of the agent
@@ -814,6 +822,14 @@ Table of Contents
    environments and enable dynamic adjustment of operational boundaries
    (e.g., tightening permissions from read-write to read-only) based on
    real-time network operational health and threat levels.
+
+   CTL-18: Federated Multi-Domain Supervision : ICON MUST support
+   interoperable supervision across independently administered network
+   domains without requiring a centralized supervisory platform or a
+   common agent runtime.  Local domain controllers MUST retain
+   authoritative network context and domain-level operational authority
+   while adhering to deterministic degraded-mode behaviors (CTL-14) if
+   cross-domain supervisory connectivity is interrupted.
 
 5.3.  Intervention Requirements
 
