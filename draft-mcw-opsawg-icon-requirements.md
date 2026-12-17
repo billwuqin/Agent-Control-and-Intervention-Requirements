@@ -62,6 +62,11 @@ normative:
 
 informative:
 
+  IEEE-1588:
+    title: "Standard for a Precision Clock Synchronization Protocol for Networked Measurement and Control Systems"
+    target: https://ieeexplore.ieee.org/document/4579760
+    date: March 2008
+
 --- abstract
 
 This document defines architecture and a set of requirements for Observability, Control,
@@ -237,6 +242,12 @@ serves as the structural foundation to derive the requirements specified in {{re
 ~~~~
 {: #arch title="ICON Architecture" artwork-align="center"}
 
+The Agent Supervision Plane and Agent Enforcement Plane represent logical functional roles
+rather than a requirement for a centralized platform. In multi-domain environments, autonomous
+agents may operate inside independently administered domain controllers that retain authoritative
+network context and local execution control, while exposing standardized ICON interfaces for
+federated, cross-domain supervision.
+
 ## Human Oversight
 
 Human oversight represents the top-level authority of the agent management. It provides the
@@ -284,9 +295,22 @@ supervisory plane might include other technical and operational pillars such as 
 management, which are out of the scope of this draft.
 
  * Observability:
- : It receives observation streams transmitted from downstream agent enforcement plane. It provides
-   human operators with comprehensive agent behavioral visibility and the ability to identify
-   operational anomalies or performance drifts.
+ : It receives observation streams transmitted from the downstream Agent Enforcement Plane, providing
+   human operators and supervisory logic with comprehensive behavioral visibility and the ability to
+   identify operational anomalies or performance drifts. Within this component, a Quality Gate Evaluation
+   function assesses incoming streams, workflow checkpoints, and proposed state transitions against
+   predefined criteria across two complementary dimensions:
+
+     - Agent Performance Evaluation: Assesses goal progress, efficiency, resource consumption, and
+       behavioral drift against operational baselines to inform adaptive policy adjustments, throttling,
+       or trajectory redirection.
+
+     - Agent Failure and Safety Evaluation: Detects policy or guardrail breaches, invariant violations,
+       tool-execution errors, and cascading faults to trigger immediate runtime intervention (such as
+       action holds, suspension, termination, or recovery).
+
+   Outcomes from both evaluations SHOULD be exposed by the Observability component as standardized
+   observable events that explicitly distinguish performance degradation from failure or safety violations.
 
  * Policy Control:
  : It acts as the centralized Policy Decision Point (PDP) {{?RFC3198}} that translates human
@@ -330,6 +354,12 @@ execution, including before task processing, before tool invocation or network a
 and before delivering a final response. It also accepts and applies Agent Control and
 Intervention Signals received from the Agent supervisory Plane.
 
+While internal model weights and transient inference context remain outside the scope of
+ICON, persistent or shared agent memory stores (e.g., external vector databases, shared
+knowledge bases, or cross-session context repositories) accessed through mediated interfaces
+fall within the Agent Enforcement Plane. Read/write access to these stores is subject to
+policy enforcement, and modifications to persistent or shared agent memory SHOULD be emitted
+as observable events.
 
 ### Function Modules & Tools {#functions}
 
@@ -385,11 +415,13 @@ The observability requirements are organized into the following categories:
   :  The framework must support visibility into complete agent
      execution trajectories, including reasoning CoT, actions planning,
      executed steps, and network observations.  In a network change
-     scenario, e.g., it must include capturing the specific mapping
-     from the agents' reasoning chain and action planning to the
-     generated network configuration diffs (e.g., CLI changes, Yang patches)
-     and the subsequent network state observations, enabling end-to-end
-     traceability from thinking to network effect.
+     scenario, e.g., it must include capturing the specific mapping from
+     the agents' reasoning chain and action planning to the generated
+     network configuration diffs (e.g., CLI changes, Yang patches)
+     and the subsequent network state observations including baseline
+     (pre-change) and post-change states tied to the affected network
+     resources, enabling end-to-end traceability from thinking to network
+     effect.
 
   OBS-2: Reasoning and Knowledge Provenance
   :  The framework must support visibility into reasoning provenance,
@@ -403,7 +435,8 @@ The observability requirements are organized into the following categories:
   OBS-3: Tool Invocation Capture
   :  The framework must capture the complete input/output of
      all tools (Skills, APIs, CLIs, scripts) invoked by the agent, including
-     tool selection logic and parameter bindings, and execution results.
+     tool selection logic and parameter bindings, and execution results (distinct
+     from downstream network and service outcomes captured under OBS-5).
 
   OBS-4: Human-on-the-Loop and Multi-Agent Delegation
   :  It must capture human expert interventions (e.g., kill switch, pause, rollback),
@@ -411,15 +444,38 @@ The observability requirements are organized into the following categories:
      In case of multi-agent collaboration, the framework must track inter-agent
      communication messages, task delegation paths, anddynamic collaboration.
 
+ OSB-5: Network-Aware Outcome Correlation (Optional)
+ :  Agent execution traces and tool invocation results alone do not establish whether
+    an operation achieved its intended network or service objective. While operators
+    typically rely on existing network assurance and telemetry mechanisms to verify
+    operational success, an agent observability interface MAY additionally correlate
+    and expose agent actions alongside affected network resources (e.g.,network topology,
+    devices, interfaces), operational intent, relevant network-state changes, and
+    observed service outcomes (e.g.,Post-change service health, SLA/KPI metrics). When
+    supported, this correlation SHOULD distinguish between successful agent execution
+    (e.g., a successful API call) and successful network operation (e.g., service recovery
+    or SLA compliance).
+
 ###  Data Governance and Accountability {#obs-governance}
 
-  OBS-5: Telemetry Integrity and Completeness Protection
+  OBS-5: Tamper-Proof Logging and Lossless Evidence Emission
+  :  The framework MUST record all agent actions, reasoning steps, and intervention
+     signals in tamper-proof, immutable audit logs so that agents cannot alter or
+     erase their operational history. For network-impacting or state-modifying
+     operations, the observability interface MUST NOT apply destructive sampling or
+     truncation that discards decision evidence, and MUST emit structured, human-readable
+     records enabling supervisors to inspect and evaluate agent behavior. Post-hoc
+     archival retention schedules, cryptographic completeness attestation, and
+     third-party audit verification of these records are out of scope for ICON
+     and are addressed by dedicated auditing frameworks such as
+     {{?I-D.kuehlewind-audit-architecture}}.
+  OBS-6: Telemetry Integrity and Completeness Protection
   :  The framework must support tamper-evident mechanisms (e.g.,
      cryptographic hashing) to prevent unauthorized alteration or omission
      of execution trajectories.
      This ensures the integrity and completeness of observability data.
 
-  OBS-6: Privacy Protection
+  OBS-7: Privacy Protection
   :  The framework must apply dynamic redaction to sensitive data,
      including prompt text, network topology information, Personally
      Identifiable Information (PII), and credentials before telemetry
@@ -427,7 +483,7 @@ The observability requirements are organized into the following categories:
      context-aware and applied only when disclosing views. It must not
      impede the diagnostic value of the telemetry for authorized operators.
 
-  OBS-7: Accountability
+  OBS-8: Accountability
   :  The framework must support immutable audit logging of agent
      execution, enabling attribution of network outcomes (e.g., service
      degradation, configuration drift, new alarms) to specific intent
@@ -437,20 +493,36 @@ The observability requirements are organized into the following categories:
      state or newly raised alarms to the specific historical reasoning
      or tool/API invocation action that triggered it.
 
+  OBS-8: Input Context Provenance and Freshness References
+  :  To ensure supervisory systems can verify that an agent's reasoning
+     was grounded in valid, authorized inputs without duplicating underlying
+     network telemetry, the agent observability interface SHOULD expose
+     lightweight metadata references describing the operational context
+     consumed during decision-making. Specifically, these references SHOULD
+     identify:
+       - Source Provenance: An identifier or reference to the authoritative source or tool output from which the input context was retrieved.
+       - Data Freshness: The collection timestamp or validity window of the consumed context, enabling supervisors to distinguish current state from stale or cached inputs.
+       - Read Authorization Scope: The identity, role, or access scope under which the agent retrieved the context.
+     Exposing these metadata references MUST NOT require replicating raw operational payloads, sensitive configuration state, or internal model reasoning within the agent observability stream.
+
 ###  Observability Infrastructure Requirements {#obs-infrastructure}
 
   OBS-8: Authoritative Clock Synchronization & Event Ordering
-  :  The framework must provide an authoritative clock source and a
-     causal event-ordering model (Event-Ordering Model) across all
-     distributed components. This ensures that agent reasoning steps,
-     tool invocations, and network state changes are associated
-     with a globally consistent timestamp baseline across distributed
-     environments. Note that a timestamp is only reliable
-     evidence when the quality of the underlying clock is known. The trajectory
-     record should include clock-quality metadata for each recorded event:
-     - Synchronization state of the clock
-     - Estimated clock offset
-     - Error bound
+  :  The framework MUST rely on an authoritative clock source and a causal
+     event-ordering model across all distributed components so that agent
+     reasoning steps, tool invocations, and network state changes are
+     associated with a globally consistent timestamp baseline. ICON MUST
+     NOT define separate clock-quality semantics; instead, it MUST reuse
+     existing network time-synchronization mechanisms — such as PTP
+     {{IEEE-1588}}, or NTP {{?RFC5905}} where PTP is unavailable — and
+     identify the clock domain to which each timestamp belongs.
+
+     Where the supervised agent holds administrative authority over the
+     synchronization plane that stamps its own trajectory records (e.g.,
+     managing PTP grandmaster selection or failover), existing
+     synchronization-plane metadata (synchronization state, estimated
+     offset, and error bound) SHOULD be observed independently of the
+     supervised agent and carried alongside the timestamp and clock domain.
 
   OBS-9: Telemetry Pipeline Resilience
   :  The observability pipeline must support adaptive backpressure,
@@ -462,22 +534,34 @@ The observability requirements are organized into the following categories:
      detect data loss, transmission latency, or connectivity
      disruptions at telemetry collectors in real time.
 
+  OBS-10: Integration with Existing Network Telemetry Infrastructure
+  :  ICON MUST NOT require a separate or duplicate network observability
+     infrastructure where existing network management and telemetry mechanisms
+     (e.g., YANG-Push, BMP, IPFIX, syslog, and alarm management systems) can be
+     reused. Instead, agent observability mechanisms SHOULD expose standardized
+     correlation identifiers (such as execution IDs, timestamps, and target
+     resource identifiers) to support correlation with existing network events,
+     alarms, performance measurements, topology, and configuration state, including
+     external outcome verification.
+
 ###  Agent Metrics Collection {#obs-metrics}
 
-  OBS-10: Operational Health, Resource, and Efficiency Metrics
+  OBS-11: Operational Health, Resource, and Efficiency Metrics
   :  The framework must support the collection of metrics characterizing
      agent operational health, cost, and efficiency. This includes, but is
      not limited to failed tool/API invocation rates, action execution
      latency, configuration rollback rates, token consumption, Agent
      reasoning latency including Time to First Token (TTFT) and Time Per Output
      Token (TPOT), task completion rates and Mean Time To Repair (MTTR).
-     Where an agent manages AI infrastructure or model-serving endpoints,
-     the observability framework should also distinguish between metrics
-     characterizing the agent's own inference performance and corresponding
-     Agent operational metrics (such as TTFT and TPOT) collected
-     from the managed environment to assess operational impact.
+     taking an agent managing AI infrastructure or model-serving endpoints as an example,
+     the observability framework SHOULD distinguish between agent operational
+     telemetry characterizing the agent's own reasoning and inference performance
+     (e.g., agent reasoning TTFT/TPOT, token consumption, and tool-call latency)
+     and inference serving telemetry (e.g., serving-stack TTFT/TPOT, request
+     queue depth, and KV-cache metrics) collected from the managed environment
+     via existing telemetry mechanisms to assess operational impact.
 
-  OBS-11: Behavioral and Performance Drift Detection
+  OBS-12: Behavioral and Performance Drift Detection
   :  The framework MUST support continuous detection of agent behavioral,
      reasoning, and performance drift relative to an operator-defined
      baseline. To enable operators to verify compliance, the observability
@@ -517,10 +601,18 @@ The observability requirements are organized into the following categories:
     identify the responsible agent instance, the target memory store or namespace,
     the operation type, and a reference or cryptographic digest of the modified state
     to enable drift detection and agent state rollback correlation.
+  
+  OBS-14: Operational Outcome Metrics
+  :  In addition to tracking internal agent execution and model performance
+     (e.g., reasoning latency, token consumption, and tool invocation success
+     rates), agent metrics SHOULD capture operational task outcomes—such as
+     intent fulfillment rate, rollback/intervention frequency, and post-action
+     verification status—derived from correlation with existing network
+     assurance mechanisms.
 
 ### Observability Verification and Evaluation
 
-  OBS-12: Measurable Verification Criteria for Observability Capabilities
+  OBS-13: Measurable Verification Criteria for Observability Capabilities
   :   Every observability capability specified in Section 5.1 MUST be accompanied
       by operator-verifiable metrics and explicit pass/fail acceptance criteria so
       that supervision mechanisms can be empirically tested prior to and during
@@ -561,12 +653,13 @@ The control requirements are organized into the following categories:
 ### Agent Execution Guardrails and Risk Control {#ctl-execution}
 
  CTL-1: Action Risk Classification
-    : The framework must require an agent to classify the risk level of any
-      action (e.g., Low, Medium, High, Critical) prior to execution. The
-      classification must consider the operation type, target device roles,
-      and potential impact on network stability. Downstream policy engines
-      must consume this risk level to enforce differentiated approval
-      workflows and constraints.
+    : The framework MUST classify the risk level (e.g., Low, Medium, High,
+      Critical) of every proposed agent action — distinguishing benign
+      read-only diagnostics from state-modifying operations — prior to
+      execution, based on operation type, target device roles/criticality,
+      operational constraints, and potential impact on network stability.
+      Downstream policy engines must consume this risk level to enforce
+      differentiated approval workflows and constraints.
 
    CTL-2: Maximum Blast Radius Limits
       : The framework must enforce a configurable maximum blast radius for
@@ -629,18 +722,27 @@ The control requirements are organized into the following categories:
     : The framework must support a progressive authorization mechanism for
       Autonomous Agents during the deployment (e.g., from read-only,
       to restricted write, to autonomous execution), and the ability to
-      downgrade authorization levels during operation based on assessment
-      results.
+      immediately downgrade or or revoke operational authority during execution
+      based on assessment results or policy triggers.
+
+   CTRL-X: Authority Preservation and Delegation Boundaries
+    :  Agent control mechanisms MUST reuse existing domain authorization policies,
+       preserve resource access constraints, and MUST NOT allow delegated agents
+       or supervisory systems to expand permissions beyond their authorized
+       operational scope.
 
 ### Policy Precedence and Concurrency Control {#ctl-concurrency}
 
-   CTL-10: Change Attribution and Distributed Locking
-    : The framework must support change attribution tracking and distributed
-      locking mechanisms for concurrent multi-agent or human-agent operations.
-      An agent MUST acquire a lock (containing owner identity, target scope,
-      and expiration time) on target resources prior to initiating changes.
-      Conflicting requests MUST be queued or rejected with clear conflict
-      notifications.
+   CTL-10: Change Attribution and Concurrency Control
+    :  The framework MUST support change attribution tracking and concurrency
+       control mechanisms to detect and resolve conflicting concurrent operations
+       across multiple agents, automation loops, or human operators acting on
+       shared managed resources. The framework MUST coordinate access to target
+       resources—reusing existing managed-domain concurrency or transaction
+       mechanisms where available, without prescribing a specific locking protocol
+       — and MUST queue, serialize, or reject conflicting requests with clear
+       conflict notifications while respecting domain policies (CTL-11) and
+       authority precedence (CTL-12).
 
    CTL-11: Cross-Domain Policy Conflict Resolution
       : The framework must implement deterministic cross-domain policy conflict
@@ -665,7 +767,7 @@ The control requirements are organized into the following categories:
 
 ### Agent Control Resilience {#ctl-resilience}
 
- CTL-14: Degraded Behavior on Control Plane Unreachability
+   CTL-14: Degraded Behavior on Control Plane Unreachability
     : The framework must define deterministic degradation behaviors when an
       agent loses connectivity with the ICON control/management plane. Agents
       MUST support at least one configurable fallback mode: (a) Fail-Safe
@@ -692,6 +794,14 @@ The control requirements are organized into the following categories:
       operational boundaries (e.g., tightening permissions from read-write to
       read-only) based on real-time network operational health and threat levels.
 
+   CTL-18: Federated Multi-Domain Supervision
+      :  ICON MUST support interoperable supervision across independently administered
+      network domains without requiring a centralized supervisory platform or a common
+      agent runtime. Local domain controllers MUST retain authoritative network context
+      and domain-level operational authority while adhering to deterministic
+      degraded-mode behaviors (CTL-14) if cross-domain supervisory connectivity is
+      interrupted.
+
 ## Intervention Requirements
 
 The intervention requirements are organized into the following categories:
@@ -710,27 +820,34 @@ INT-1: Execution Interruption
 : The supervisor must be able to immediately stop or redirect or isolate or report a running
    agent's runtime execution.
 
-* Pause and Stop
-: The framework must support a temporary operational pause that preserves the execution
-  state (e.g., giving human operators time to analyze before  deciding on further action),
-  as well as a hard stop that terminates execution with or without instant configuration
-  rollback when an agent is actively causing network instability.
+  * Pause and Stop
+  : The framework must support a temporary operational pause that preserves the execution
+    state (e.g., giving human operators time to analyze before  deciding on further action),
+    as well as a hard stop that terminates execution with or without instant configuration
+    rollback when an agent is actively causing network instability.
+  * Emergency Intervention
+  : Emergency intervention operations (e.g., pausing, terminating) must be executed
+    independently of the agent's internal LLM reasoning state or responsiveness or
+    other agent's runtime execution, i.e., the framework MUST support out-of-band
+    emergency pause or kill-switch signals with bound intervention latency in cases
+    where an agent encounters a major failure (e.g., infinite reasoning loops, deadlocks)
+    or becomes totally unresponsive without affecting the other agent's runtime execution.
+  * Verification and reporting
+  ：The framework must support explicit acknowledgement and effect reporting for
+    intervention commands (e.g., termination, pause, stop), distinguishing between
+    "command accepted" and "command applied". The agent enforcement plane must return
+    the state of the intervention target within bound intervention latency before and after
+    the command, the intervention result (completed, partially completed, failed, unknown),
+    and the failure reason, and should support timeout reporting and retry semantics.
 
-* Emergency Intervention
-: Emergency intervention operations (e.g., pausing, terminating) must be executed
-  independently of the agent's internal LLM reasoning state or responsiveness or
-  other agent's runtime execution, i.e., the framework MUST support out-of-band
-  emergency pause or kill-switch signals with bound intervention latency in cases
-  where an agent encounters a major failure (e.g., infinite reasoning loops, deadlocks)
-  or becomes totally unresponsive without affecting the other agent's runtime execution.
-
-* Verification and reporting
-：The framework must support explicit acknowledgement and effect reporting for
-  intervention commands (e.g., termination, pause, stop), distinguishing between
-  "command accepted" and "command applied". The agent enforcement plane must return
-  the state of the intervention target within bound intervention latency before and after
-  the command, the intervention result (completed, partially completed, failed, unknown),
-  and the failure reason, and should support timeout reporting and retry semantics.
+* Agent vs. Network Operation State Separation
+: Intervention interfaces MUST distinguish the agent's runtime execution state (e.g.,
+  running, paused, stopped) from the execution state of underlying network operations
+  already initiated by that agent (e.g., pending, in progress, partially completed,
+  completed, or failed). Because halting an agent process does not automatically terminate
+  asynchronous or in-flight network changes, intervention acknowledgments MUST explicitly
+  indicate both whether the agent accepted the intervention command and whether the
+  underlying network operations were halted, left in progress, or require rollback (INT-2).
 
 ### Post-execution Rollback {#int-rollback}
 
@@ -740,42 +857,59 @@ INT-2: Rollback and Recovery
   Based on the severity and impact of the failure, the rollback granularities
   SHOULD include:
 
- * Agent Workflow Level
- : Reverts a specific step or a subset of execution steps within the agent's
-    execution chain, without canceling the overall task. This is applicable
-    for localized errors. For example, When an agent is onboarding a network
-    device, the supervisor rolls back only a failed post-configuration script
-    execution step while keeping the successfully downloaded boot image.
+  * Agent Workflow Level
+  : Reverts a specific step or a subset of execution steps within the agent's
+     execution chain, without canceling the overall task. This is applicable
+     for localized errors. For example, When an agent is onboarding a network
+     device, the supervisor rolls back only a failed post-configuration script
+     execution step while keeping the successfully downloaded boot image.
+  * Agent Task Level
+  : Reverts an entire task execution, performing a comprehensive rollback of all
+  network operations introduced since the initiation of the task. This is used as
+  an emergency mechanism for severe failures where the agent's entire execution is
+  failed. For example, when an agent fails to provision a network service, the
+  supervisor triggers a full task rollback to wipe out the entire provisioning
+  attempts across all affected nodes.
+  * Agent Context Level
+  : Reverts all network operations across multiple related tasks bound by the
+  same context. This acts as an ultimate rollback mechanism to reset the entire
+  multi-turn interaction or back to its original historical baseline. For example,
+  during a multi-turn network troubleshooting conversation, an agent executes three
+  tasks under the same context to mitigate an anomaly. If supervisor realizes the
+  entire investigation pathway was flawed, they may select context level rollback
+  to comprehensively wipe out all configuration changes made across all three tasks
+  in this specific context.
 
- * Agent Task Level
- : Reverts an entire task execution, performing a comprehensive rollback of all
- network operations introduced since the initiation of the task. This is used as
- an emergency mechanism for severe failures where the agent's entire execution is
- failed. For example, when an agent fails to provision a network service, the
- supervisor triggers a full task rollback to wipe out the entire provisioning
- attempts across all affected nodes.
-
- * Agent Context Level
- : Reverts all network operations across multiple related tasks bound by the
- same context. This acts as an ultimate rollback mechanism to reset the entire
- multi-turn interaction or back to its original historical baseline. For example,
- during a multi-turn network troubleshooting conversation, an agent executes three
- tasks under the same context to mitigate an anomaly. If supervisor realizes the
- entire investigation pathway was flawed, they may select context level rollback
- to comprehensively wipe out all configuration changes made across all three tasks
- in this specific context.
+Because stopping an agent does not automatically restore the network to its prior
+state—and direct rollback may not always be possible or safe for partially completed
+or non-reversible network operations—intervention mechanisms SHOULD support coordination
+with existing network-management recovery, validation, and rollback mechanisms (e.g.,
+configuration checkpoints, confirmed commits, or orchestrator transaction recovery)
+as well as compensating actions when direct reversal is unsafe. Following any rollback
+or compensating action, the framework SHOULD verify and report the resulting operational
+state to the supervisor.
 
 ### Escalation {#int-escalation}
 
 INT-3: Escalation
-: The framework must support the mechanism to allow the agent to route operational
-decisions, anomalies, and conflicts to a higher authority. An escalation is used
-when the current level (operator or agent) cannot or should not resolve the
-situation without supervision. During an escalation event, the framework must
-preserve the agent's runtime context and its full reasoning provenance trail
-to enable a seamless handover.
+: The framework MUST support configurable escalation mechanisms allowing an agent or
+  enforcement plane to route operational decisions, anomalies, and conflicts to a higher
+  authority based on operational risk (CTL-1), action type, and authorization policies
+  (CTL-8). Escalation policies SHOULD distinguish between operations permitted to
+  proceed autonomously under progressive autonomy rules (CTL-9), operations suspended
+  for explicit human approval (CTL-8), and operations explicitly denied by policy without
+  escalation. During an escalation event, the framework MUST preserve the agent's runtime
+  context and its full reasoning provenance trail (OBS-2) to enable a seamless handover.
 
 ### Correction {#int-correction}
+
+Supervisory systems SHOULD correlate corrective actions with post-execution
+network-state and service-outcome verification—using existing observability
+correlation identifiers (OBS-1, OBS-8) and external network assurance mechanisms
+without requiring additional intervention protocol extensions. Post-action
+verification SHOULD enable the supervisor to identify and report whether the
+corrective action achieved a successful outcome, partial success, unintended
+network changes, or unresolved operational deviations.
 
 INT-4: Correction
 : The supervisor MUST be able to correct an autonomous agent failure through
