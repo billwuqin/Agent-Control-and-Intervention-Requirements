@@ -798,7 +798,6 @@ INT-2: Rollback and Recovery
   failed. For example, when an agent fails to provision a network service, the
   supervisor triggers a full task rollback to wipe out the entire provisioning
   attempts across all affected nodes.
-  
   * Agent Context Level
   : Reverts all network operations across multiple related tasks bound by the
   same context. This acts as an ultimate rollback mechanism to reset the entire
