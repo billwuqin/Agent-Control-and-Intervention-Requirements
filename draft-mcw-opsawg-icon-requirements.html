@@ -1795,7 +1795,7 @@ or SLA compliance).<a href="#section-5.1.1-1.10.1" class="pilcrow">¶</a></p>
 <a href="#section-5.1.2" class="section-number selfRef">5.1.2. </a><a href="#name-data-governance-and-account" class="section-name selfRef">Data Governance and Accountability</a>
           </h4>
 <span class="break"></span><dl class="dlParallel" id="section-5.1.2-1">
-            <dt id="section-5.1.2-1.1">OBS-5: Tamper-Proof Logging and Lossless Evidence Emission</dt>
+            <dt id="section-5.1.2-1.1">OBS-6: Tamper-Proof Logging and Lossless Evidence Emission</dt>
             <dd style="margin-left: 1.5em" id="section-5.1.2-1.2">
               <p id="section-5.1.2-1.2.1">The framework <span class="bcp14">MUST</span> record all agent actions, reasoning steps, and intervention
 signals in tamper-proof, immutable audit logs so that agents cannot alter or
@@ -1807,7 +1807,7 @@ archival retention schedules, cryptographic completeness attestation, and
 third-party audit verification of these records are out of scope for ICON
 and are addressed by dedicated auditing frameworks such as
 <span>[<a href="#I-D.kuehlewind-audit-architecture" class="cite xref">I-D.kuehlewind-audit-architecture</a>]</span>.
-  OBS-6: Telemetry Integrity and Completeness Protection<a href="#section-5.1.2-1.2.1" class="pilcrow">¶</a></p>
+  OBS-7: Telemetry Integrity and Completeness Protection<a href="#section-5.1.2-1.2.1" class="pilcrow">¶</a></p>
 </dd>
             <dd class="break"></dd>
 <dt id="section-5.1.2-1.3"></dt>
@@ -1818,7 +1818,7 @@ of execution trajectories.
 This ensures the integrity and completeness of observability data.<a href="#section-5.1.2-1.4.1" class="pilcrow">¶</a></p>
 </dd>
             <dd class="break"></dd>
-<dt id="section-5.1.2-1.5">OBS-7: Privacy Protection</dt>
+<dt id="section-5.1.2-1.5">OBS-8: Privacy Protection</dt>
             <dd style="margin-left: 1.5em" id="section-5.1.2-1.6">
               <p id="section-5.1.2-1.6.1">The framework must apply dynamic redaction to sensitive data,
 including prompt text, network topology information, Personally
@@ -1828,7 +1828,7 @@ context-aware and applied only when disclosing views. It must not
 impede the diagnostic value of the telemetry for authorized operators.<a href="#section-5.1.2-1.6.1" class="pilcrow">¶</a></p>
 </dd>
             <dd class="break"></dd>
-<dt id="section-5.1.2-1.7">OBS-8: Accountability</dt>
+<dt id="section-5.1.2-1.7">OBS-9: Accountability</dt>
             <dd style="margin-left: 1.5em" id="section-5.1.2-1.8">
               <p id="section-5.1.2-1.8.1">The framework must support immutable audit logging of agent
 execution, enabling attribution of network outcomes (e.g., service
@@ -1840,7 +1840,7 @@ state or newly raised alarms to the specific historical reasoning
 or tool/API invocation action that triggered it.<a href="#section-5.1.2-1.8.1" class="pilcrow">¶</a></p>
 </dd>
             <dd class="break"></dd>
-<dt id="section-5.1.2-1.9">OBS-8: Input Context Provenance and Freshness References</dt>
+<dt id="section-5.1.2-1.9">OBS-10: Input Context Provenance and Freshness References</dt>
             <dd style="margin-left: 1.5em" id="section-5.1.2-1.10">
               <p id="section-5.1.2-1.10.1">To ensure supervisory systems can verify that an agent's reasoning
 was grounded in valid, authorized inputs without duplicating underlying
@@ -1863,7 +1863,7 @@ Exposing these metadata references <span class="bcp14">MUST NOT</span> require r
 <a href="#section-5.1.3" class="section-number selfRef">5.1.3. </a><a href="#name-observability-infrastructur" class="section-name selfRef">Observability Infrastructure Requirements</a>
           </h4>
 <span class="break"></span><dl class="dlParallel" id="section-5.1.3-1">
-            <dt id="section-5.1.3-1.1">OBS-8: Authoritative Clock Synchronization &amp; Event Ordering</dt>
+            <dt id="section-5.1.3-1.1">OBS-11: Authoritative Clock Synchronization &amp; Event Ordering</dt>
             <dd style="margin-left: 1.5em" id="section-5.1.3-1.2">
               <p id="section-5.1.3-1.2.1">The framework <span class="bcp14">MUST</span> rely on an authoritative clock source and a causal
 event-ordering model across all distributed components so that agent
@@ -1880,7 +1880,7 @@ offset, and error bound) <span class="bcp14">SHOULD</span> be observed independe
 supervised agent and carried alongside the timestamp and clock domain.<a href="#section-5.1.3-1.2.2" class="pilcrow">¶</a></p>
 </dd>
             <dd class="break"></dd>
-<dt id="section-5.1.3-1.3">OBS-9: Telemetry Pipeline Resilience</dt>
+<dt id="section-5.1.3-1.3">OBS-12: Telemetry Pipeline Resilience</dt>
             <dd style="margin-left: 1.5em" id="section-5.1.3-1.4">
               <p id="section-5.1.3-1.4.1">The observability pipeline must support adaptive backpressure,
 dynamic sampling, and retention policies to prevent
@@ -1892,7 +1892,7 @@ detect data loss, transmission latency, or connectivity
 disruptions at telemetry collectors in real time.<a href="#section-5.1.3-1.4.1" class="pilcrow">¶</a></p>
 </dd>
             <dd class="break"></dd>
-<dt id="section-5.1.3-1.5">OBS-10: Integration with Existing Network Telemetry Infrastructure</dt>
+<dt id="section-5.1.3-1.5">OBS-13: Integration with Existing Network Telemetry Infrastructure</dt>
             <dd style="margin-left: 1.5em" id="section-5.1.3-1.6">
               <p id="section-5.1.3-1.6.1">ICON <span class="bcp14">MUST NOT</span> require a separate or duplicate network observability
 infrastructure where existing network management and telemetry mechanisms
@@ -1913,7 +1913,7 @@ external outcome verification.<a href="#section-5.1.3-1.6.1" class="pilcrow">¶<
 <a href="#section-5.1.4" class="section-number selfRef">5.1.4. </a><a href="#name-agent-metrics-collection" class="section-name selfRef">Agent Metrics Collection</a>
           </h4>
 <span class="break"></span><dl class="dlParallel" id="section-5.1.4-1">
-            <dt id="section-5.1.4-1.1">OBS-11: Operational Health, Resource, and Efficiency Metrics</dt>
+            <dt id="section-5.1.4-1.1">OBS-14: Operational Health, Resource, and Efficiency Metrics</dt>
             <dd style="margin-left: 1.5em" id="section-5.1.4-1.2">
               <p id="section-5.1.4-1.2.1">The framework must support the collection of metrics characterizing
 agent operational health, cost, and efficiency. This includes, but is
@@ -1930,7 +1930,7 @@ queue depth, and KV-cache metrics) collected from the managed environment
 via existing telemetry mechanisms to assess operational impact.<a href="#section-5.1.4-1.2.1" class="pilcrow">¶</a></p>
 </dd>
             <dd class="break"></dd>
-<dt id="section-5.1.4-1.3">OBS-12: Behavioral and Performance Drift Detection</dt>
+<dt id="section-5.1.4-1.3">OBS-15: Behavioral and Performance Drift Detection</dt>
             <dd style="margin-left: 1.5em" id="section-5.1.4-1.4">
               <p id="section-5.1.4-1.4.1">The framework <span class="bcp14">MUST</span> support continuous detection of agent behavioral,
 reasoning, and performance drift relative to an operator-defined
@@ -1958,7 +1958,7 @@ by the operator's assurance policy.<a href="#section-5.1.4-1.4.2.2.1" class="pil
               </ul>
 </dd>
             <dd class="break"></dd>
-<dt id="section-5.1.4-1.5">OBS-12: Quality Gate Evaluation Events</dt>
+<dt id="section-5.1.4-1.5">OBS-16: Quality Gate Evaluation Events</dt>
             <dd style="margin-left: 1.5em" id="section-5.1.4-1.6">
               <p id="section-5.1.4-1.6.1">Complementing the human escalation signals captured under OBS-4, the
 framework <span class="bcp14">SHOULD</span> expose the results of automated Quality Gate evaluations
@@ -1970,7 +1970,7 @@ the criteria or gate policy applied, the evaluation outcome (e.g., pass,
 fail, hold, or escalate), and a causal link to the triggering trajectory record.<a href="#section-5.1.4-1.6.1" class="pilcrow">¶</a></p>
 </dd>
             <dd class="break"></dd>
-<dt id="section-5.1.4-1.7">OBS-13: Externalized Agent Memory Modification Events</dt>
+<dt id="section-5.1.4-1.7">OBS-17: Externalized Agent Memory Modification Events</dt>
             <dd style="margin-left: 1.5em" id="section-5.1.4-1.8">
               <p id="section-5.1.4-1.8.1">Complementing read-side knowledge provenance (OBS-2) and tool invocation logs
 (OBS-3), when an agent creates, updates, or deletes entries in an externalized
@@ -1979,7 +1979,7 @@ framework <span class="bcp14">SHOULD</span> emit an observable state-modificatio
 identify the responsible agent instance, the target memory store or namespace,
 the operation type, and a reference or cryptographic digest of the modified state
 to enable drift detection and agent state rollback correlation.
-  OBS-14: Operational Outcome Metrics<a href="#section-5.1.4-1.8.1" class="pilcrow">¶</a></p>
+  OBS-18: Operational Outcome Metrics<a href="#section-5.1.4-1.8.1" class="pilcrow">¶</a></p>
 </dd>
             <dd class="break"></dd>
 <dt id="section-5.1.4-1.9"></dt>
@@ -2001,7 +2001,7 @@ assurance mechanisms.<a href="#section-5.1.4-1.10.1" class="pilcrow">¶</a></p>
 <a href="#section-5.1.5" class="section-number selfRef">5.1.5. </a><a href="#name-observability-verification-" class="section-name selfRef">Observability Verification and Evaluation</a>
           </h4>
 <span class="break"></span><dl class="dlParallel" id="section-5.1.5-1">
-            <dt id="section-5.1.5-1.1">OBS-13: Measurable Verification Criteria for Observability Capabilities</dt>
+            <dt id="section-5.1.5-1.1">OBS-19: Measurable Verification Criteria for Observability Capabilities</dt>
             <dd style="margin-left: 1.5em" id="section-5.1.5-1.2">
               <p id="section-5.1.5-1.2.1">Every observability capability specified in Section 5.1 <span class="bcp14">MUST</span> be accompanied
 by operator-verifiable metrics and explicit pass/fail acceptance criteria so
@@ -2144,12 +2144,12 @@ to the record ICON keeps of it.<a href="#section-5.2.2-1" class="pilcrow">¶</a>
       to restricted write, to autonomous execution), and the ability to
       immediately downgrade or or revoke operational authority during execution
       based on assessment results or policy triggers.<a href="#section-5.2.2-5" class="pilcrow">¶</a></p>
-<p id="section-5.2.2-6">CTRL-X: Authority Preservation and Delegation Boundaries
+<p id="section-5.2.2-6">CTRL-10: Authority Preservation and Delegation Boundaries
     :  Agent control mechanisms <span class="bcp14">MUST</span> reuse existing domain authorization policies,
        preserve resource access constraints, and <span class="bcp14">MUST NOT</span> allow delegated agents
        or supervisory systems to expand permissions beyond their authorized
        operational scope.<a href="#section-5.2.2-6" class="pilcrow">¶</a></p>
-<p id="section-5.2.2-7">CTL-18: Authorization Decision Record
+<p id="section-5.2.2-7">CTL-11: Authorization Decision Record
     : For each action, the framework <span class="bcp14">MUST</span> record the outcome of the
       authorization decision together with the result of each check the
       authorization layer evaluated, in evaluation order, so that the
@@ -2169,7 +2169,7 @@ to the record ICON keeps of it.<a href="#section-5.2.2-1" class="pilcrow">¶</a>
           <h4 id="name-policy-precedence-and-concu">
 <a href="#section-5.2.3" class="section-number selfRef">5.2.3. </a><a href="#name-policy-precedence-and-concu" class="section-name selfRef">Policy Precedence and Concurrency Control</a>
           </h4>
-<p id="section-5.2.3-1">CTL-10: Change Attribution and Concurrency Control
+<p id="section-5.2.3-1">CTL-12: Change Attribution and Concurrency Control
     :  The framework <span class="bcp14">MUST</span> support change attribution tracking and concurrency
        control mechanisms to detect and resolve conflicting concurrent operations
        across multiple agents, automation loops, or human operators acting on
@@ -2179,20 +2179,20 @@ to the record ICON keeps of it.<a href="#section-5.2.2-1" class="pilcrow">¶</a>
        — and <span class="bcp14">MUST</span> queue, serialize, or reject conflicting requests with clear
        conflict notifications while respecting domain policies (CTL-11) and
        authority precedence (CTL-12).<a href="#section-5.2.3-1" class="pilcrow">¶</a></p>
-<p id="section-5.2.3-2">CTL-11: Cross-Domain Policy Conflict Resolution
+<p id="section-5.2.3-2">CTL-13: Cross-Domain Policy Conflict Resolution
       : The framework must implement deterministic cross-domain policy conflict
       resolution. When an action spans multiple policy domains (e.g., routing,
       security, QoS, multi-vendor domains) and generates conflicts, the
       framework <span class="bcp14">MUST</span> resolve them using configurable priority models (e.g.,
       security policies take precedence over routing policies). Actions <span class="bcp14">MUST</span>
       be halted until conflicts are resolved or overridden by a human supervisor.<a href="#section-5.2.3-2" class="pilcrow">¶</a></p>
-<p id="section-5.2.3-3">CTL-12: Deterministic Authority Precedence {#authority-precedence}
+<p id="section-5.2.3-3">CTL-14: Deterministic Authority Precedence {#authority-precedence}
       : The framework must enforce a deterministic hierarchy across four control
       sources: Human Operators (highest precedence), Supervisor Agents,
       Orchestrators, and Autonomous Agents. When conflicting instructions are
       received, higher-precedence sources <span class="bcp14">MUST</span> preempt lower-precedence ones,
       and lower-precedence sources <span class="bcp14">MUST</span> receive preemption notifications.<a href="#section-5.2.3-3" class="pilcrow">¶</a></p>
-<p id="section-5.2.3-4">CTL-13: Intent Validation and Alignment
+<p id="section-5.2.3-4">CTL-15: Intent Validation and Alignment
       : The framework must ensure agents validate high-level network intents
       received from operators or upstream agents before execution. Agents <span class="bcp14">MUST</span>
       verify that generated configuration syntax and semantics strictly align
@@ -2204,30 +2204,30 @@ to the record ICON keeps of it.<a href="#section-5.2.2-1" class="pilcrow">¶</a>
           <h4 id="name-agent-control-resilience">
 <a href="#section-5.2.4" class="section-number selfRef">5.2.4. </a><a href="#name-agent-control-resilience" class="section-name selfRef">Agent Control Resilience</a>
           </h4>
-<p id="section-5.2.4-1">CTL-14: Degraded Behavior on Control Plane Unreachability
+<p id="section-5.2.4-1">CTL-16: Degraded Behavior on Control Plane Unreachability
     : The framework must define deterministic degradation behaviors when an
       agent loses connectivity with the ICON control/management plane. Agents
       <span class="bcp14">MUST</span> support at least one configurable fallback mode: (a) Fail-Safe
       (abort active/pending actions and enter read-only state), (b) Fail-Hold
       (complete current action but reject new requests), or (c) Fail-Local
       (continue execution using local cached authorizations).<a href="#section-5.2.4-1" class="pilcrow">¶</a></p>
-<p id="section-5.2.4-2">CTL-15: Management Plane High Availability and Geographic Isolation
+<p id="section-5.2.4-2">CTL-17: Management Plane High Availability and Geographic Isolation
       : The framework must support high availability and geographically isolated
       deployments for ICON management plane components across multiple availability
       zones with automated failover. Active operations <span class="bcp14">MUST</span> be safely recovered
       or re-evaluated by the backup primary control plane without duplicate
       executions or data loss.<a href="#section-5.2.4-2" class="pilcrow">¶</a></p>
-<p id="section-5.2.4-3">CTL-16: Intended vs. Actual State Reconciliation
+<p id="section-5.2.4-3">CTL-18: Intended vs. Actual State Reconciliation
       : The framework must support continuous reconciliation between intended
       network state and actual state derived from telemetry. When state drift
       is detected, agents <span class="bcp14">MUST</span> trigger idempotent automated remediation
       workflows unless explicitly disabled by operators.<a href="#section-5.2.4-3" class="pilcrow">¶</a></p>
-<p id="section-5.2.4-4">CTL-17: Dynamic Boundary Adaptation
+<p id="section-5.2.4-4">CTL-19: Dynamic Boundary Adaptation
       : The framework must support the injection of global coordination policies
       across multi-agent environments and enable dynamic adjustment of
       operational boundaries (e.g., tightening permissions from read-write to
       read-only) based on real-time network operational health and threat levels.<a href="#section-5.2.4-4" class="pilcrow">¶</a></p>
-<p id="section-5.2.4-5">CTL-18: Federated Multi-Domain Supervision
+<p id="section-5.2.4-5">CTL-20: Federated Multi-Domain Supervision
       :  ICON <span class="bcp14">MUST</span> support interoperable supervision across independently administered
       network domains without requiring a centralized supervisory platform or a common
       agent runtime. Local domain controllers <span class="bcp14">MUST</span> retain authoritative network context
@@ -2296,35 +2296,38 @@ or becomes totally unresponsive without affecting the other agent's runtime exec
 </dl>
 </li>
                 <li class="normal" id="section-5.3.1-1.2.2.3">
-                  <p id="section-5.3.1-1.2.2.3.1">Verification and reporting
-：The framework must support explicit acknowledgement and effect reporting for
+                  <span class="break"></span><dl class="dlParallel" id="section-5.3.1-1.2.2.3.1">
+                    <dt id="section-5.3.1-1.2.2.3.1.1">Verification and reporting</dt>
+                    <dd style="margin-left: 1.5em" id="section-5.3.1-1.2.2.3.1.2">
+                      <p id="section-5.3.1-1.2.2.3.1.2.1">The framework must support explicit acknowledgement and effect reporting for
 intervention commands (e.g., termination, pause, stop), distinguishing between
 "command accepted" and "command applied". The agent enforcement plane must return
 the state of the intervention target within bound intervention latency before and after
 the command, the intervention result (completed, partially completed, failed, unknown),
-and the failure reason, and should support timeout reporting and retry semantics.<a href="#section-5.3.1-1.2.2.3.1" class="pilcrow">¶</a></p>
-</li>
-              </ul>
+and the failure reason, and should support timeout reporting and retry semantics.<a href="#section-5.3.1-1.2.2.3.1.2.1" class="pilcrow">¶</a></p>
 </dd>
-          <dd class="break"></dd>
+                  <dd class="break"></dd>
 </dl>
-<ul class="normal">
-<li class="normal" id="section-5.3.1-2.1">
-              <span class="break"></span><dl class="dlParallel" id="section-5.3.1-2.1.1">
-                <dt id="section-5.3.1-2.1.1.1">Agent vs. Network Operation State Separation</dt>
-                <dd style="margin-left: 1.5em" id="section-5.3.1-2.1.1.2">
-                  <p id="section-5.3.1-2.1.1.2.1">Intervention interfaces <span class="bcp14">MUST</span> distinguish the agent's runtime execution state (e.g.,
+</li>
+                <li class="normal" id="section-5.3.1-1.2.2.4">
+                  <span class="break"></span><dl class="dlParallel" id="section-5.3.1-1.2.2.4.1">
+                    <dt id="section-5.3.1-1.2.2.4.1.1">Agent vs. Network Operation State Separation</dt>
+                    <dd style="margin-left: 1.5em" id="section-5.3.1-1.2.2.4.1.2">
+                      <p id="section-5.3.1-1.2.2.4.1.2.1">Intervention interfaces <span class="bcp14">MUST</span> distinguish the agent's runtime execution state (e.g.,
 running, paused, stopped) from the execution state of underlying network operations
 already initiated by that agent (e.g., pending, in progress, partially completed,
 completed, or failed). Because halting an agent process does not automatically terminate
 asynchronous or in-flight network changes, intervention acknowledgments <span class="bcp14">MUST</span> explicitly
 indicate both whether the agent accepted the intervention command and whether the
-underlying network operations were halted, left in progress, or require rollback (INT-2).<a href="#section-5.3.1-2.1.1.2.1" class="pilcrow">¶</a></p>
+underlying network operations were halted, left in progress, or require rollback (INT-2).<a href="#section-5.3.1-1.2.2.4.1.2.1" class="pilcrow">¶</a></p>
 </dd>
-              <dd class="break"></dd>
+                  <dd class="break"></dd>
 </dl>
 </li>
-          </ul>
+              </ul>
+</dd>
+          <dd class="break"></dd>
+</dl>
 </section>
 </div>
 <div id="int-rollback">
