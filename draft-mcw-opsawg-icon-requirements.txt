@@ -690,13 +690,35 @@ Table of Contents
          meeting minimum precision/recall bounds defined by the
          operator's assurance policy.
 
-   OBS-12: Operational Outcome Metrics  In addition to tracking internal
-      agent execution and model performance (e.g., reasoning latency,
-      token consumption, and tool invocation success rates), agent
-      metrics SHOULD capture operational task outcomes—such as intent
-      fulfillment rate, rollback/intervention frequency, and post-action
-      verification status—derived from correlation with existing network
-      assurance mechanisms.
+   OBS-12: Quality Gate Evaluation Events  Complementing the human
+      escalation signals captured under OBS-4, the framework SHOULD
+      expose the results of automated Quality Gate evaluations performed
+      by the Observability component of the Agent Supervisory Plane as
+      standardized observable events.  Each event SHOULD identify the
+      evaluation dimension (distinguishing agent performance evaluation
+      from agent failure and safety evaluation), the evaluated workflow
+      checkpoint or action identifier, the criteria or gate policy
+      applied, the evaluation outcome (e.g., pass, fail, hold, or
+      escalate), and a causal link to the triggering trajectory record.
+
+   OBS-13: Externalized Agent Memory Modification Events  Complementing
+      read-side knowledge provenance (OBS-2) and tool invocation logs
+      (OBS-3), when an agent creates, updates, or deletes entries in an
+      externalized or shared agent memory store mediated by the Agent
+      Enforcement Plane, the framework SHOULD emit an observable state-
+      modification event.  Each event SHOULD identify the responsible
+      agent instance, the target memory store or namespace, the
+      operation type, and a reference or cryptographic digest of the
+      modified state to enable drift detection and agent state rollback
+      correlation.  OBS-14: Operational Outcome Metrics
+
+      In addition to tracking internal agent execution and model
+      performance (e.g., reasoning latency, token consumption, and tool
+      invocation success rates), agent metrics SHOULD capture
+      operational task outcomes—such as intent fulfillment rate,
+      rollback/intervention frequency, and post-action verification
+      status—derived from correlation with existing network assurance
+      mechanisms.
 
 5.1.5.  Observability Verification and Evaluation
 

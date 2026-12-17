@@ -1958,14 +1958,38 @@ by the operator's assurance policy.<a href="#section-5.1.4-1.4.2.2.1" class="pil
               </ul>
 </dd>
             <dd class="break"></dd>
-<dt id="section-5.1.4-1.5">OBS-12: Operational Outcome Metrics</dt>
+<dt id="section-5.1.4-1.5">OBS-12: Quality Gate Evaluation Events</dt>
             <dd style="margin-left: 1.5em" id="section-5.1.4-1.6">
-              <p id="section-5.1.4-1.6.1">In addition to tracking internal agent execution and model performance
+              <p id="section-5.1.4-1.6.1">Complementing the human escalation signals captured under OBS-4, the
+framework <span class="bcp14">SHOULD</span> expose the results of automated Quality Gate evaluations
+performed by the Observability component of the Agent Supervisory Plane as
+standardized observable events. Each event <span class="bcp14">SHOULD</span> identify the evaluation
+dimension (distinguishing agent performance evaluation from agent failure
+and safety evaluation), the evaluated workflow checkpoint or action identifier,
+the criteria or gate policy applied, the evaluation outcome (e.g., pass,
+fail, hold, or escalate), and a causal link to the triggering trajectory record.<a href="#section-5.1.4-1.6.1" class="pilcrow">¶</a></p>
+</dd>
+            <dd class="break"></dd>
+<dt id="section-5.1.4-1.7">OBS-13: Externalized Agent Memory Modification Events</dt>
+            <dd style="margin-left: 1.5em" id="section-5.1.4-1.8">
+              <p id="section-5.1.4-1.8.1">Complementing read-side knowledge provenance (OBS-2) and tool invocation logs
+(OBS-3), when an agent creates, updates, or deletes entries in an externalized
+or shared agent memory store mediated by the Agent Enforcement Plane, the
+framework <span class="bcp14">SHOULD</span> emit an observable state-modification event. Each event <span class="bcp14">SHOULD</span>
+identify the responsible agent instance, the target memory store or namespace,
+the operation type, and a reference or cryptographic digest of the modified state
+to enable drift detection and agent state rollback correlation.
+  OBS-14: Operational Outcome Metrics<a href="#section-5.1.4-1.8.1" class="pilcrow">¶</a></p>
+</dd>
+            <dd class="break"></dd>
+<dt id="section-5.1.4-1.9"></dt>
+            <dd style="margin-left: 1.5em" id="section-5.1.4-1.10">
+              <p id="section-5.1.4-1.10.1">In addition to tracking internal agent execution and model performance
 (e.g., reasoning latency, token consumption, and tool invocation success
 rates), agent metrics <span class="bcp14">SHOULD</span> capture operational task outcomes—such as
 intent fulfillment rate, rollback/intervention frequency, and post-action
 verification status—derived from correlation with existing network
-assurance mechanisms.<a href="#section-5.1.4-1.6.1" class="pilcrow">¶</a></p>
+assurance mechanisms.<a href="#section-5.1.4-1.10.1" class="pilcrow">¶</a></p>
 </dd>
           <dd class="break"></dd>
 </dl>
