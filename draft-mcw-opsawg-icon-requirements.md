@@ -295,9 +295,22 @@ supervisory plane might include other technical and operational pillars such as 
 management, which are out of the scope of this draft.
 
  * Observability:
- : It receives observation streams transmitted from downstream agent enforcement plane. It provides
-   human operators with comprehensive agent behavioral visibility and the ability to identify
-   operational anomalies or performance drifts.
+ : It receives observation streams transmitted from the downstream Agent Enforcement Plane, providing
+   human operators and supervisory logic with comprehensive behavioral visibility and the ability to
+   identify operational anomalies or performance drifts. Within this component, a Quality Gate Evaluation
+   function assesses incoming streams, workflow checkpoints, and proposed state transitions against
+   predefined criteria across two complementary dimensions:
+
+     - Agent Performance Evaluation: Assesses goal progress, efficiency, resource consumption, and
+       behavioral drift against operational baselines to inform adaptive policy adjustments, throttling,
+       or trajectory redirection.
+
+     - Agent Failure and Safety Evaluation: Detects policy or guardrail breaches, invariant violations,
+       tool-execution errors, and cascading faults to trigger immediate runtime intervention (such as
+       action holds, suspension, termination, or recovery).
+
+   Outcomes from both evaluations SHOULD be exposed by the Observability component as standardized
+   observable events that explicitly distinguish performance degradation from failure or safety violations.
 
  * Policy Control:
  : It acts as the centralized Policy Decision Point (PDP) {{?RFC3198}} that translates human
@@ -341,6 +354,12 @@ execution, including before task processing, before tool invocation or network a
 and before delivering a final response. It also accepts and applies Agent Control and
 Intervention Signals received from the Agent supervisory Plane.
 
+While internal model weights and transient inference context remain outside the scope of
+ICON, persistent or shared agent memory stores (e.g., external vector databases, shared
+knowledge bases, or cross-session context repositories) accessed through mediated interfaces
+fall within the Agent Enforcement Plane. Read/write access to these stores is subject to
+policy enforcement, and modifications to persistent or shared agent memory SHOULD be emitted
+as observable events.
 
 ### Function Modules & Tools {#functions}
 
