@@ -1867,11 +1867,13 @@ not limited to failed tool/API invocation rates, action execution
 latency, configuration rollback rates, token consumption, Agent
 reasoning latency including Time to First Token (TTFT) and Time Per Output
 Token (TPOT), task completion rates and Mean Time To Repair (MTTR).
-Where an agent manages AI infrastructure or model-serving endpoints,
-the observability framework should also distinguish between metrics
-characterizing the agent's own inference performance and corresponding
-Agent operational metrics (such as TTFT and TPOT) collected
-from the managed environment to assess operational impact.<a href="#section-5.1.4-1.2.1" class="pilcrow">¶</a></p>
+taking an agent managing AI infrastructure or model-serving endpoints as an example,
+the observability framework <span class="bcp14">SHOULD</span> distinguish between agent operational
+telemetry characterizing the agent's own reasoning and inference performance
+(e.g., agent reasoning TTFT/TPOT, token consumption, and tool-call latency)
+and inference serving telemetry (e.g., serving-stack TTFT/TPOT, request
+queue depth, and KV-cache metrics) collected from the managed environment
+via existing telemetry mechanisms to assess operational impact.<a href="#section-5.1.4-1.2.1" class="pilcrow">¶</a></p>
 </dd>
             <dd class="break"></dd>
 <dt id="section-5.1.4-1.3">OBS-12: Behavioral and Performance Drift Detection</dt>
