@@ -1772,7 +1772,7 @@ In case of multi-agent collaboration, the framework must track inter-agent
 communication messages, task delegation paths, anddynamic collaboration.<a href="#section-5.1.1-1.8.1" class="pilcrow">¶</a></p>
 </dd>
             <dd class="break"></dd>
-<dt id="section-5.1.1-1.9">OSB-5: Network-Aware Outcome Correlation (Optional)</dt>
+<dt id="section-5.1.1-1.9">OBS-5: Network-Aware Outcome Correlation (Optional)</dt>
             <dd style="margin-left: 1.5em" id="section-5.1.1-1.10">
               <p id="section-5.1.1-1.10.1">Agent execution traces and tool invocation results alone do not establish whether
 an operation achieved its intended network or service objective. While operators
@@ -1806,11 +1806,10 @@ records enabling supervisors to inspect and evaluate agent behavior. Post-hoc
 archival retention schedules, cryptographic completeness attestation, and
 third-party audit verification of these records are out of scope for ICON
 and are addressed by dedicated auditing frameworks such as
-<span>[<a href="#I-D.kuehlewind-audit-architecture" class="cite xref">I-D.kuehlewind-audit-architecture</a>]</span>.
-  OBS-7: Telemetry Integrity and Completeness Protection<a href="#section-5.1.2-1.2.1" class="pilcrow">¶</a></p>
+<span>[<a href="#I-D.kuehlewind-audit-architecture" class="cite xref">I-D.kuehlewind-audit-architecture</a>]</span>.<a href="#section-5.1.2-1.2.1" class="pilcrow">¶</a></p>
 </dd>
             <dd class="break"></dd>
-<dt id="section-5.1.2-1.3"></dt>
+<dt id="section-5.1.2-1.3">OBS-7: Telemetry Integrity and Completeness Protection</dt>
             <dd style="margin-left: 1.5em" id="section-5.1.2-1.4">
               <p id="section-5.1.2-1.4.1">The framework must support tamper-evident mechanisms (e.g.,
 cryptographic hashing) to prevent unauthorized alteration or omission
@@ -1978,11 +1977,10 @@ or shared agent memory store mediated by the Agent Enforcement Plane, the
 framework <span class="bcp14">SHOULD</span> emit an observable state-modification event. Each event <span class="bcp14">SHOULD</span>
 identify the responsible agent instance, the target memory store or namespace,
 the operation type, and a reference or cryptographic digest of the modified state
-to enable drift detection and agent state rollback correlation.
-  OBS-18: Operational Outcome Metrics<a href="#section-5.1.4-1.8.1" class="pilcrow">¶</a></p>
+to enable drift detection and agent state rollback correlation.<a href="#section-5.1.4-1.8.1" class="pilcrow">¶</a></p>
 </dd>
             <dd class="break"></dd>
-<dt id="section-5.1.4-1.9"></dt>
+<dt id="section-5.1.4-1.9">OBS-18: Operational Outcome Metrics</dt>
             <dd style="margin-left: 1.5em" id="section-5.1.4-1.10">
               <p id="section-5.1.4-1.10.1">In addition to tracking internal agent execution and model performance
 (e.g., reasoning latency, token consumption, and tool invocation success
@@ -2144,7 +2142,7 @@ to the record ICON keeps of it.<a href="#section-5.2.2-1" class="pilcrow">¶</a>
       to restricted write, to autonomous execution), and the ability to
       immediately downgrade or or revoke operational authority during execution
       based on assessment results or policy triggers.<a href="#section-5.2.2-5" class="pilcrow">¶</a></p>
-<p id="section-5.2.2-6">CTRL-10: Authority Preservation and Delegation Boundaries
+<p id="section-5.2.2-6">CTL-10: Authority Preservation and Delegation Boundaries
     :  Agent control mechanisms <span class="bcp14">MUST</span> reuse existing domain authorization policies,
        preserve resource access constraints, and <span class="bcp14">MUST NOT</span> allow delegated agents
        or supervisory systems to expand permissions beyond their authorized

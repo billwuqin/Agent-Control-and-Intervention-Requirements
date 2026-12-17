@@ -536,7 +536,7 @@ Table of Contents
       must track inter-agent communication messages, task delegation
       paths, anddynamic collaboration.
 
-   OSB-5: Network-Aware Outcome Correlation (Optional)  Agent execution
+   OBS-5: Network-Aware Outcome Correlation (Optional)  Agent execution
       traces and tool invocation results alone do not establish whether
       an operation achieved its intended network or service objective.
       While operators typically rely on existing network assurance and
@@ -564,13 +564,13 @@ Table of Contents
       cryptographic completeness attestation, and third-party audit
       verification of these records are out of scope for ICON and are
       addressed by dedicated auditing frameworks such as
-      [I-D.kuehlewind-audit-architecture].  OBS-7: Telemetry Integrity
-      and Completeness Protection
+      [I-D.kuehlewind-audit-architecture].
 
-      The framework must support tamper-evident mechanisms (e.g.,
-      cryptographic hashing) to prevent unauthorized alteration or
-      omission of execution trajectories.  This ensures the integrity
-      and completeness of observability data.
+   OBS-7: Telemetry Integrity and Completeness Protection  The framework
+      must support tamper-evident mechanisms (e.g., cryptographic
+      hashing) to prevent unauthorized alteration or omission of
+      execution trajectories.  This ensures the integrity and
+      completeness of observability data.
 
    OBS-8: Privacy Protection  The framework must apply dynamic redaction
       to sensitive data, including prompt text, network topology
@@ -710,15 +710,15 @@ Table of Contents
       agent instance, the target memory store or namespace, the
       operation type, and a reference or cryptographic digest of the
       modified state to enable drift detection and agent state rollback
-      correlation.  OBS-18: Operational Outcome Metrics
+      correlation.
 
-      In addition to tracking internal agent execution and model
-      performance (e.g., reasoning latency, token consumption, and tool
-      invocation success rates), agent metrics SHOULD capture
-      operational task outcomes—such as intent fulfillment rate,
-      rollback/intervention frequency, and post-action verification
-      status—derived from correlation with existing network assurance
-      mechanisms.
+   OBS-18: Operational Outcome Metrics  In addition to tracking internal
+      agent execution and model performance (e.g., reasoning latency,
+      token consumption, and tool invocation success rates), agent
+      metrics SHOULD capture operational task outcomes—such as intent
+      fulfillment rate, rollback/intervention frequency, and post-action
+      verification status—derived from correlation with existing network
+      assurance mechanisms.
 
 5.1.5.  Observability Verification and Evaluation
 
@@ -853,7 +853,7 @@ Table of Contents
    immediately downgrade or or revoke operational authority during
    execution based on assessment results or policy triggers.
 
-   CTRL-10: Authority Preservation and Delegation Boundaries : Agent
+   CTL-10: Authority Preservation and Delegation Boundaries : Agent
    control mechanisms MUST reuse existing domain authorization policies,
    preserve resource access constraints, and MUST NOT allow delegated
    agents or supervisory systems to expand permissions beyond their
