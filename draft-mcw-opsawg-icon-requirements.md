@@ -444,7 +444,7 @@ The observability requirements are organized into the following categories:
      In case of multi-agent collaboration, the framework must track inter-agent
      communication messages, task delegation paths, anddynamic collaboration.
 
- OSB-5: Network-Aware Outcome Correlation (Optional)
+ OBS-5: Network-Aware Outcome Correlation (Optional)
  :  Agent execution traces and tool invocation results alone do not establish whether
     an operation achieved its intended network or service objective. While operators
     typically rely on existing network assurance and telemetry mechanisms to verify
@@ -469,6 +469,7 @@ The observability requirements are organized into the following categories:
      third-party audit verification of these records are out of scope for ICON
      and are addressed by dedicated auditing frameworks such as
      {{?I-D.kuehlewind-audit-architecture}}.
+  
   OBS-7: Telemetry Integrity and Completeness Protection
   :  The framework must support tamper-evident mechanisms (e.g.,
      cryptographic hashing) to prevent unauthorized alteration or omission
@@ -601,6 +602,7 @@ The observability requirements are organized into the following categories:
     identify the responsible agent instance, the target memory store or namespace,
     the operation type, and a reference or cryptographic digest of the modified state
     to enable drift detection and agent state rollback correlation.
+  
   OBS-18: Operational Outcome Metrics
   :  In addition to tracking internal agent execution and model performance
      (e.g., reasoning latency, token consumption, and tool invocation success
@@ -736,7 +738,7 @@ to the record ICON keeps of it.
       immediately downgrade or or revoke operational authority during execution
       based on assessment results or policy triggers.
 
-   CTRL-10: Authority Preservation and Delegation Boundaries
+   CTL-10: Authority Preservation and Delegation Boundaries
     :  Agent control mechanisms MUST reuse existing domain authorization policies,
        preserve resource access constraints, and MUST NOT allow delegated agents
        or supervisory systems to expand permissions beyond their authorized
