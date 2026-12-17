@@ -2317,50 +2317,57 @@ to enable a seamless handover.<a href="#section-5.3.3-1.2.1" class="pilcrow">¶<
           <h4 id="name-correction">
 <a href="#section-5.3.4" class="section-number selfRef">5.3.4. </a><a href="#name-correction" class="section-name selfRef">Correction</a>
           </h4>
-<span class="break"></span><dl class="dlParallel" id="section-5.3.4-1">
-            <dt id="section-5.3.4-1.1">INT-4: Correction</dt>
-            <dd style="margin-left: 1.5em" id="section-5.3.4-1.2">
-              <p id="section-5.3.4-1.2.1">The supervisor <span class="bcp14">MUST</span> be able to correct an autonomous agent failure through
-any of the following mechanisms:<a href="#section-5.3.4-1.2.1" class="pilcrow">¶</a></p>
+<p id="section-5.3.4-1">Supervisory systems <span class="bcp14">SHOULD</span> correlate corrective actions with post-execution
+network-state and service-outcome verification—using existing observability
+correlation identifiers (OBS-1, OBS-8) and external network assurance mechanisms
+without requiring additional intervention protocol extensions. Post-action
+verification <span class="bcp14">SHOULD</span> enable the supervisor to identify and report whether the
+corrective action achieved a successful outcome, partial success, unintended
+network changes, or unresolved operational deviations.<a href="#section-5.3.4-1" class="pilcrow">¶</a></p>
+<span class="break"></span><dl class="dlParallel" id="section-5.3.4-2">
+            <dt id="section-5.3.4-2.1">INT-4: Correction</dt>
+            <dd style="margin-left: 1.5em" id="section-5.3.4-2.2">
+              <p id="section-5.3.4-2.2.1">The supervisor <span class="bcp14">MUST</span> be able to correct an autonomous agent failure through
+any of the following mechanisms:<a href="#section-5.3.4-2.2.1" class="pilcrow">¶</a></p>
 </dd>
           <dd class="break"></dd>
 </dl>
 <ul class="normal">
-<li class="normal" id="section-5.3.4-2.1">
-              <span class="break"></span><dl class="dlParallel" id="section-5.3.4-2.1.1">
-                <dt id="section-5.3.4-2.1.1.1">Providing Refined Intent</dt>
-                <dd style="margin-left: 1.5em" id="section-5.3.4-2.1.1.2">
-                  <p id="section-5.3.4-2.1.1.2.1">Clarifying or refining the high-level intent when the agent misinterprets
- the operational goal.<a href="#section-5.3.4-2.1.1.2.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-5.3.4-3.1">
+              <span class="break"></span><dl class="dlParallel" id="section-5.3.4-3.1.1">
+                <dt id="section-5.3.4-3.1.1.1">Providing Refined Intent</dt>
+                <dd style="margin-left: 1.5em" id="section-5.3.4-3.1.1.2">
+                  <p id="section-5.3.4-3.1.1.2.1">Clarifying or refining the high-level intent when the agent misinterprets
+ the operational goal.<a href="#section-5.3.4-3.1.1.2.1" class="pilcrow">¶</a></p>
 </dd>
               <dd class="break"></dd>
 </dl>
 </li>
-            <li class="normal" id="section-5.3.4-2.2">
-              <span class="break"></span><dl class="dlParallel" id="section-5.3.4-2.2.1">
-                <dt id="section-5.3.4-2.2.1.1">Injecting Additional Operational Constraints</dt>
-                <dd style="margin-left: 1.5em" id="section-5.3.4-2.2.1.2">
-                  <p id="section-5.3.4-2.2.1.2.1">Appending runtime network constraints or specific limits.<a href="#section-5.3.4-2.2.1.2.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-5.3.4-3.2">
+              <span class="break"></span><dl class="dlParallel" id="section-5.3.4-3.2.1">
+                <dt id="section-5.3.4-3.2.1.1">Injecting Additional Operational Constraints</dt>
+                <dd style="margin-left: 1.5em" id="section-5.3.4-3.2.1.2">
+                  <p id="section-5.3.4-3.2.1.2.1">Appending runtime network constraints or specific limits.<a href="#section-5.3.4-3.2.1.2.1" class="pilcrow">¶</a></p>
 </dd>
               <dd class="break"></dd>
 </dl>
 </li>
-            <li class="normal" id="section-5.3.4-2.3">
-              <span class="break"></span><dl class="dlParallel" id="section-5.3.4-2.3.1">
-                <dt id="section-5.3.4-2.3.1.1">Providing Missing or Correcting network context</dt>
-                <dd style="margin-left: 1.5em" id="section-5.3.4-2.3.1.2">
-                  <p id="section-5.3.4-2.3.1.2.1">supplying missing, updated or corrected network knowledge, telemetry data,
- or topological information that the agent relied on during its reasoning loop.<a href="#section-5.3.4-2.3.1.2.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-5.3.4-3.3">
+              <span class="break"></span><dl class="dlParallel" id="section-5.3.4-3.3.1">
+                <dt id="section-5.3.4-3.3.1.1">Providing Missing or Correcting network context</dt>
+                <dd style="margin-left: 1.5em" id="section-5.3.4-3.3.1.2">
+                  <p id="section-5.3.4-3.3.1.2.1">supplying missing, updated or corrected network knowledge, telemetry data,
+ or topological information that the agent relied on during its reasoning loop.<a href="#section-5.3.4-3.3.1.2.1" class="pilcrow">¶</a></p>
 </dd>
               <dd class="break"></dd>
 </dl>
 </li>
-            <li class="normal" id="section-5.3.4-2.4">
-              <span class="break"></span><dl class="dlParallel" id="section-5.3.4-2.4.1">
-                <dt id="section-5.3.4-2.4.1.1">Modifying Pending Actions or Planned Configuration Changes</dt>
-                <dd style="margin-left: 1.5em" id="section-5.3.4-2.4.1.2">
-                  <p id="section-5.3.4-2.4.1.2.1">Adjusting the agent's generating configuration, tool selections, parameters,
- or execution order before they are applied to the network.<a href="#section-5.3.4-2.4.1.2.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-5.3.4-3.4">
+              <span class="break"></span><dl class="dlParallel" id="section-5.3.4-3.4.1">
+                <dt id="section-5.3.4-3.4.1.1">Modifying Pending Actions or Planned Configuration Changes</dt>
+                <dd style="margin-left: 1.5em" id="section-5.3.4-3.4.1.2">
+                  <p id="section-5.3.4-3.4.1.2.1">Adjusting the agent's generating configuration, tool selections, parameters,
+ or execution order before they are applied to the network.<a href="#section-5.3.4-3.4.1.2.1" class="pilcrow">¶</a></p>
 </dd>
               <dd class="break"></dd>
 </dl>
