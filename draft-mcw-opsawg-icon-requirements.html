@@ -1708,11 +1708,13 @@ layer is intentionally treated as an abstract entity in this framework.<a href="
               <p id="section-5.1.1-1.2.1">The framework must support visibility into complete agent
 execution trajectories, including reasoning CoT, actions planning,
 executed steps, and network observations.  In a network change
-scenario, e.g., it must include capturing the specific mapping
-from the agents' reasoning chain and action planning to the
-generated network configuration diffs (e.g., CLI changes, Yang patches)
-and the subsequent network state observations, enabling end-to-end
-traceability from thinking to network effect.<a href="#section-5.1.1-1.2.1" class="pilcrow">¶</a></p>
+scenario, e.g., it must include capturing the specific mapping from
+the agents' reasoning chain and action planning to the generated
+network configuration diffs (e.g., CLI changes, Yang patches)
+and the subsequent network state observations including baseline
+(pre-change) and post-change states tied to the affected network
+resources, enabling end-to-end traceability from thinking to network
+effect.<a href="#section-5.1.1-1.2.1" class="pilcrow">¶</a></p>
 </dd>
             <dd class="break"></dd>
 <dt id="section-5.1.1-1.3">OBS-2: Reasoning and Knowledge Provenance</dt>
@@ -1730,7 +1732,8 @@ external information influenced the agent's reasoning steps.<a href="#section-5.
             <dd style="margin-left: 1.5em" id="section-5.1.1-1.6">
               <p id="section-5.1.1-1.6.1">The framework must capture the complete input/output of
 all tools (Skills, APIs, CLIs, scripts) invoked by the agent, including
-tool selection logic and parameter bindings, and execution results.<a href="#section-5.1.1-1.6.1" class="pilcrow">¶</a></p>
+tool selection logic and parameter bindings, and execution results (distinct
+from downstream network and service outcomes captured under OBS-5).<a href="#section-5.1.1-1.6.1" class="pilcrow">¶</a></p>
 </dd>
             <dd class="break"></dd>
 <dt id="section-5.1.1-1.7">OBS-4: Human-on-the-Loop and Multi-Agent Delegation</dt>
@@ -1739,6 +1742,20 @@ tool selection logic and parameter bindings, and execution results.<a href="#sec
 escalation handling, and feedback signals on agent actions in the workflows.
 In case of multi-agent collaboration, the framework must track inter-agent
 communication messages, task delegation paths, anddynamic collaboration.<a href="#section-5.1.1-1.8.1" class="pilcrow">¶</a></p>
+</dd>
+            <dd class="break"></dd>
+<dt id="section-5.1.1-1.9">OSB-5: Network-Aware Outcome Correlation (Optional)</dt>
+            <dd style="margin-left: 1.5em" id="section-5.1.1-1.10">
+              <p id="section-5.1.1-1.10.1">Agent execution traces and tool invocation results alone do not establish whether
+an operation achieved its intended network or service objective. While operators
+typically rely on existing network assurance and telemetry mechanisms to verify
+operational success, an agent observability interface <span class="bcp14">MAY</span> additionally correlate
+and expose agent actions alongside affected network resources (e.g.,network topology,
+devices, interfaces), operational intent, relevant network-state changes, and
+observed service outcomes (e.g.,Post-change service health, SLA/KPI metrics). When
+supported, this correlation <span class="bcp14">SHOULD</span> distinguish between successful agent execution
+(e.g., a successful API call) and successful network operation (e.g., service recovery
+or SLA compliance).<a href="#section-5.1.1-1.10.1" class="pilcrow">¶</a></p>
 </dd>
           <dd class="break"></dd>
 </dl>
@@ -1750,7 +1767,7 @@ communication messages, task delegation paths, anddynamic collaboration.<a href=
 <a href="#section-5.1.2" class="section-number selfRef">5.1.2. </a><a href="#name-data-governance-and-account" class="section-name selfRef">Data Governance and Accountability</a>
           </h4>
 <span class="break"></span><dl class="dlParallel" id="section-5.1.2-1">
-            <dt id="section-5.1.2-1.1">OBS-5: Telemetry Integrity and Completeness Protection</dt>
+            <dt id="section-5.1.2-1.1">OBS-6: Telemetry Integrity and Completeness Protection</dt>
             <dd style="margin-left: 1.5em" id="section-5.1.2-1.2">
               <p id="section-5.1.2-1.2.1">The framework must support tamper-evident mechanisms (e.g.,
 cryptographic hashing) to prevent unauthorized alteration or omission
@@ -1758,7 +1775,7 @@ of execution trajectories.
 This ensures the integrity and completeness of observability data.<a href="#section-5.1.2-1.2.1" class="pilcrow">¶</a></p>
 </dd>
             <dd class="break"></dd>
-<dt id="section-5.1.2-1.3">OBS-6: Privacy Protection</dt>
+<dt id="section-5.1.2-1.3">OBS-7: Privacy Protection</dt>
             <dd style="margin-left: 1.5em" id="section-5.1.2-1.4">
               <p id="section-5.1.2-1.4.1">The framework must apply dynamic redaction to sensitive data,
 including prompt text, network topology information, Personally
@@ -1768,7 +1785,7 @@ context-aware and applied only when disclosing views. It must not
 impede the diagnostic value of the telemetry for authorized operators.<a href="#section-5.1.2-1.4.1" class="pilcrow">¶</a></p>
 </dd>
             <dd class="break"></dd>
-<dt id="section-5.1.2-1.5">OBS-7: Accountability</dt>
+<dt id="section-5.1.2-1.5">OBS-8: Accountability</dt>
             <dd style="margin-left: 1.5em" id="section-5.1.2-1.6">
               <p id="section-5.1.2-1.6.1">The framework must support immutable audit logging of agent
 execution, enabling attribution of network outcomes (e.g., service
@@ -1789,7 +1806,7 @@ or tool/API invocation action that triggered it.<a href="#section-5.1.2-1.6.1" c
 <a href="#section-5.1.3" class="section-number selfRef">5.1.3. </a><a href="#name-observability-infrastructur" class="section-name selfRef">Observability Infrastructure Requirements</a>
           </h4>
 <span class="break"></span><dl class="dlParallel" id="section-5.1.3-1">
-            <dt id="section-5.1.3-1.1">OBS-8: Authoritative Clock Synchronization &amp; Event Ordering</dt>
+            <dt id="section-5.1.3-1.1">OBS-9: Authoritative Clock Synchronization &amp; Event Ordering</dt>
             <dd style="margin-left: 1.5em" id="section-5.1.3-1.2">
               <p id="section-5.1.3-1.2.1">The framework must provide an authoritative clock source and a
 causal event-ordering model (Event-Ordering Model) across all
@@ -1804,7 +1821,7 @@ record should include clock-quality metadata for each recorded event:
 - Error bound<a href="#section-5.1.3-1.2.1" class="pilcrow">¶</a></p>
 </dd>
             <dd class="break"></dd>
-<dt id="section-5.1.3-1.3">OBS-9: Telemetry Pipeline Resilience</dt>
+<dt id="section-5.1.3-1.3">OBS-10: Telemetry Pipeline Resilience</dt>
             <dd style="margin-left: 1.5em" id="section-5.1.3-1.4">
               <p id="section-5.1.3-1.4.1">The observability pipeline must support adaptive backpressure,
 dynamic sampling, and retention policies to prevent
@@ -1814,6 +1831,18 @@ high-frequency tool invocation traces. The pipeline should
 additionally support self-health monitoring capabilities to
 detect data loss, transmission latency, or connectivity
 disruptions at telemetry collectors in real time.<a href="#section-5.1.3-1.4.1" class="pilcrow">¶</a></p>
+</dd>
+            <dd class="break"></dd>
+<dt id="section-5.1.3-1.5">OBS-10: Integration with Existing Network Telemetry Infrastructure</dt>
+            <dd style="margin-left: 1.5em" id="section-5.1.3-1.6">
+              <p id="section-5.1.3-1.6.1">ICON <span class="bcp14">MUST NOT</span> require a separate or duplicate network observability
+infrastructure where existing network management and telemetry mechanisms
+(e.g., YANG-Push, BMP, IPFIX, syslog, and alarm management systems) can be
+reused. Instead, agent observability mechanisms <span class="bcp14">SHOULD</span> expose standardized
+correlation identifiers (such as execution IDs, timestamps, and target
+resource identifiers) to support correlation with existing network events,
+alarms, performance measurements, topology, and configuration state, including
+external outcome verification.<a href="#section-5.1.3-1.6.1" class="pilcrow">¶</a></p>
 </dd>
           <dd class="break"></dd>
 </dl>
@@ -1825,7 +1854,7 @@ disruptions at telemetry collectors in real time.<a href="#section-5.1.3-1.4.1" 
 <a href="#section-5.1.4" class="section-number selfRef">5.1.4. </a><a href="#name-agent-metrics-collection" class="section-name selfRef">Agent Metrics Collection</a>
           </h4>
 <span class="break"></span><dl class="dlParallel" id="section-5.1.4-1">
-            <dt id="section-5.1.4-1.1">OBS-10: Operational Health, Resource, and Efficiency Metrics</dt>
+            <dt id="section-5.1.4-1.1">OBS-11: Operational Health, Resource, and Efficiency Metrics</dt>
             <dd style="margin-left: 1.5em" id="section-5.1.4-1.2">
               <p id="section-5.1.4-1.2.1">The framework must support the collection of metrics characterizing
 agent operational health, cost, and efficiency. This includes, but is
@@ -1840,7 +1869,7 @@ Agent operational metrics (such as TTFT and TPOT) collected
 from the managed environment to assess operational impact.<a href="#section-5.1.4-1.2.1" class="pilcrow">¶</a></p>
 </dd>
             <dd class="break"></dd>
-<dt id="section-5.1.4-1.3">OBS-11: Behavioral and Performance Drift Detection</dt>
+<dt id="section-5.1.4-1.3">OBS-12: Behavioral and Performance Drift Detection</dt>
             <dd style="margin-left: 1.5em" id="section-5.1.4-1.4">
               <p id="section-5.1.4-1.4.1">The framework <span class="bcp14">MUST</span> support continuous detection of agent behavioral,
 reasoning, and performance drift relative to an operator-defined
@@ -1867,6 +1896,16 @@ by the operator's assurance policy.<a href="#section-5.1.4-1.4.2.2.1" class="pil
 </li>
               </ul>
 </dd>
+            <dd class="break"></dd>
+<dt id="section-5.1.4-1.5">OBS-12: Operational Outcome Metrics</dt>
+            <dd style="margin-left: 1.5em" id="section-5.1.4-1.6">
+              <p id="section-5.1.4-1.6.1">In addition to tracking internal agent execution and model performance
+(e.g., reasoning latency, token consumption, and tool invocation success
+rates), agent metrics <span class="bcp14">SHOULD</span> capture operational task outcomes—such as
+intent fulfillment rate, rollback/intervention frequency, and post-action
+verification status—derived from correlation with existing network
+assurance mechanisms.<a href="#section-5.1.4-1.6.1" class="pilcrow">¶</a></p>
+</dd>
           <dd class="break"></dd>
 </dl>
 </section>
@@ -1877,7 +1916,7 @@ by the operator's assurance policy.<a href="#section-5.1.4-1.4.2.2.1" class="pil
 <a href="#section-5.1.5" class="section-number selfRef">5.1.5. </a><a href="#name-observability-verification-" class="section-name selfRef">Observability Verification and Evaluation</a>
           </h4>
 <span class="break"></span><dl class="dlParallel" id="section-5.1.5-1">
-            <dt id="section-5.1.5-1.1">OBS-12: Measurable Verification Criteria for Observability Capabilities</dt>
+            <dt id="section-5.1.5-1.1">OBS-13: Measurable Verification Criteria for Observability Capabilities</dt>
             <dd style="margin-left: 1.5em" id="section-5.1.5-1.2">
               <p id="section-5.1.5-1.2.1">Every observability capability specified in Section 5.1 <span class="bcp14">MUST</span> be accompanied
 by operator-verifiable metrics and explicit pass/fail acceptance criteria so
