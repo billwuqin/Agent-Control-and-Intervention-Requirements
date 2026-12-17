@@ -469,7 +469,6 @@ The observability requirements are organized into the following categories:
      third-party audit verification of these records are out of scope for ICON
      and are addressed by dedicated auditing frameworks such as
      {{?I-D.kuehlewind-audit-architecture}}.
-  
   OBS-7: Telemetry Integrity and Completeness Protection
   :  The framework must support tamper-evident mechanisms (e.g.,
      cryptographic hashing) to prevent unauthorized alteration or omission
