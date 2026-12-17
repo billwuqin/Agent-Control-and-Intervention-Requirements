@@ -822,12 +822,14 @@ state to the supervisor.
 ### Escalation {#int-escalation}
 
 INT-3: Escalation
-: The framework must support the mechanism to allow the agent to route operational
-decisions, anomalies, and conflicts to a higher authority. An escalation is used
-when the current level (operator or agent) cannot or should not resolve the
-situation without supervision. During an escalation event, the framework must
-preserve the agent's runtime context and its full reasoning provenance trail
-to enable a seamless handover.
+: The framework MUST support configurable escalation mechanisms allowing an agent or
+  enforcement plane to route operational decisions, anomalies, and conflicts to a higher
+  authority based on operational risk (CTL-1), action type, and authorization policies
+  (CTL-8). Escalation policies SHOULD distinguish between operations permitted to
+  proceed autonomously under progressive autonomy rules (CTL-9), operations suspended
+  for explicit human approval (CTL-8), and operations explicitly denied by policy without
+  escalation. During an escalation event, the framework MUST preserve the agent's runtime
+  context and its full reasoning provenance trail (OBS-2) to enable a seamless handover.
 
 ### Correction {#int-correction}
 
