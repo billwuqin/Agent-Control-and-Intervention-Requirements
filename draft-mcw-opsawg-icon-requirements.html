@@ -1832,18 +1832,6 @@ additionally support self-health monitoring capabilities to
 detect data loss, transmission latency, or connectivity
 disruptions at telemetry collectors in real time.<a href="#section-5.1.3-1.4.1" class="pilcrow">¶</a></p>
 </dd>
-            <dd class="break"></dd>
-<dt id="section-5.1.3-1.5">OBS-10: Integration with Existing Network Telemetry Infrastructure</dt>
-            <dd style="margin-left: 1.5em" id="section-5.1.3-1.6">
-              <p id="section-5.1.3-1.6.1">ICON <span class="bcp14">MUST NOT</span> require a separate or duplicate network observability
-infrastructure where existing network management and telemetry mechanisms
-(e.g., YANG-Push, BMP, IPFIX, syslog, and alarm management systems) can be
-reused. Instead, agent observability mechanisms <span class="bcp14">SHOULD</span> expose standardized
-correlation identifiers (such as execution IDs, timestamps, and target
-resource identifiers) to support correlation with existing network events,
-alarms, performance measurements, topology, and configuration state, including
-external outcome verification.<a href="#section-5.1.3-1.6.1" class="pilcrow">¶</a></p>
-</dd>
           <dd class="break"></dd>
 </dl>
 </section>
@@ -1895,16 +1883,6 @@ latency threshold while meeting minimum precision/recall bounds defined
 by the operator's assurance policy.<a href="#section-5.1.4-1.4.2.2.1" class="pilcrow">¶</a></p>
 </li>
               </ul>
-</dd>
-            <dd class="break"></dd>
-<dt id="section-5.1.4-1.5">OBS-12: Operational Outcome Metrics</dt>
-            <dd style="margin-left: 1.5em" id="section-5.1.4-1.6">
-              <p id="section-5.1.4-1.6.1">In addition to tracking internal agent execution and model performance
-(e.g., reasoning latency, token consumption, and tool invocation success
-rates), agent metrics <span class="bcp14">SHOULD</span> capture operational task outcomes—such as
-intent fulfillment rate, rollback/intervention frequency, and post-action
-verification status—derived from correlation with existing network
-assurance mechanisms.<a href="#section-5.1.4-1.6.1" class="pilcrow">¶</a></p>
 </dd>
           <dd class="break"></dd>
 </dl>
