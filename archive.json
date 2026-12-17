@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-13T11:51:17.999345+00:00",
+  "timestamp": "2026-12-17T04:46:10.772436+00:00",
   "repo": "billwuqin/Agent-Control-and-Intervention-Requirements",
   "labels": [
     {
@@ -203,9 +203,17 @@
       "labels": [],
       "body": "",
       "createdAt": "2026-10-04T15:06:06Z",
-      "updatedAt": "2026-10-04T15:06:06Z",
+      "updatedAt": "2026-12-16T14:24:22Z",
       "closedAt": null,
-      "comments": []
+      "comments": [
+        {
+          "author": "billwuqin",
+          "authorAssociation": "OWNER",
+          "body": "From ZhenQiang Li CMCC:\nc) It is stated that the interfaces between agent and agent, agent and Function Modules & Tools are out of scope of this document. However, I believe cross-agent task delegation events over these interfaces SHOULD be observable.\n [Qin Wu] Clearly, the underlying communication protocols used between agents (e.g., A2A) or between agents and tools (e.g., MCP) are outside the scope of this document, the Agent Enforcement Plane mediates these boundaries to maintain live supervisory visibility.\nHowever We need to be careful not to overlap with AUDIT.  Rather than defining new cross-domain audit or delegation record formats (which are addressed by related Security/AUDIT efforts), we might choose to  make the Enforcement Plane capture and correlate runtime execution context (such as parent-child trace identifiers and active sub-agent bindings) so the Agent Supervisory Plane can track cascading workflows and target runtime latency bounded interventions (e.g., pausing or terminating a specific sub-agent branch). \nAlternative, we can choose to reuse what AUDIT has already defined. I prefer the latter.\n",
+          "createdAt": "2026-12-16T14:24:22Z",
+          "updatedAt": "2026-12-16T14:24:22Z"
+        }
+      ]
     },
     {
       "number": 29,
@@ -1608,13 +1616,13 @@
       "labels": [],
       "body": "",
       "createdAt": "2026-12-10T12:40:00Z",
-      "updatedAt": "2026-12-10T12:44:32Z",
+      "updatedAt": "2026-12-16T12:36:16Z",
       "baseRepository": "billwuqin/Agent-Control-and-Intervention-Requirements",
       "baseRefName": "main",
       "baseRefOid": "0110fab3d64d3d3139668a906b2eb3d2a1217770",
       "headRepository": "billwuqin/Agent-Control-and-Intervention-Requirements",
       "headRefName": "billwuqin-patch-14",
-      "headRefOid": "c8fd9cfc229359c87d717bad950a0dc31ea946e8",
+      "headRefOid": "d05676b1a1e1215713b4535646dfd5a9387d4fff",
       "closedAt": null,
       "mergedAt": null,
       "mergedBy": null,
@@ -2091,6 +2099,92 @@
           "comments": []
         }
       ]
+    },
+    {
+      "number": 72,
+      "id": "PR_kwDOScGbnM8AAAABXLRB8A",
+      "title": "Section 5.2.2: external authorization decisions and the decision record",
+      "url": "https://github.com/billwuqin/Agent-Control-and-Intervention-Requirements/pull/72",
+      "state": "OPEN",
+      "author": "MoltyCel",
+      "authorAssociation": "NONE",
+      "assignees": [],
+      "labels": [],
+      "body": "",
+      "createdAt": "2026-12-15T18:58:07Z",
+      "updatedAt": "2026-12-16T13:28:01Z",
+      "baseRepository": "billwuqin/Agent-Control-and-Intervention-Requirements",
+      "baseRefName": "main",
+      "baseRefOid": "0110fab3d64d3d3139668a906b2eb3d2a1217770",
+      "headRepository": "MoltyCel/Agent-Control-and-Intervention-Requirements",
+      "headRefName": "MoltyCel-patch-1",
+      "headRefOid": "c6e926e5fb49359aa42e05427b98b1a38a6f6c73",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [
+        {
+          "author": "hernancapucci",
+          "authorAssociation": "NONE",
+          "body": "A small suggestion for CTL-18. When an authorization check consults an external input, the result of the check alone may not identify the information on which it relied. OBS-2 already addresses external source versions in agent reasoning, and PR #71 proposes provenance and freshness references for input context.\n\nCould CTL-18 similarly identify, where applicable and available, the external input and version reported as used by each check? If retrieval failed, that could be recorded separately from any previously retrieved copy that was used instead, since both can occur in the same decision.\n\nThis would support decision traceability without prescribing authorization logic or requiring any particular input. It would also not by itself show that the input determined the outcome.\n",
+          "createdAt": "2026-12-16T13:28:00Z",
+          "updatedAt": "2026-12-16T13:28:00Z"
+        }
+      ],
+      "reviews": []
+    },
+    {
+      "number": 73,
+      "id": "PR_kwDOScGbnM8AAAABXa9rUg",
+      "title": "Section 4 Quality Gate Evaluation and Agent Memory Access Policy Enforcement",
+      "url": "https://github.com/billwuqin/Agent-Control-and-Intervention-Requirements/pull/73",
+      "state": "OPEN",
+      "author": "billwuqin",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "From Zhenqiang Li, CMCC",
+      "createdAt": "2026-12-16T14:11:26Z",
+      "updatedAt": "2026-12-16T14:11:26Z",
+      "baseRepository": "billwuqin/Agent-Control-and-Intervention-Requirements",
+      "baseRefName": "main",
+      "baseRefOid": "0110fab3d64d3d3139668a906b2eb3d2a1217770",
+      "headRepository": "billwuqin/Agent-Control-and-Intervention-Requirements",
+      "headRefName": "billwuqin-patch-25",
+      "headRefOid": "54d6cf21a22e8992038dd227b70dad1baa5ed974",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [],
+      "reviews": []
+    },
+    {
+      "number": 74,
+      "id": "PR_kwDOScGbnM8AAAABXbKsAQ",
+      "title": "Section 5.1 Update to Agent Observability",
+      "url": "https://github.com/billwuqin/Agent-Control-and-Intervention-Requirements/pull/74",
+      "state": "OPEN",
+      "author": "billwuqin",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "Ffrom Zhenqiang Li CMCC",
+      "createdAt": "2026-12-16T14:22:21Z",
+      "updatedAt": "2026-12-16T14:22:21Z",
+      "baseRepository": "billwuqin/Agent-Control-and-Intervention-Requirements",
+      "baseRefName": "main",
+      "baseRefOid": "0110fab3d64d3d3139668a906b2eb3d2a1217770",
+      "headRepository": "billwuqin/Agent-Control-and-Intervention-Requirements",
+      "headRefName": "billwuqin-patch-26",
+      "headRefOid": "5f67f38261b097fb29a057404cb7462650bccbe6",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [],
+      "reviews": []
     }
   ]
 }
