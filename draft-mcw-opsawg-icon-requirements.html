@@ -1772,34 +1772,49 @@ or SLA compliance).<a href="#section-5.1.1-1.10.1" class="pilcrow">¶</a></p>
 <a href="#section-5.1.2" class="section-number selfRef">5.1.2. </a><a href="#name-data-governance-and-account" class="section-name selfRef">Data Governance and Accountability</a>
           </h4>
 <span class="break"></span><dl class="dlParallel" id="section-5.1.2-1">
-            <dt id="section-5.1.2-1.1">OBS-6: Telemetry Integrity and Completeness Protection</dt>
+            <dt id="section-5.1.2-1.1">OBS-5: Tamper-Proof Logging and Lossless Evidence Emission</dt>
             <dd style="margin-left: 1.5em" id="section-5.1.2-1.2">
-              <p id="section-5.1.2-1.2.1">The framework must support tamper-evident mechanisms (e.g.,
-cryptographic hashing) to prevent unauthorized alteration or omission
-of execution trajectories.
-This ensures the integrity and completeness of observability data.<a href="#section-5.1.2-1.2.1" class="pilcrow">¶</a></p>
+              <p id="section-5.1.2-1.2.1">The framework <span class="bcp14">MUST</span> record all agent actions, reasoning steps, and intervention
+signals in tamper-proof, immutable audit logs so that agents cannot alter or
+erase their operational history. For network-impacting or state-modifying
+operations, the observability interface <span class="bcp14">MUST NOT</span> apply destructive sampling or
+truncation that discards decision evidence, and <span class="bcp14">MUST</span> emit structured, human-readable
+records enabling supervisors to inspect and evaluate agent behavior. Post-hoc
+archival retention schedules, cryptographic completeness attestation, and
+third-party audit verification of these records are out of scope for ICON
+and are addressed by dedicated auditing frameworks such as
+<span>[<a href="#I-D.kuehlewind-audit-architecture" class="cite xref">I-D.kuehlewind-audit-architecture</a>]</span>.
+  OBS-6: Telemetry Integrity and Completeness Protection<a href="#section-5.1.2-1.2.1" class="pilcrow">¶</a></p>
 </dd>
             <dd class="break"></dd>
-<dt id="section-5.1.2-1.3">OBS-7: Privacy Protection</dt>
+<dt id="section-5.1.2-1.3"></dt>
             <dd style="margin-left: 1.5em" id="section-5.1.2-1.4">
-              <p id="section-5.1.2-1.4.1">The framework must apply dynamic redaction to sensitive data,
+              <p id="section-5.1.2-1.4.1">The framework must support tamper-evident mechanisms (e.g.,
+cryptographic hashing) to prevent unauthorized alteration or omission
+of execution trajectories.
+This ensures the integrity and completeness of observability data.<a href="#section-5.1.2-1.4.1" class="pilcrow">¶</a></p>
+</dd>
+            <dd class="break"></dd>
+<dt id="section-5.1.2-1.5">OBS-7: Privacy Protection</dt>
+            <dd style="margin-left: 1.5em" id="section-5.1.2-1.6">
+              <p id="section-5.1.2-1.6.1">The framework must apply dynamic redaction to sensitive data,
 including prompt text, network topology information, Personally
 Identifiable Information (PII), and credentials before telemetry
 data is persisted or exported. The redaction process must be
 context-aware and applied only when disclosing views. It must not
-impede the diagnostic value of the telemetry for authorized operators.<a href="#section-5.1.2-1.4.1" class="pilcrow">¶</a></p>
+impede the diagnostic value of the telemetry for authorized operators.<a href="#section-5.1.2-1.6.1" class="pilcrow">¶</a></p>
 </dd>
             <dd class="break"></dd>
-<dt id="section-5.1.2-1.5">OBS-8: Accountability</dt>
-            <dd style="margin-left: 1.5em" id="section-5.1.2-1.6">
-              <p id="section-5.1.2-1.6.1">The framework must support immutable audit logging of agent
+<dt id="section-5.1.2-1.7">OBS-8: Accountability</dt>
+            <dd style="margin-left: 1.5em" id="section-5.1.2-1.8">
+              <p id="section-5.1.2-1.8.1">The framework must support immutable audit logging of agent
 execution, enabling attribution of network outcomes (e.g., service
 degradation, configuration drift, new alarms) to specific intent
 interpretations, LLM inferences, tool/skill invocations, and
 actions for post-incident audit and compliance review. The
 framework must support reverse tracing from network operational
 state or newly raised alarms to the specific historical reasoning
-or tool/API invocation action that triggered it.<a href="#section-5.1.2-1.6.1" class="pilcrow">¶</a></p>
+or tool/API invocation action that triggered it.<a href="#section-5.1.2-1.8.1" class="pilcrow">¶</a></p>
 </dd>
           <dd class="break"></dd>
 </dl>
@@ -2438,6 +2453,10 @@ implementation and deployed systems.<a href="#section-6-2" class="pilcrow">¶</a
 <a href="#section-8.2" class="section-number selfRef">8.2. </a><a href="#name-informative-references" class="section-name selfRef">Informative References</a>
         </h3>
 <dl class="references">
+<dt id="I-D.kuehlewind-audit-architecture">[I-D.kuehlewind-audit-architecture]</dt>
+        <dd>
+<span class="refAuthor">Kühlewind, M.</span> and <span class="refAuthor">H. Birkholz</span>, <span class="refTitle">"An Architecture for Auditing Agent Delegation and Interactions"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-kuehlewind-audit-architecture-01</span>, <time datetime="2026-09-07" class="refDate">7 September 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-kuehlewind-audit-architecture-01">https://datatracker.ietf.org/doc/html/draft-kuehlewind-audit-architecture-01</a>&gt;</span>. </dd>
+<dd class="break"></dd>
 <dt id="I-D.wmz-nmrg-agent-ndt-arch">[I-D.wmz-nmrg-agent-ndt-arch]</dt>
         <dd>
 <span class="refAuthor">Wu, Q.</span>, <span class="refAuthor">Zhou, C.</span>, <span class="refAuthor">Contreras, L. M.</span>, <span class="refAuthor">Han, S.</span>, and <span class="refAuthor">Y. Hong</span>, <span class="refTitle">"Network Digital Twin and Agentic AI based Architecture for AI-driven Network Operations"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-wmz-nmrg-agent-ndt-arch-06</span>, <time datetime="2026-08-28" class="refDate">28 August 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-wmz-nmrg-agent-ndt-arch-06">https://datatracker.ietf.org/doc/html/draft-wmz-nmrg-agent-ndt-arch-06</a>&gt;</span>. </dd>
