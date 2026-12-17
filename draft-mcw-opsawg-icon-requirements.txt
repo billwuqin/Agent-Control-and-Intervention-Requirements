@@ -550,26 +550,32 @@ Table of Contents
 
 5.1.3.  Observability Infrastructure Requirements
 
-   OBS-9: Authoritative Clock Synchronization & Event Ordering  The
-      framework must provide an authoritative clock source and a causal
-      event-ordering model (Event-Ordering Model) across all distributed
-      components.  This ensures that agent reasoning steps, tool
-      invocations, and network state changes are associated with a
-      globally consistent timestamp baseline across distributed
-      environments.  Note that a timestamp is only reliable evidence
-      when the quality of the underlying clock is known.  The trajectory
-      record should include clock-quality metadata for each recorded
-      event: - Synchronization state of the clock - Estimated clock
-      offset - Error bound
+   OBS-8: Authoritative Clock Synchronization & Event Ordering  The
+      framework MUST rely on an authoritative clock source and a causal
+      event-ordering model across all distributed components so that
+      agent reasoning steps, tool invocations, and network state changes
+      are associated with a globally consistent timestamp baseline.
+      ICON MUST NOT define separate clock-quality semantics; instead, it
+      MUST reuse existing network time-synchronization mechanisms — such
+      as PTP [IEEE-1588], or NTP [RFC5905] where PTP is unavailable —
+      and identify the clock domain to which each timestamp belongs.
 
-   OBS-10: Telemetry Pipeline Resilience  The observability pipeline
-      must support adaptive backpressure, dynamic sampling, and
-      retention policies to prevent telemetry storms from overwhelming
-      collectors caused by, e.g., intensive agent Chain-of-Thought (CoT)
-      reasoning logs or high-frequency tool invocation traces.  The
-      pipeline should additionally support self-health monitoring
-      capabilities to detect data loss, transmission latency, or
-      connectivity disruptions at telemetry collectors in real time.
+      Where the supervised agent holds administrative authority over the
+      synchronization plane that stamps its own trajectory records
+      (e.g., managing PTP grandmaster selection or failover), existing
+      synchronization-plane metadata (synchronization state, estimated
+      offset, and error bound) SHOULD be observed independently of the
+      supervised agent and carried alongside the timestamp and clock
+      domain.
+
+   OBS-9: Telemetry Pipeline Resilience  The observability pipeline must
+      support adaptive backpressure, dynamic sampling, and retention
+      policies to prevent telemetry storms from overwhelming collectors
+      caused by, e.g., intensive agent Chain-of-Thought (CoT) reasoning
+      logs or high-frequency tool invocation traces.  The pipeline
+      should additionally support self-health monitoring capabilities to
+      detect data loss, transmission latency, or connectivity
+      disruptions at telemetry collectors in real time.
 
    OBS-10: Integration with Existing Network Telemetry Infrastructure  ICON
       MUST NOT require a separate or duplicate network observability
@@ -1032,11 +1038,21 @@ Table of Contents
               August 2026, <https://datatracker.ietf.org/doc/html/draft-
               wmz-nmrg-agent-ndt-arch-06>.
 
+   [IEEE-1588]
+              "Standard for a Precision Clock Synchronization Protocol
+              for Networked Measurement and Control Systems", March
+              2008, <https://ieeexplore.ieee.org/document/4579760>.
+
    [RFC3198]  Westerinen, A., Schnizlein, J., Strassner, J., Scherling,
               M., Quinn, B., Herzog, S., Huynh, A., Carlson, M., Perry,
               J., and S. Waldbusser, "Terminology for Policy-Based
               Management", RFC 3198, DOI 10.17487/RFC3198, November
               2001, <https://www.rfc-editor.org/rfc/rfc3198>.
+
+   [RFC5905]  Mills, D., Martin, J., Ed., Burbank, J., and W. Kasch,
+              "Network Time Protocol Version 4: Protocol and Algorithms
+              Specification", RFC 5905, DOI 10.17487/RFC5905, June 2010,
+              <https://www.rfc-editor.org/rfc/rfc5905>.
 
    [RFC6241]  Enns, R., Ed., Bjorklund, M., Ed., Schoenwaelder, J., Ed.,
               and A. Bierman, Ed., "Network Configuration Protocol

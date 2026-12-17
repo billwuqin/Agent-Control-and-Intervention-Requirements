@@ -1811,22 +1811,24 @@ or tool/API invocation action that triggered it.<a href="#section-5.1.2-1.6.1" c
 <a href="#section-5.1.3" class="section-number selfRef">5.1.3. </a><a href="#name-observability-infrastructur" class="section-name selfRef">Observability Infrastructure Requirements</a>
           </h4>
 <span class="break"></span><dl class="dlParallel" id="section-5.1.3-1">
-            <dt id="section-5.1.3-1.1">OBS-9: Authoritative Clock Synchronization &amp; Event Ordering</dt>
+            <dt id="section-5.1.3-1.1">OBS-8: Authoritative Clock Synchronization &amp; Event Ordering</dt>
             <dd style="margin-left: 1.5em" id="section-5.1.3-1.2">
-              <p id="section-5.1.3-1.2.1">The framework must provide an authoritative clock source and a
-causal event-ordering model (Event-Ordering Model) across all
-distributed components. This ensures that agent reasoning steps,
-tool invocations, and network state changes are associated
-with a globally consistent timestamp baseline across distributed
-environments. Note that a timestamp is only reliable
-evidence when the quality of the underlying clock is known. The trajectory
-record should include clock-quality metadata for each recorded event:
-- Synchronization state of the clock
-- Estimated clock offset
-- Error bound<a href="#section-5.1.3-1.2.1" class="pilcrow">¶</a></p>
+              <p id="section-5.1.3-1.2.1">The framework <span class="bcp14">MUST</span> rely on an authoritative clock source and a causal
+event-ordering model across all distributed components so that agent
+reasoning steps, tool invocations, and network state changes are
+associated with a globally consistent timestamp baseline. ICON <span class="bcp14">MUST NOT</span> define separate clock-quality semantics; instead, it <span class="bcp14">MUST</span> reuse
+existing network time-synchronization mechanisms — such as PTP
+<span>[<a href="#IEEE-1588" class="cite xref">IEEE-1588</a>]</span>, or NTP <span>[<a href="#RFC5905" class="cite xref">RFC5905</a>]</span> where PTP is unavailable — and
+identify the clock domain to which each timestamp belongs.<a href="#section-5.1.3-1.2.1" class="pilcrow">¶</a></p>
+<p id="section-5.1.3-1.2.2">Where the supervised agent holds administrative authority over the
+synchronization plane that stamps its own trajectory records (e.g.,
+managing PTP grandmaster selection or failover), existing
+synchronization-plane metadata (synchronization state, estimated
+offset, and error bound) <span class="bcp14">SHOULD</span> be observed independently of the
+supervised agent and carried alongside the timestamp and clock domain.<a href="#section-5.1.3-1.2.2" class="pilcrow">¶</a></p>
 </dd>
             <dd class="break"></dd>
-<dt id="section-5.1.3-1.3">OBS-10: Telemetry Pipeline Resilience</dt>
+<dt id="section-5.1.3-1.3">OBS-9: Telemetry Pipeline Resilience</dt>
             <dd style="margin-left: 1.5em" id="section-5.1.3-1.4">
               <p id="section-5.1.3-1.4.1">The observability pipeline must support adaptive backpressure,
 dynamic sampling, and retention policies to prevent
@@ -2440,9 +2442,17 @@ implementation and deployed systems.<a href="#section-6-2" class="pilcrow">¶</a
         <dd>
 <span class="refAuthor">Wu, Q.</span>, <span class="refAuthor">Zhou, C.</span>, <span class="refAuthor">Contreras, L. M.</span>, <span class="refAuthor">Han, S.</span>, and <span class="refAuthor">Y. Hong</span>, <span class="refTitle">"Network Digital Twin and Agentic AI based Architecture for AI-driven Network Operations"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-wmz-nmrg-agent-ndt-arch-06</span>, <time datetime="2026-08-28" class="refDate">28 August 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-wmz-nmrg-agent-ndt-arch-06">https://datatracker.ietf.org/doc/html/draft-wmz-nmrg-agent-ndt-arch-06</a>&gt;</span>. </dd>
 <dd class="break"></dd>
+<dt id="IEEE-1588">[IEEE-1588]</dt>
+        <dd>
+<span class="refTitle">"Standard for a Precision Clock Synchronization Protocol for Networked Measurement and Control Systems"</span>, <time datetime="2008-03" class="refDate">March 2008</time>, <span>&lt;<a href="https://ieeexplore.ieee.org/document/4579760">https://ieeexplore.ieee.org/document/4579760</a>&gt;</span>. </dd>
+<dd class="break"></dd>
 <dt id="RFC3198">[RFC3198]</dt>
         <dd>
 <span class="refAuthor">Westerinen, A.</span>, <span class="refAuthor">Schnizlein, J.</span>, <span class="refAuthor">Strassner, J.</span>, <span class="refAuthor">Scherling, M.</span>, <span class="refAuthor">Quinn, B.</span>, <span class="refAuthor">Herzog, S.</span>, <span class="refAuthor">Huynh, A.</span>, <span class="refAuthor">Carlson, M.</span>, <span class="refAuthor">Perry, J.</span>, and <span class="refAuthor">S. Waldbusser</span>, <span class="refTitle">"Terminology for Policy-Based Management"</span>, <span class="seriesInfo">RFC 3198</span>, <span class="seriesInfo">DOI 10.17487/RFC3198</span>, <time datetime="2001-11" class="refDate">November 2001</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc3198">https://www.rfc-editor.org/rfc/rfc3198</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC5905">[RFC5905]</dt>
+        <dd>
+<span class="refAuthor">Mills, D.</span>, <span class="refAuthor">Martin, J., Ed.</span>, <span class="refAuthor">Burbank, J.</span>, and <span class="refAuthor">W. Kasch</span>, <span class="refTitle">"Network Time Protocol Version 4: Protocol and Algorithms Specification"</span>, <span class="seriesInfo">RFC 5905</span>, <span class="seriesInfo">DOI 10.17487/RFC5905</span>, <time datetime="2010-06" class="refDate">June 2010</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc5905">https://www.rfc-editor.org/rfc/rfc5905</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC6241">[RFC6241]</dt>
         <dd>
