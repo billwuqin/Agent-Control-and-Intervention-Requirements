@@ -5,7 +5,7 @@
 Network Working Group                                              Q. Wu
 Internet-Draft                                                    Huawei
 Intended status: Informational                             D. Ceccarelli
-Expires: 13 June 2027                                              Cisco
+Expires: 20 June 2027                                              Cisco
                                                          L. M. Contreras
                                                               Telefonica
                                                                  D. King
@@ -14,7 +14,7 @@ Expires: 13 June 2027                                              Cisco
                                                                   Huawei
                                                                  C. Zhou
                                                                     CMCC
-                                                        10 December 2026
+                                                        17 December 2026
 
 
    Architecture and Requirements for Autonomous Agent Observability,
@@ -60,7 +60,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 13 June 2027.
+   This Internet-Draft will expire on 20 June 2027.
 
 Copyright Notice
 
@@ -633,12 +633,14 @@ Table of Contents
 
 5.2.1.  Agent Execution Guardrails and Risk Control
 
-   CTL-1: Action Risk Classification : The framework must require an
-   agent to classify the risk level of any action (e.g., Low, Medium,
-   High, Critical) prior to execution.  The classification must consider
-   the operation type, target device roles, and potential impact on
-   network stability.  Downstream policy engines must consume this risk
-   level to enforce differentiated approval workflows and constraints.
+   CTL-1: Action Risk Classification : The framework MUST classify the
+   risk level (e.g., Low, Medium, High, Critical) of every proposed
+   agent action — distinguishing benign read-only diagnostics from
+   state-modifying operations — prior to execution, based on operation
+   type, target device roles/criticality, operational constraints, and
+   potential impact on network stability.  Downstream policy engines
+   must consume this risk level to enforce differentiated approval
+   workflows and constraints.
 
    CTL-2: Maximum Blast Radius Limits : The framework must enforce a
    configurable maximum blast radius for each agent action, restricting
