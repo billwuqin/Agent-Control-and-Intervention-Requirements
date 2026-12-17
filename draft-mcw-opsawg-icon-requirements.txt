@@ -813,6 +813,14 @@ Table of Contents
 
 5.2.2.  Authorization and Access Control
 
+   ICON consumes authorization decisions from existing mechanisms.
+   Workload identity comes from WIMSE, delegated authorization from
+   OAuth 2.0 [RFC6749], and fine-grained decisions from an external
+   Policy Decision Point [RFC3198] or from the access control model of
+   the managed domain, such as NACM [RFC8341].  The requirements in this
+   section apply to the interface at which the Agent Enforcement Plane
+   receives such a decision and to the record ICON keeps of it.
+
    CTL-6: Separation of Duties : The framework must enforce strict
    separation among five operational roles: Read-Only, Propose,
    Validate, Approve, and Execute.  Each role MUST be tied to distinct
@@ -832,7 +840,11 @@ Table of Contents
    support designating specific high-risk network operations as
    requiring explicit human approval before execution.  It SHOULD
    support configurable escalation chains and communication channels to
-   route approval requests sequentially to designated personnel.
+   route approval requests sequentially to designated personnel.  A held
+   operation MUST NOT execute before the approval decision is made.  The
+   decision MUST be recorded as a separate entry that references the
+   held operation, and the entry for the held operation MUST NOT be
+   modified.
 
    CTL-9: Progressive Authorization Upgrade and Downgrade : The
    framework must support a progressive authorization mechanism for
@@ -846,6 +858,20 @@ Table of Contents
    preserve resource access constraints, and MUST NOT allow delegated
    agents or supervisory systems to expand permissions beyond their
    authorized operational scope.
+
+   CTL-18: Authorization Decision Record : For each action, the
+   framework MUST record the outcome of the authorization decision
+   together with the result of each check the authorization layer
+   evaluated, in evaluation order, so that the accountability record in
+   OBS-7 can identify the check that permitted, held, or denied a given
+   network change.  For each check, the record MUST distinguish a check
+   that was not attempted, a check that was attempted without a usable
+   result, and a check that returned a result.  Where the authorization
+   layer does not report individual check results, the record MUST state
+   this.  Where applicable and available, the record SHOULD also
+   identify any external input and version reported as consulted by each
+   check, recording a failed retrieval separately from any previously
+   retrieved copy used as a fallback.
 
 5.2.3.  Policy Precedence and Concurrency Control
 
@@ -1149,9 +1175,18 @@ Table of Contents
               (NETCONF)", RFC 6241, DOI 10.17487/RFC6241, June 2011,
               <https://www.rfc-editor.org/rfc/rfc6241>.
 
+   [RFC6749]  Hardt, D., Ed., "The OAuth 2.0 Authorization Framework",
+              RFC 6749, DOI 10.17487/RFC6749, October 2012,
+              <https://www.rfc-editor.org/rfc/rfc6749>.
+
    [RFC8040]  Bierman, A., Bjorklund, M., and K. Watsen, "RESTCONF
               Protocol", RFC 8040, DOI 10.17487/RFC8040, January 2017,
               <https://www.rfc-editor.org/rfc/rfc8040>.
+
+   [RFC8341]  Bierman, A. and M. Bjorklund, "Network Configuration
+              Access Control Model", STD 91, RFC 8341,
+              DOI 10.17487/RFC8341, March 2018,
+              <https://www.rfc-editor.org/rfc/rfc8341>.
 
 Acknowledgments
 

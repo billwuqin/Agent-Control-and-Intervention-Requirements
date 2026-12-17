@@ -2109,35 +2109,59 @@ Benchmarking and Performance Measurement Working Group (BPM).<a href="#section-5
           <h4 id="name-authorization-and-access-co">
 <a href="#section-5.2.2" class="section-number selfRef">5.2.2. </a><a href="#name-authorization-and-access-co" class="section-name selfRef">Authorization and Access Control</a>
           </h4>
-<p id="section-5.2.2-1">CTL-6: Separation of Duties
+<p id="section-5.2.2-1">ICON consumes authorization decisions from existing mechanisms. Workload
+identity comes from WIMSE, delegated authorization from OAuth 2.0
+<span>[<a href="#RFC6749" class="cite xref">RFC6749</a>]</span>, and fine-grained decisions from an external Policy Decision
+Point <span>[<a href="#RFC3198" class="cite xref">RFC3198</a>]</span> or from the access control model of the managed domain,
+such as NACM <span>[<a href="#RFC8341" class="cite xref">RFC8341</a>]</span>. The requirements in this section apply to the
+interface at which the Agent Enforcement Plane receives such a decision and
+to the record ICON keeps of it.<a href="#section-5.2.2-1" class="pilcrow">¶</a></p>
+<p id="section-5.2.2-2">CTL-6: Separation of Duties
     : The framework must enforce strict separation among five operational
       roles: Read-Only, Propose, Validate, Approve, and Execute. Each role
       <span class="bcp14">MUST</span> be tied to distinct credentials and permissions. A single agent or
       operator must not possess end-to-end capabilities across all roles
       without explicit supervisory authorization. This separation must be
-      enforceable at both agent and orchestrator levels.<a href="#section-5.2.2-1" class="pilcrow">¶</a></p>
-<p id="section-5.2.2-2">CTL-7: Fine-Grained Access and Permissions
+      enforceable at both agent and orchestrator levels.<a href="#section-5.2.2-2" class="pilcrow">¶</a></p>
+<p id="section-5.2.2-3">CTL-7: Fine-Grained Access and Permissions
      : The framework must provide mechanisms to define and enforce
        fine-grained operational boundaries. This <span class="bcp14">MUST</span> include restricting
        an agent's scope to specific network domains, device sets, protocols,
        and tools, as well as YANG node-level access control specifying permitted
-      datastores, YANG data nodes, and RPCs for read or modification.<a href="#section-5.2.2-2" class="pilcrow">¶</a></p>
-<p id="section-5.2.2-3">CTL-8: Authorization and Approval Escalation
+      datastores, YANG data nodes, and RPCs for read or modification.<a href="#section-5.2.2-3" class="pilcrow">¶</a></p>
+<p id="section-5.2.2-4">CTL-8: Authorization and Approval Escalation
     : The framework must support designating specific high-risk network
       operations as requiring explicit human approval before execution. It
       <span class="bcp14">SHOULD</span> support configurable escalation chains and communication channels
-      to route approval requests sequentially to designated personnel.<a href="#section-5.2.2-3" class="pilcrow">¶</a></p>
-<p id="section-5.2.2-4">CTL-9: Progressive Authorization Upgrade and Downgrade
+      to route approval requests sequentially to designated personnel.
+      A held operation <span class="bcp14">MUST NOT</span> execute before the approval decision is made.
+      The decision <span class="bcp14">MUST</span> be recorded as a separate entry that references the
+      held operation, and the entry for the held operation <span class="bcp14">MUST NOT</span> be
+      modified.<a href="#section-5.2.2-4" class="pilcrow">¶</a></p>
+<p id="section-5.2.2-5">CTL-9: Progressive Authorization Upgrade and Downgrade
     : The framework must support a progressive authorization mechanism for
       Autonomous Agents during the deployment (e.g., from read-only,
       to restricted write, to autonomous execution), and the ability to
       immediately downgrade or or revoke operational authority during execution
-      based on assessment results or policy triggers.<a href="#section-5.2.2-4" class="pilcrow">¶</a></p>
-<p id="section-5.2.2-5">CTRL-X: Authority Preservation and Delegation Boundaries
+      based on assessment results or policy triggers.<a href="#section-5.2.2-5" class="pilcrow">¶</a></p>
+<p id="section-5.2.2-6">CTRL-X: Authority Preservation and Delegation Boundaries
     :  Agent control mechanisms <span class="bcp14">MUST</span> reuse existing domain authorization policies,
        preserve resource access constraints, and <span class="bcp14">MUST NOT</span> allow delegated agents
        or supervisory systems to expand permissions beyond their authorized
-       operational scope.<a href="#section-5.2.2-5" class="pilcrow">¶</a></p>
+       operational scope.<a href="#section-5.2.2-6" class="pilcrow">¶</a></p>
+<p id="section-5.2.2-7">CTL-18: Authorization Decision Record
+    : For each action, the framework <span class="bcp14">MUST</span> record the outcome of the
+      authorization decision together with the result of each check the
+      authorization layer evaluated, in evaluation order, so that the
+      accountability record in OBS-7 can identify the check that permitted,
+      held, or denied a given network change. For each check, the record <span class="bcp14">MUST</span>
+      distinguish a check that was not attempted, a check that was attempted
+      without a usable result, and a check that returned a result. Where the
+      authorization layer does not report individual check results, the record
+      <span class="bcp14">MUST</span> state this. Where applicable and available, the record <span class="bcp14">SHOULD</span> also
+      identify any external input and version reported as consulted by each
+      check, recording a failed retrieval separately from any previously
+      retrieved copy used as a fallback.<a href="#section-5.2.2-7" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="ctl-concurrency">
@@ -2538,9 +2562,17 @@ implementation and deployed systems.<a href="#section-6-2" class="pilcrow">¶</a
         <dd>
 <span class="refAuthor">Enns, R., Ed.</span>, <span class="refAuthor">Bjorklund, M., Ed.</span>, <span class="refAuthor">Schoenwaelder, J., Ed.</span>, and <span class="refAuthor">A. Bierman, Ed.</span>, <span class="refTitle">"Network Configuration Protocol (NETCONF)"</span>, <span class="seriesInfo">RFC 6241</span>, <span class="seriesInfo">DOI 10.17487/RFC6241</span>, <time datetime="2011-06" class="refDate">June 2011</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc6241">https://www.rfc-editor.org/rfc/rfc6241</a>&gt;</span>. </dd>
 <dd class="break"></dd>
+<dt id="RFC6749">[RFC6749]</dt>
+        <dd>
+<span class="refAuthor">Hardt, D., Ed.</span>, <span class="refTitle">"The OAuth 2.0 Authorization Framework"</span>, <span class="seriesInfo">RFC 6749</span>, <span class="seriesInfo">DOI 10.17487/RFC6749</span>, <time datetime="2012-10" class="refDate">October 2012</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc6749">https://www.rfc-editor.org/rfc/rfc6749</a>&gt;</span>. </dd>
+<dd class="break"></dd>
 <dt id="RFC8040">[RFC8040]</dt>
-      <dd>
+        <dd>
 <span class="refAuthor">Bierman, A.</span>, <span class="refAuthor">Bjorklund, M.</span>, and <span class="refAuthor">K. Watsen</span>, <span class="refTitle">"RESTCONF Protocol"</span>, <span class="seriesInfo">RFC 8040</span>, <span class="seriesInfo">DOI 10.17487/RFC8040</span>, <time datetime="2017-01" class="refDate">January 2017</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8040">https://www.rfc-editor.org/rfc/rfc8040</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC8341">[RFC8341]</dt>
+      <dd>
+<span class="refAuthor">Bierman, A.</span> and <span class="refAuthor">M. Bjorklund</span>, <span class="refTitle">"Network Configuration Access Control Model"</span>, <span class="seriesInfo">STD 91</span>, <span class="seriesInfo">RFC 8341</span>, <span class="seriesInfo">DOI 10.17487/RFC8341</span>, <time datetime="2018-03" class="refDate">March 2018</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8341">https://www.rfc-editor.org/rfc/rfc8341</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 </dl>
 </section>
