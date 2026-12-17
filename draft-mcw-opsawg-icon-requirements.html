@@ -2203,6 +2203,21 @@ the state of the intervention target within bound intervention latency before an
 the command, the intervention result (completed, partially completed, failed, unknown),
 and the failure reason, and should support timeout reporting and retry semantics.<a href="#section-5.3.1-2.3.1" class="pilcrow">¶</a></p>
 </li>
+            <li class="normal" id="section-5.3.1-2.4">
+              <span class="break"></span><dl class="dlParallel" id="section-5.3.1-2.4.1">
+                <dt id="section-5.3.1-2.4.1.1">Agent vs. Network Operation State Separation</dt>
+                <dd style="margin-left: 1.5em" id="section-5.3.1-2.4.1.2">
+                  <p id="section-5.3.1-2.4.1.2.1">Intervention interfaces <span class="bcp14">MUST</span> distinguish the agent's runtime execution state (e.g.,
+running, paused, stopped) from the execution state of underlying network operations
+already initiated by that agent (e.g., pending, in progress, partially completed,
+completed, or failed). Because halting an agent process does not automatically terminate
+asynchronous or in-flight network changes, intervention acknowledgments <span class="bcp14">MUST</span> explicitly
+indicate both whether the agent accepted the intervention command and whether the
+underlying network operations were halted, left in progress, or require rollback (INT-2).<a href="#section-5.3.1-2.4.1.2.1" class="pilcrow">¶</a></p>
+</dd>
+              <dd class="break"></dd>
+</dl>
+</li>
           </ul>
 </section>
 </div>
