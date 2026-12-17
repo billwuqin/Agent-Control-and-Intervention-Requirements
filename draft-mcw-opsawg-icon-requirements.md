@@ -542,12 +542,13 @@ The control requirements are organized into the following categories:
 ### Agent Execution Guardrails and Risk Control {#ctl-execution}
 
  CTL-1: Action Risk Classification
-    : The framework must require an agent to classify the risk level of any
-      action (e.g., Low, Medium, High, Critical) prior to execution. The
-      classification must consider the operation type, target device roles,
-      and potential impact on network stability. Downstream policy engines
-      must consume this risk level to enforce differentiated approval
-      workflows and constraints.
+    : The framework MUST classify the risk level (e.g., Low, Medium, High,
+      Critical) of every proposed agent action — distinguishing benign
+      read-only diagnostics from state-modifying operations — prior to
+      execution, based on operation type, target device roles/criticality,
+      operational constraints, and potential impact on network stability.
+      Downstream policy engines must consume this risk level to enforce
+      differentiated approval workflows and constraints.
 
    CTL-2: Maximum Blast Radius Limits
       : The framework must enforce a configurable maximum blast radius for
