@@ -601,7 +601,6 @@ The observability requirements are organized into the following categories:
     identify the responsible agent instance, the target memory store or namespace,
     the operation type, and a reference or cryptographic digest of the modified state
     to enable drift detection and agent state rollback correlation.
-  
   OBS-18: Operational Outcome Metrics
   :  In addition to tracking internal agent execution and model performance
      (e.g., reasoning latency, token consumption, and tool invocation success
