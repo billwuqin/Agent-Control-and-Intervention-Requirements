@@ -630,11 +630,14 @@ to the record ICON keeps of it.
       authorization decision together with the result of each check the
       authorization layer evaluated, in evaluation order, so that the
       accountability record in OBS-7 can identify the check that permitted,
-      held or denied a given network change. For each check, the record MUST
+      held, or denied a given network change. For each check, the record MUST
       distinguish a check that was not attempted, a check that was attempted
       without a usable result, and a check that returned a result. Where the
-      authorization layer does not report individual check results, the
-      record MUST state this.
+      authorization layer does not report individual check results, the record
+      MUST state this. Where applicable and available, the record SHOULD also
+      identify any external input and version reported as consulted by each
+      check, recording a failed retrieval separately from any previously
+      retrieved copy used as a fallback.
 
 ### Policy Precedence and Concurrency Control {#ctl-concurrency}
 
