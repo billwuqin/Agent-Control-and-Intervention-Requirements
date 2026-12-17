@@ -1816,6 +1816,20 @@ framework must support reverse tracing from network operational
 state or newly raised alarms to the specific historical reasoning
 or tool/API invocation action that triggered it.<a href="#section-5.1.2-1.8.1" class="pilcrow">¶</a></p>
 </dd>
+            <dd class="break"></dd>
+<dt id="section-5.1.2-1.9">OBS-8: Input Context Provenance and Freshness References</dt>
+            <dd style="margin-left: 1.5em" id="section-5.1.2-1.10">
+              <p id="section-5.1.2-1.10.1">To ensure supervisory systems can verify that an agent's reasoning
+was grounded in valid, authorized inputs without duplicating underlying
+network telemetry, the agent observability interface <span class="bcp14">SHOULD</span> expose
+lightweight metadata references describing the operational context
+consumed during decision-making. Specifically, these references <span class="bcp14">SHOULD</span>
+identify:
+  - Source Provenance: An identifier or reference to the authoritative source or tool output from which the input context was retrieved.
+  - Data Freshness: The collection timestamp or validity window of the consumed context, enabling supervisors to distinguish current state from stale or cached inputs.
+  - Read Authorization Scope: The identity, role, or access scope under which the agent retrieved the context.
+Exposing these metadata references <span class="bcp14">MUST NOT</span> require replicating raw operational payloads, sensitive configuration state, or internal model reasoning within the agent observability stream.<a href="#section-5.1.2-1.10.1" class="pilcrow">¶</a></p>
+</dd>
           <dd class="break"></dd>
 </dl>
 </section>
