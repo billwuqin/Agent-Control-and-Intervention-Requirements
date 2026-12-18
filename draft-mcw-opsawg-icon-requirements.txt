@@ -1195,7 +1195,8 @@ Acknowledgments
    Benoit Claise, Swamynathan B, Hesham ElBakoury, Laurent Ciavaglia,
    Parisa Foroughi, Reza Rokui, Luis M.  Contreras, Diego Lopez, Oscar
    Gonzalez de Dios, ZhenQiang Li, Justin D.  Kintzele, Dan Voyer,
-   Thomas Graf, Alex Huang Feng, Arashmid Akhavain, Hesham Moussa,
+   Thomas Graf, Alex Huang Feng, Zhaojin, Changhua Pei, Anton
+   Maurette,Arashmid Akhavain, Hesham Moussa, Giuseppe Fioccola,
    Yuanyuan Yang for review and comments.
 
 Contributors
