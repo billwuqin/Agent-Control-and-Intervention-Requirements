@@ -1569,7 +1569,7 @@ intervention signals for normalization and distribution.<a href="#section-4.1-3"
 regulate autonomous agents on behalf of human operators. It is logically decoupled from the
 agent enforcement plane.  It is possible to support multi-level agent supervisory. Every supervisor
 agent sits inside the enforcement plane of a higher supervisory plane, and that the chain must terminate
-at a human-operated plane with highest precedence <span class="contact-name">authority-precedence</span>. Note that agent
+at a human-operated plane with highest precedence (CTL-13). Note that agent
 supervisory plane might include other technical and operational pillars such as agent lifecycle
 management, which are out of the scope of this draft.<a href="#section-4.2-1" class="pilcrow">¶</a></p>
 <ul class="normal">
@@ -2167,7 +2167,20 @@ to the record ICON keeps of it.<a href="#section-5.2.2-1" class="pilcrow">¶</a>
           <h4 id="name-policy-precedence-and-concu">
 <a href="#section-5.2.3" class="section-number selfRef">5.2.3. </a><a href="#name-policy-precedence-and-concu" class="section-name selfRef">Policy Precedence and Concurrency Control</a>
           </h4>
-<p id="section-5.2.3-1">CTL-12: Change Attribution and Concurrency Control
+<p id="section-5.2.3-1">CTL-12: Cross-Domain Policy Conflict Resolution
+      : The framework must implement deterministic cross-domain policy conflict
+      resolution. When an action spans multiple policy domains (e.g., routing,
+      security, QoS, multi-vendor domains) and generates conflicts, the
+      framework <span class="bcp14">MUST</span> resolve them using configurable priority models (e.g.,
+      security policies take precedence over routing policies). Actions <span class="bcp14">MUST</span>
+      be halted until conflicts are resolved or overridden by a human supervisor.<a href="#section-5.2.3-1" class="pilcrow">¶</a></p>
+<p id="section-5.2.3-2">CTL-13: Deterministic Authority Precedence
+      : The framework must enforce a deterministic hierarchy across four control
+      sources: Human Operators (highest precedence), Supervisor Agents,
+      Orchestrators, and Autonomous Agents. When conflicting instructions are
+      received, higher-precedence sources <span class="bcp14">MUST</span> preempt lower-precedence ones,
+      and lower-precedence sources <span class="bcp14">MUST</span> receive preemption notifications.<a href="#section-5.2.3-2" class="pilcrow">¶</a></p>
+<p id="section-5.2.3-3">CTL-14: Change Attribution and Concurrency Control
     :  The framework <span class="bcp14">MUST</span> support change attribution tracking and concurrency
        control mechanisms to detect and resolve conflicting concurrent operations
        across multiple agents, automation loops, or human operators acting on
@@ -2175,21 +2188,8 @@ to the record ICON keeps of it.<a href="#section-5.2.2-1" class="pilcrow">¶</a>
        resources—reusing existing managed-domain concurrency or transaction
        mechanisms where available, without prescribing a specific locking protocol
        — and <span class="bcp14">MUST</span> queue, serialize, or reject conflicting requests with clear
-       conflict notifications while respecting domain policies (CTL-11) and
-       authority precedence (CTL-12).<a href="#section-5.2.3-1" class="pilcrow">¶</a></p>
-<p id="section-5.2.3-2">CTL-13: Cross-Domain Policy Conflict Resolution
-      : The framework must implement deterministic cross-domain policy conflict
-      resolution. When an action spans multiple policy domains (e.g., routing,
-      security, QoS, multi-vendor domains) and generates conflicts, the
-      framework <span class="bcp14">MUST</span> resolve them using configurable priority models (e.g.,
-      security policies take precedence over routing policies). Actions <span class="bcp14">MUST</span>
-      be halted until conflicts are resolved or overridden by a human supervisor.<a href="#section-5.2.3-2" class="pilcrow">¶</a></p>
-<p id="section-5.2.3-3">CTL-14: Deterministic Authority Precedence {#authority-precedence}
-      : The framework must enforce a deterministic hierarchy across four control
-      sources: Human Operators (highest precedence), Supervisor Agents,
-      Orchestrators, and Autonomous Agents. When conflicting instructions are
-      received, higher-precedence sources <span class="bcp14">MUST</span> preempt lower-precedence ones,
-      and lower-precedence sources <span class="bcp14">MUST</span> receive preemption notifications.<a href="#section-5.2.3-3" class="pilcrow">¶</a></p>
+       conflict notifications while respecting domain policies (CTL-12) and
+       authority precedence (CTL-13).<a href="#section-5.2.3-3" class="pilcrow">¶</a></p>
 <p id="section-5.2.3-4">CTL-15: Intent Validation and Alignment
       : The framework must ensure agents validate high-level network intents
       received from operators or upstream agents before execution. Agents <span class="bcp14">MUST</span>
