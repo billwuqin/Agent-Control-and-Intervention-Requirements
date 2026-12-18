@@ -785,7 +785,7 @@ to the record ICON keeps of it.
        — and MUST queue, serialize, or reject conflicting requests with clear
        conflict notifications while respecting domain policies (CTL-12) and
        authority precedence (CTL-13).
-   
+
    CTL-15: Intent Validation and Alignment
       : The framework must ensure agents validate high-level network intents
       received from operators or upstream agents before execution. Agents MUST
