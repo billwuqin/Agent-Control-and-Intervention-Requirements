@@ -508,7 +508,7 @@ The observability requirements are organized into the following categories:
           state from stale or cached inputs.
        - Read Authorization Scope: The identity, role, or access scope under
          which the agent retrieved the context.
-     
+
      Exposing these metadata references MUST NOT require replicating raw
      operational payloads, sensitive configuration state, or internal model
      reasoning within the agent observability stream.
