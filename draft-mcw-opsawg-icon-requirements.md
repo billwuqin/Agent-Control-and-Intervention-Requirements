@@ -46,13 +46,13 @@ author:
 
 contributor:
 -
+    fullname: Swamynathan Balasundaram
+    organization: Nokia
+    email: swamynathan.b@nokia.com
+-
   fullname: Daniel Voyer
   organization: Cisco
   email: davoyer@cisco.com
--
-  fullname: Shailesh Prabhu
-  organization: Nokia
-  email: shailesh.prabhu@nokia.com
 -
    fullname: Qiufang Ma
    organization: Huawei
