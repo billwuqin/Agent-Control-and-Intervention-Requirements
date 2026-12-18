@@ -618,7 +618,7 @@ The observability requirements are organized into the following categories:
      verification status—derived from correlation with existing network
      assurance mechanisms.
 
-### Observability Verification and Evaluation
+### Observability Verification and Evaluation {#obs-verification}
 
   OBS-19: Measurable Verification Criteria for Observability Capabilities
   :   Every observability capability specified in Section 5.1 MUST be accompanied
@@ -629,11 +629,11 @@ The observability requirements are organized into the following categories:
       - Trajectory Completeness (verifying OBS-1 through OBS-4): Operators MUST
         be able to measure trajectory capture completeness (ratio of recorded
         reasoning steps, tool inputs/outputs, and inter-agent messages to actual
-        runtime invocations) and telemetry export latency. A passing result requires
+        runtime invocations) an d telemetry export latency. A passing result requires
         zero unrecorded tool executions (100% action capture) and export delivery
         within the operator-configured observability window.
 
-      - Integrity and Redaction Efficacy (verifying OBS-5 and OBS-6): Operators MUST
+      - Integrity and Redaction Efficacy (verifying OBS-6 through OBS-8): Operators MUST
         be able to verify cryptographic tamper-evidence via automated hash-chain
         validation (passing result: 100% verification success on unaltered logs and
         deterministic detection of any modified or omitted record) and measure
@@ -755,7 +755,7 @@ to the record ICON keeps of it.
     : For each action, the framework MUST record the outcome of the
       authorization decision together with the result of each check the
       authorization layer evaluated, in evaluation order, so that the
-      accountability record in OBS-7 can identify the check that permitted,
+      accountability record in OBS-9 can identify the check that permitted,
       held, or denied a given network change. For each check, the record MUST
       distinguish a check that was not attempted, a check that was attempted
       without a usable result, and a check that returned a result. Where the
