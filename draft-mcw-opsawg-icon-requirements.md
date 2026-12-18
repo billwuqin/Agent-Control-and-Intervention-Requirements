@@ -290,7 +290,7 @@ Agent supervisory plane is the Agent assurance capabilities which are used to ma
 regulate autonomous agents on behalf of human operators. It is logically decoupled from the
 agent enforcement plane.  It is possible to support multi-level agent supervisory. Every supervisor
 agent sits inside the enforcement plane of a higher supervisory plane, and that the chain must terminate
-at a human-operated plane with highest precedence {{{authority-precedence}}}. Note that agent
+at a human-operated plane with highest precedence ({{authority-precedence}}). Note that agent
 supervisory plane might include other technical and operational pillars such as agent lifecycle
 management, which are out of the scope of this draft.
 
@@ -768,10 +768,10 @@ to the record ICON keeps of it.
        resources—reusing existing managed-domain concurrency or transaction
        mechanisms where available, without prescribing a specific locking protocol
        — and MUST queue, serialize, or reject conflicting requests with clear
-       conflict notifications while respecting domain policies (CTL-11) and
-       authority precedence (CTL-12).
+       conflict notifications while respecting domain policies ({{domain-policy}}) and
+       authority precedence ({{authority-precedence}}).
 
-   CTL-13: Cross-Domain Policy Conflict Resolution
+   CTL-13: Cross-Domain Policy Conflict Resolution {#domain-policy}
       : The framework must implement deterministic cross-domain policy conflict
       resolution. When an action spans multiple policy domains (e.g., routing,
       security, QoS, multi-vendor domains) and generates conflicts, the
