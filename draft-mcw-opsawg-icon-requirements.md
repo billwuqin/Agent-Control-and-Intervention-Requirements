@@ -826,7 +826,7 @@ to the record ICON keeps of it.
       network domains without requiring a centralized supervisory platform or a common
       agent runtime. Local domain controllers MUST retain authoritative network context
       and domain-level operational authority while adhering to deterministic
-      degraded-mode behaviors (CTL-14) if cross-domain supervisory connectivity is
+      degraded-mode behaviors (CTL-16) if cross-domain supervisory connectivity is
       interrupted.
 
 ## Intervention Requirements
