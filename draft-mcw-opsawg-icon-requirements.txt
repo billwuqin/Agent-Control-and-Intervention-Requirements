@@ -739,10 +739,10 @@ Table of Contents
          and export delivery within the operator-configured
          observability window.
 
-      *  Integrity and Redaction Efficacy (verifying OBS-5 and OBS-6):
-         Operators MUST be able to verify cryptographic tamper-evidence
-         via automated hash-chain validation (passing result: 100%
-         verification success on unaltered logs and deterministic
+      *  Integrity and Redaction Efficacy (verifying OBS-6 through OBS-
+         8): Operators MUST be able to verify cryptographic tamper-
+         evidence via automated hash-chain validation (passing result:
+         100% verification success on unaltered logs and deterministic
          detection of any modified or omitted record) and measure
          redaction accuracy against test datasets containing sensitive
          patterns (passing result: zero leakage of restricted
@@ -864,7 +864,7 @@ Table of Contents
    framework MUST record the outcome of the authorization decision
    together with the result of each check the authorization layer
    evaluated, in evaluation order, so that the accountability record in
-   OBS-7 can identify the check that permitted, held, or denied a given
+   OBS-9 can identify the check that permitted, held, or denied a given
    network change.  For each check, the record MUST distinguish a check
    that was not attempted, a check that was attempted without a usable
    result, and a check that returned a result.  Where the authorization

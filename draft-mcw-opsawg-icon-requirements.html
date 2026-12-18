@@ -1999,7 +1999,7 @@ assurance mechanisms.<a href="#section-5.1.4-1.10.1" class="pilcrow">¶</a></p>
 </dl>
 </section>
 </div>
-<div id="observability-verification-and-evaluation">
+<div id="obs-verification">
 <section id="section-5.1.5">
           <h4 id="name-observability-verification-">
 <a href="#section-5.1.5" class="section-number selfRef">5.1.5. </a><a href="#name-observability-verification-" class="section-name selfRef">Observability Verification and Evaluation</a>
@@ -2021,7 +2021,7 @@ zero unrecorded tool executions (100% action capture) and export delivery
 within the operator-configured observability window.<a href="#section-5.1.5-1.2.2.1.1" class="pilcrow">¶</a></p>
 </li>
                 <li class="normal" id="section-5.1.5-1.2.2.2">
-                  <p id="section-5.1.5-1.2.2.2.1">Integrity and Redaction Efficacy (verifying OBS-5 and OBS-6): Operators <span class="bcp14">MUST</span>
+                  <p id="section-5.1.5-1.2.2.2.1">Integrity and Redaction Efficacy (verifying OBS-6 through OBS-8): Operators <span class="bcp14">MUST</span>
 be able to verify cryptographic tamper-evidence via automated hash-chain
 validation (passing result: 100% verification success on unaltered logs and
 deterministic detection of any modified or omitted record) and measure
@@ -2157,7 +2157,7 @@ to the record ICON keeps of it.<a href="#section-5.2.2-1" class="pilcrow">¶</a>
     : For each action, the framework <span class="bcp14">MUST</span> record the outcome of the
       authorization decision together with the result of each check the
       authorization layer evaluated, in evaluation order, so that the
-      accountability record in OBS-7 can identify the check that permitted,
+      accountability record in OBS-9 can identify the check that permitted,
       held, or denied a given network change. For each check, the record <span class="bcp14">MUST</span>
       distinguish a check that was not attempted, a check that was attempted
       without a usable result, and a check that returned a result. Where the
