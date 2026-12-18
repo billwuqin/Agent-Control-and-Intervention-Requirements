@@ -734,7 +734,7 @@ Table of Contents
          Operators MUST be able to measure trajectory capture
          completeness (ratio of recorded reasoning steps, tool inputs/
          outputs, and inter-agent messages to actual runtime
-         invocations) an d telemetry export latency.  A passing result
+         invocations) and telemetry export latency.  A passing result
          requires zero unrecorded tool executions (100% action capture)
          and export delivery within the operator-configured
          observability window.
