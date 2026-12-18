@@ -13,7 +13,7 @@ Expires: 21 June 2027                                              Cisco
                                                              G. Fioccola
                                                                   Huawei
                                                                  C. Zhou
-                                                                    CMCC
+                                                            China Mobile
                                                         18 December 2026
 
 
@@ -149,7 +149,7 @@ Table of Contents
    This document builds upon those identified gaps to specify a set of
    essential requirements that supervisors need when deploying agents in
    real networks for agent observability, control, and intervention.
-   Furthermore, it also defines an architecure for ICON — Intervention,
+   Furthermore, it also defines an architecture for ICON — Intervention,
    Control, and Observability for Autonomous Agents.
 
    This document specifies the architecture and communication
@@ -534,7 +534,7 @@ Table of Contents
       escalation handling, and feedback signals on agent actions in the
       workflows.  In case of multi-agent collaboration, the framework
       must track inter-agent communication messages, task delegation
-      paths, anddynamic collaboration.
+      paths, and dynamic collaboration.
 
    OBS-5: Network-Aware Outcome Correlation (Optional)  Agent execution
       traces and tool invocation results alone do not establish whether
@@ -542,9 +542,9 @@ Table of Contents
       While operators typically rely on existing network assurance and
       telemetry mechanisms to verify operational success, an agent
       observability interface MAY additionally correlate and expose
-      agent actions alongside affected network resources (e.g.,network
+      agent actions alongside affected network resources (e.g., network
       topology, devices, interfaces), operational intent, relevant
-      network-state changes, and observed service outcomes (e.g.,Post-
+      network-state changes, and observed service outcomes (e.g., Post-
       change service health, SLA/KPI metrics).  When supported, this
       correlation SHOULD distinguish between successful agent execution
       (e.g., a successful API call) and successful network operation
@@ -1106,7 +1106,7 @@ Table of Contents
    context of network management.
 
    The requirements themselves do not introduce additional security
-   vulnerabilities.  Rather, this document requirements some security
+   vulnerabilities.  Rather, this document requires some security
    safeguards such as access control, identity authentication, and
    integrity guarantees that should be enforced by the implementation
    and deployed systems.
@@ -1195,9 +1195,9 @@ Acknowledgments
    Benoit Claise, Swamynathan B, Hesham ElBakoury, Laurent Ciavaglia,
    Parisa Foroughi, Reza Rokui, Luis M.  Contreras, Diego Lopez, Oscar
    Gonzalez de Dios, ZhenQiang Li, Justin D.  Kintzele, Dan Voyer,
-   Thomas Graf, Alex Huang Feng, Zhaojin, Changhua Pei, Anton
-   Maurette,Arashmid Akhavain, Hesham Moussa, Giuseppe Fioccola,
-   Yuanyuan Yang for review and comments.
+   Thomas Graf, Alex Huang Feng, Zhaojin, Changhua Pei, Anton Maurette,
+   Arashmid Akhavain, Hesham Moussa, Giuseppe Fioccola, Yuanyuan Yang
+   for review and comments.
 
 Contributors
 
@@ -1244,5 +1244,5 @@ Authors' Addresses
 
 
    Cheng Zhou
-   CMCC
+   China Mobile
    Email: zhouchengyjy@chinamobile.com
