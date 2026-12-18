@@ -629,7 +629,7 @@ The observability requirements are organized into the following categories:
       - Trajectory Completeness (verifying OBS-1 through OBS-4): Operators MUST
         be able to measure trajectory capture completeness (ratio of recorded
         reasoning steps, tool inputs/outputs, and inter-agent messages to actual
-        runtime invocations) an d telemetry export latency. A passing result requires
+        runtime invocations) and telemetry export latency. A passing result requires
         zero unrecorded tool executions (100% action capture) and export delivery
         within the operator-configured observability window.
 
