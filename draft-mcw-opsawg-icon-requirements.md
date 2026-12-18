@@ -501,10 +501,17 @@ The observability requirements are organized into the following categories:
      lightweight metadata references describing the operational context
      consumed during decision-making. Specifically, these references SHOULD
      identify:
-       - Source Provenance: An identifier or reference to the authoritative source or tool output from which the input context was retrieved.
-       - Data Freshness: The collection timestamp or validity window of the consumed context, enabling supervisors to distinguish current state from stale or cached inputs.
-       - Read Authorization Scope: The identity, role, or access scope under which the agent retrieved the context.
-     Exposing these metadata references MUST NOT require replicating raw operational payloads, sensitive configuration state, or internal model reasoning within the agent observability stream.
+       - Source Provenance: An identifier or reference to the authoritative
+         source or tool output from which the input context was retrieved.
+       - Data Freshness: The collection timestamp or validity window of the
+          consumed context, enabling supervisors to distinguish current
+          state from stale or cached inputs.
+       - Read Authorization Scope: The identity, role, or access scope under
+         which the agent retrieved the context.
+     
+     Exposing these metadata references MUST NOT require replicating raw
+     operational payloads, sensitive configuration state, or internal model
+     reasoning within the agent observability stream.
 
 ###  Observability Infrastructure Requirements {#obs-infrastructure}
 
@@ -932,7 +939,7 @@ INT-3: Escalation
 
 Supervisory systems SHOULD correlate corrective actions with post-execution
 network-state and service-outcome verification—using existing observability
-correlation identifiers (OBS-1, OBS-8) and external network assurance mechanisms
+correlation identifiers and external network assurance mechanisms
 without requiring additional intervention protocol extensions. Post-action
 verification SHOULD enable the supervisor to identify and report whether the
 corrective action achieved a successful outcome, partial success, unintended
