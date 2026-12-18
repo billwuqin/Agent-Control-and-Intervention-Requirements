@@ -40,9 +40,9 @@ author:
   organization: Huawei
   email: giuseppe.fioccola@huawei.com
 -
- fullname: Cheng Zhou
- organization: CMCC
- email: zhouchengyjy@chinamobile.com
+  fullname: Cheng Zhou
+  organization: China Mobile
+  email: zhouchengyjy@chinamobile.com
 
 contributor:
 -
@@ -108,7 +108,7 @@ control, and intervention of autonomous agents are thoroughly detailed in
 
 This document builds upon those identified gaps to specify a set of essential requirements that
 supervisors need when deploying agents in real networks for agent observability, control, and
-intervention. Furthermore, it also defines an architecure for ICON — Intervention, Control, and
+intervention. Furthermore, it also defines an architecture for ICON — Intervention, Control, and
 Observability for Autonomous Agents.
 
 This document specifies the architecture and communication requirements between the agent and
@@ -442,16 +442,16 @@ The observability requirements are organized into the following categories:
   :  It must capture human expert interventions (e.g., kill switch, pause, rollback),
      escalation handling, and feedback signals on agent actions in the workflows.
      In case of multi-agent collaboration, the framework must track inter-agent
-     communication messages, task delegation paths, anddynamic collaboration.
+     communication messages, task delegation paths, and dynamic collaboration.
 
  OBS-5: Network-Aware Outcome Correlation (Optional)
  :  Agent execution traces and tool invocation results alone do not establish whether
     an operation achieved its intended network or service objective. While operators
     typically rely on existing network assurance and telemetry mechanisms to verify
     operational success, an agent observability interface MAY additionally correlate
-    and expose agent actions alongside affected network resources (e.g.,network topology,
+    and expose agent actions alongside affected network resources (e.g., network topology,
     devices, interfaces), operational intent, relevant network-state changes, and
-    observed service outcomes (e.g.,Post-change service health, SLA/KPI metrics). When
+    observed service outcomes (e.g., Post-change service health, SLA/KPI metrics). When
     supported, this correlation SHOULD distinguish between successful agent execution
     (e.g., a successful API call) and successful network operation (e.g., service recovery
     or SLA compliance).
@@ -513,7 +513,7 @@ The observability requirements are organized into the following categories:
      operational payloads, sensitive configuration state, or internal model
      reasoning within the agent observability stream.
 
-###  Observability Infrastructure Requirements {#obs-infrastructure}
+### Observability Infrastructure Requirements {#obs-infrastructure}
 
   OBS-11: Authoritative Clock Synchronization & Event Ordering
   :  The framework MUST rely on an authoritative clock source and a causal
@@ -552,7 +552,7 @@ The observability requirements are organized into the following categories:
      alarms, performance measurements, topology, and configuration state, including
      external outcome verification.
 
-###  Agent Metrics Collection {#obs-metrics}
+### Agent Metrics Collection {#obs-metrics}
 
   OBS-14: Operational Health, Resource, and Efficiency Metrics
   :  The framework must support the collection of metrics characterizing
@@ -971,7 +971,7 @@ This document defines a set of functional requirements for observability, contro
 and intervention of Autonomous Agents in the context of network management.
 
 The requirements themselves do not introduce additional security vulnerabilities.
-Rather, this document requirements some security safeguards such as access control,
+Rather, this document requires some security safeguards such as access control,
 identity authentication, and integrity guarantees that should be enforced by the
 implementation and deployed systems.
 
@@ -987,5 +987,5 @@ This document has no IANA actions.
 The authors of this document would also like to thank Adrian Farrel, Benoit Claise, Swamynathan B,
 Hesham ElBakoury, Laurent Ciavaglia, Parisa Foroughi, Reza Rokui, Luis M. Contreras, Diego Lopez,
 Oscar Gonzalez de Dios, ZhenQiang Li, Justin D. Kintzele, Dan Voyer, Thomas Graf, Alex Huang Feng,
-Zhaojin, Changhua Pei, Anton Maurette,Arashmid Akhavain, Hesham Moussa, Giuseppe Fioccola, Yuanyuan
+Zhaojin, Changhua Pei, Anton Maurette, Arashmid Akhavain, Hesham Moussa, Giuseppe Fioccola, Yuanyuan
 Yang for review and comments.
