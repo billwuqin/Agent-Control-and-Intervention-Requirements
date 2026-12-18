@@ -5,7 +5,7 @@
 Network Working Group                                              Q. Wu
 Internet-Draft                                                    Huawei
 Intended status: Informational                             D. Ceccarelli
-Expires: 20 June 2027                                              Cisco
+Expires: 21 June 2027                                              Cisco
                                                          L. M. Contreras
                                                               Telefonica
                                                                  D. King
@@ -14,7 +14,7 @@ Expires: 20 June 2027                                              Cisco
                                                                   Huawei
                                                                  C. Zhou
                                                                     CMCC
-                                                        17 December 2026
+                                                        18 December 2026
 
 
    Architecture and Requirements for Autonomous Agent Observability,
@@ -60,7 +60,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 20 June 2027.
+   This Internet-Draft will expire on 21 June 2027.
 
 Copyright Notice
 
@@ -1191,11 +1191,12 @@ Table of Contents
 
 Acknowledgments
 
-   The authors of this document would also like to thank Benoit Claise,
-   Swamynathan B, Laurent Ciavaglia, Parisa Foroughi, Reza Rokui, Luis
-   M.  Contreras, Oscar Gonzalez de Dios, ZhenQiang Li, Cheng Zhou,
-   Daniele Ceccarelli, Dan Voyer, Thomas Graf, Alex Huang Feng, Yuanyuan
-   Yang for review and comments.
+   The authors of this document would also like to thank Adrian Farrel,
+   Benoit Claise, Swamynathan B, Hesham ElBakoury, Laurent Ciavaglia,
+   Parisa Foroughi, Reza Rokui, Luis M.  Contreras, Diego Lopez, Oscar
+   Gonzalez de Dios, ZhenQiang Li, Justin D.  Kintzele, Dan Voyer,
+   Thomas Graf, Alex Huang Feng, Arashmid Akhavain, Hesham Moussa,
+   Yuanyuan Yang for review and comments.
 
 Contributors
 
