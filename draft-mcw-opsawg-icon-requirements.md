@@ -760,7 +760,22 @@ to the record ICON keeps of it.
 
 ### Policy Precedence and Concurrency Control {#ctl-concurrency}
 
-   CTL-12: Change Attribution and Concurrency Control
+   CTL-12: Cross-Domain Policy Conflict Resolution {#domain-policy}
+      : The framework must implement deterministic cross-domain policy conflict
+      resolution. When an action spans multiple policy domains (e.g., routing,
+      security, QoS, multi-vendor domains) and generates conflicts, the
+      framework MUST resolve them using configurable priority models (e.g.,
+      security policies take precedence over routing policies). Actions MUST
+      be halted until conflicts are resolved or overridden by a human supervisor.
+
+   CTL-13: Deterministic Authority Precedence {#authority-precedence}
+      : The framework must enforce a deterministic hierarchy across four control
+      sources: Human Operators (highest precedence), Supervisor Agents,
+      Orchestrators, and Autonomous Agents. When conflicting instructions are
+      received, higher-precedence sources MUST preempt lower-precedence ones,
+      and lower-precedence sources MUST receive preemption notifications.
+
+   CTL-14: Change Attribution and Concurrency Control
     :  The framework MUST support change attribution tracking and concurrency
        control mechanisms to detect and resolve conflicting concurrent operations
        across multiple agents, automation loops, or human operators acting on
@@ -770,22 +785,7 @@ to the record ICON keeps of it.
        — and MUST queue, serialize, or reject conflicting requests with clear
        conflict notifications while respecting domain policies ({{domain-policy}}) and
        authority precedence ({{authority-precedence}}).
-
-   CTL-13: Cross-Domain Policy Conflict Resolution {#domain-policy}
-      : The framework must implement deterministic cross-domain policy conflict
-      resolution. When an action spans multiple policy domains (e.g., routing,
-      security, QoS, multi-vendor domains) and generates conflicts, the
-      framework MUST resolve them using configurable priority models (e.g.,
-      security policies take precedence over routing policies). Actions MUST
-      be halted until conflicts are resolved or overridden by a human supervisor.
-
-   CTL-14: Deterministic Authority Precedence {#authority-precedence}
-      : The framework must enforce a deterministic hierarchy across four control
-      sources: Human Operators (highest precedence), Supervisor Agents,
-      Orchestrators, and Autonomous Agents. When conflicting instructions are
-      received, higher-precedence sources MUST preempt lower-precedence ones,
-      and lower-precedence sources MUST receive preemption notifications.
-
+   
    CTL-15: Intent Validation and Alignment
       : The framework must ensure agents validate high-level network intents
       received from operators or upstream agents before execution. Agents MUST
