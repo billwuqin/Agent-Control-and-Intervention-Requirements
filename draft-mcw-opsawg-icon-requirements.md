@@ -980,4 +980,5 @@ This document has no IANA actions.
 The authors of this document would also like to thank Adrian Farrel, Benoit Claise, Swamynathan B,
 Hesham ElBakoury, Laurent Ciavaglia, Parisa Foroughi, Reza Rokui, Luis M. Contreras, Diego Lopez,
 Oscar Gonzalez de Dios, ZhenQiang Li, Justin D. Kintzele, Dan Voyer, Thomas Graf, Alex Huang Feng,
-Arashmid Akhavain, Hesham Moussa, Yuanyuan Yang for review and comments.
+Zhaojin, Changhua Pei, Anton Maurette,Arashmid Akhavain, Hesham Moussa, Giuseppe Fioccola, Yuanyuan
+Yang for review and comments.
