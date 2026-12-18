@@ -290,7 +290,7 @@ Agent supervisory plane is the Agent assurance capabilities which are used to ma
 regulate autonomous agents on behalf of human operators. It is logically decoupled from the
 agent enforcement plane.  It is possible to support multi-level agent supervisory. Every supervisor
 agent sits inside the enforcement plane of a higher supervisory plane, and that the chain must terminate
-at a human-operated plane with highest precedence ({{authority-precedence}}). Note that agent
+at a human-operated plane with highest precedence (CTL-13). Note that agent
 supervisory plane might include other technical and operational pillars such as agent lifecycle
 management, which are out of the scope of this draft.
 
@@ -760,7 +760,7 @@ to the record ICON keeps of it.
 
 ### Policy Precedence and Concurrency Control {#ctl-concurrency}
 
-   CTL-12: Cross-Domain Policy Conflict Resolution {#domain-policy}
+   CTL-12: Cross-Domain Policy Conflict Resolution
       : The framework must implement deterministic cross-domain policy conflict
       resolution. When an action spans multiple policy domains (e.g., routing,
       security, QoS, multi-vendor domains) and generates conflicts, the
@@ -768,7 +768,7 @@ to the record ICON keeps of it.
       security policies take precedence over routing policies). Actions MUST
       be halted until conflicts are resolved or overridden by a human supervisor.
 
-   CTL-13: Deterministic Authority Precedence {#authority-precedence}
+   CTL-13: Deterministic Authority Precedence
       : The framework must enforce a deterministic hierarchy across four control
       sources: Human Operators (highest precedence), Supervisor Agents,
       Orchestrators, and Autonomous Agents. When conflicting instructions are
@@ -783,8 +783,8 @@ to the record ICON keeps of it.
        resources—reusing existing managed-domain concurrency or transaction
        mechanisms where available, without prescribing a specific locking protocol
        — and MUST queue, serialize, or reject conflicting requests with clear
-       conflict notifications while respecting domain policies ({{domain-policy}}) and
-       authority precedence ({{authority-precedence}}).
+       conflict notifications while respecting domain policies (CTL-12) and
+       authority precedence (CTL-13).
    
    CTL-15: Intent Validation and Alignment
       : The framework must ensure agents validate high-level network intents
