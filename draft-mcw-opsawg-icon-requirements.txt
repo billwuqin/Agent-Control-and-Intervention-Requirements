@@ -1201,14 +1201,14 @@ Acknowledgments
 
 Contributors
 
+   Swamynathan Balasundaram
+   Nokia
+   Email: swamynathan.b@nokia.com
+
+
    Daniel Voyer
    Cisco
    Email: davoyer@cisco.com
-
-
-   Shailesh Prabhu
-   Nokia
-   Email: shailesh.prabhu@nokia.com
 
 
    Qiufang Ma
