@@ -979,13 +979,34 @@ implementation and deployed systems.
 
 This document has no IANA actions.
 
---- back
-
 # Acknowledgments
 {:numbered="false"}
 
 The authors of this document would also like to thank Adrian Farrel, Benoit Claise, Swamynathan B,
 Hesham ElBakoury, Laurent Ciavaglia, Parisa Foroughi, Reza Rokui, Luis M. Contreras, Diego Lopez,
-Oscar Gonzalez de Dios, ZhenQiang Li, Justin D. Kintzele, Dan Voyer, Thomas Graf, Alex Huang Feng,
-Zhaojin, Changhua Pei, Anton Maurette, Arashmid Akhavain, Hesham Moussa, Giuseppe Fioccola, Yuanyuan
-Yang for review and comments.
+Oscar Gonzalez de Dios, ZhenQiang Li, Justin D. Kintzele, Dan Voyer, Jing Zhao, Danyang Cheng,
+Thomas Graf, Alex Huang Feng, Zhaojin, Changhua Pei, Anton Maurette, Arashmid Akhavain, Hesham
+Moussa, Giuseppe Fioccola, Yuanyuan Yang for review and comments.
+
+--- back
+
+# Changes between Revisions
+
+  v04 - v05
+
+    * Add Quality Gate Evaluation Events requirement
+    * Add Externalized Agent Memory Modification Events Requirement
+    * Make Read/write access to Agent Memory suject to Agent Policy Enforcement
+    * Clarify how ICON authorization decisions from existing mechanisms and add Authorization Decision Record
+    * Add Input Context Provenance and Freshness References Requirement
+    * Add a requirement to prevent destructive sampling or truncation that discards decision evidence
+    * Add Authoritative Clock Synchronization & Event Ordering requirement
+    * Allow correlation of corrective actions with post-execution network-state and service-outcome verification
+    * Support coordination with existing network-management recovery, validation, and rollback mechanisms,allow compensating actions when direct reversal is unsafe
+    * Support Agent and Network Operation State Separation
+    * Add Federated Multi-Domain Supervision requirement without centralized supervisory platform
+    * Add Operational Outcome Metrics requirement and allow Integration with Existing Network Telemetry Infrastructure
+    * Separate operator accountability from agent attribution
+    * Add Measurable Verification Criteria requirement and Behavioral and Performance Drift Detection requirement
+    * Support Latency bounded Intervention
+    * Support multi-level agent supervisory
