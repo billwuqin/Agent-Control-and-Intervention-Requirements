@@ -5,7 +5,7 @@
 Network Working Group                                              Q. Wu
 Internet-Draft                                                    Huawei
 Intended status: Informational                             D. Ceccarelli
-Expires: 21 June 2027                                              Cisco
+Expires: 25 June 2027                                              Cisco
                                                          L. M. Contreras
                                                               Telefonica
                                                                  D. King
@@ -14,7 +14,7 @@ Expires: 21 June 2027                                              Cisco
                                                                   Huawei
                                                                  C. Zhou
                                                             China Mobile
-                                                        18 December 2026
+                                                        22 December 2026
 
 
    Architecture and Requirements for Autonomous Agent Observability,
@@ -60,7 +60,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 21 June 2027.
+   This Internet-Draft will expire on 25 June 2027.
 
 Copyright Notice
 
@@ -108,10 +108,11 @@ Table of Contents
        5.3.4.  Correction
    6.  Security Considerations
    7.  IANA Considerations
-   8.  References
-     8.1.  Normative References
-     8.2.  Informative References
    Acknowledgments
+   References
+     Normative References
+     Informative References
+   Appendix A.  Changes between Revisions
    Contributors
    Authors' Addresses
 
@@ -1115,9 +1116,19 @@ Table of Contents
 
    This document has no IANA actions.
 
-8.  References
+Acknowledgments
 
-8.1.  Normative References
+   The authors of this document would also like to thank Adrian Farrel,
+   Benoit Claise, Swamynathan B, Hesham ElBakoury, Laurent Ciavaglia,
+   Parisa Foroughi, Reza Rokui, Luis M.  Contreras, Diego Lopez, Oscar
+   Gonzalez de Dios, ZhenQiang Li, Justin D.  Kintzele, Dan Voyer, Jing
+   Zhao, Danyang Cheng, Thomas Graf, Alex Huang Feng, Zhaojin, Changhua
+   Pei, Anton Maurette, Arashmid Akhavain, Hesham Moussa, Giuseppe
+   Fioccola, Yuanyuan Yang for review and comments.
+
+References
+
+Normative References
 
    [I-D.wnd-opsawg-icon-ps]
               Wu, Q., Ceccarelli, D., Li, Z., Contreras, L. M., and D.
@@ -1137,7 +1148,7 @@ Table of Contents
               2119 Key Words", BCP 14, RFC 8174, DOI 10.17487/RFC8174,
               May 2017, <https://www.rfc-editor.org/rfc/rfc8174>.
 
-8.2.  Informative References
+Informative References
 
    [I-D.kuehlewind-audit-architecture]
               Kühlewind, M. and H. Birkholz, "An Architecture for
@@ -1189,15 +1200,26 @@ Table of Contents
               DOI 10.17487/RFC8341, March 2018,
               <https://www.rfc-editor.org/rfc/rfc8341>.
 
-Acknowledgments
+Appendix A.  Changes between Revisions
 
-   The authors of this document would also like to thank Adrian Farrel,
-   Benoit Claise, Swamynathan B, Hesham ElBakoury, Laurent Ciavaglia,
-   Parisa Foroughi, Reza Rokui, Luis M.  Contreras, Diego Lopez, Oscar
-   Gonzalez de Dios, ZhenQiang Li, Justin D.  Kintzele, Dan Voyer,
-   Thomas Graf, Alex Huang Feng, Zhaojin, Changhua Pei, Anton Maurette,
-   Arashmid Akhavain, Hesham Moussa, Giuseppe Fioccola, Yuanyuan Yang
-   for review and comments.
+   v04 - v05
+
+* Add Quality Gate Evaluation Events requirement
+* Add Externalized Agent Memory Modification Events Requirement
+* Make Read/write access to Agent Memory suject to Agent Policy Enforcement
+* Clarify how ICON authorization decisions from existing mechanisms and add Authorization Decision Record
+* Add Input Context Provenance and Freshness References Requirement
+* Add a requirement to prevent destructive sampling or truncation that discards decision evidence
+* Add Authoritative Clock Synchronization & Event Ordering requirement
+* Allow correlation of corrective actions with post-execution network-state and service-outcome verification
+* Support coordination with existing network-management recovery, validation, and rollback mechanisms,allow compensating actions when direct reversal is unsafe
+* Support Agent and Network Operation State Separation
+* Add Federated Multi-Domain Supervision requirement without centralized supervisory platform
+* Add Operational Outcome Metrics requirement and allow Integration with Existing Network Telemetry Infrastructure
+* Separate operator accountability from agent attribution
+* Add Measurable Verification Criteria requirement and Behavioral and Performance Drift Detection requirement
+* Support Latency bounded Intervention
+* Support multi-level agent supervisory
 
 Contributors
 
