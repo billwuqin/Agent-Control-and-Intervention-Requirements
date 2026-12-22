@@ -979,8 +979,6 @@ implementation and deployed systems.
 
 This document has no IANA actions.
 
---- back
-
 # Acknowledgments
 {:numbered="false"}
 
@@ -989,6 +987,8 @@ Hesham ElBakoury, Laurent Ciavaglia, Parisa Foroughi, Reza Rokui, Luis M. Contre
 Oscar Gonzalez de Dios, ZhenQiang Li, Justin D. Kintzele, Dan Voyer, Thomas Graf, Alex Huang Feng,
 Zhaojin, Changhua Pei, Anton Maurette, Arashmid Akhavain, Hesham Moussa, Giuseppe Fioccola, Yuanyuan
 Yang for review and comments.
+
+--- back
 
 # Changes between Revisions
 
