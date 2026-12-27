@@ -5,7 +5,7 @@
 Network Working Group                                              Q. Wu
 Internet-Draft                                                    Huawei
 Intended status: Informational                             D. Ceccarelli
-Expires: 25 June 2027                                              Cisco
+Expires: 30 June 2027                                              Cisco
                                                          L. M. Contreras
                                                               Telefonica
                                                                  D. King
@@ -14,7 +14,7 @@ Expires: 25 June 2027                                              Cisco
                                                                   Huawei
                                                                  C. Zhou
                                                             China Mobile
-                                                        22 December 2026
+                                                        27 December 2026
 
 
    Architecture and Requirements for Autonomous Agent Observability,
@@ -60,7 +60,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 25 June 2027.
+   This Internet-Draft will expire on 30 June 2027.
 
 Copyright Notice
 
@@ -166,13 +166,13 @@ Table of Contents
       Agents
 
    When AIOPS Assistant exchanges the user intent with an untrusted
-   Autonomous Agent or an Autonomous Agent (e.g., Network management
-   Agent) with lowest trust score, the Agent Observability process and
-   Evaluation process will be intitialized to collect and evaluate Agent
-   behavior information.  In case of high risk operation or agent
-   deviating from what Agents are expected to do, the decision will be
-   escalated to the human.  Human operation will use Intervention signal
-   or control signal to provide guardrail protection for Agent behavior.
+   Autonomous Agent or an Autonomous Agent with lowest trust score, the
+   Agent Observability process and Evaluation process will be
+   intitialized to collect and evaluate Agent behavior information.  In
+   case of high risk operation or agent deviating from what Agents are
+   expected to do, the decision will be escalated to the human.  Human
+   operation will use Intervention signal or control signal to provide
+   guardrail protection for Agent behavior.
 
                                           +---------------+
                  +------------------+     | Human Operator|
@@ -191,7 +191,7 @@ Table of Contents
                           |    |  |        +-----^--------+
                           |    |  |              |Report
                  +--------V----V--V-+      +-----|-------+
-                 |Network Management|      |    Agent    |
+                 |   Autonomous     |      |    Agent    |
                  |     Agent        +------>Observability|
                  +------------------+      |   Process   |
                                            +-------------+
