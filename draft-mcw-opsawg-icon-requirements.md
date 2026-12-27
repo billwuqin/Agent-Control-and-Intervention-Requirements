@@ -122,7 +122,7 @@ intended to be solution-neutral.
 ## Observability, Control and Intervention Workflow of Autonomous Agents
 
 When AIOPS Assistant exchanges the user intent with an untrusted Autonomous Agent
-or an Autonomous Agent (e.g., Network management Agent) with lowest trust score, the Agent Observability process and
+or an Autonomous Agent with lowest trust score, the Agent Observability process and
 Evaluation process will be intitialized to collect and evaluate Agent behavior information.
 In case of high risk operation or agent deviating from what Agents are expected to do, the
 decision will be escalated to the human. Human operation will use Intervention signal or
@@ -146,7 +146,7 @@ control signal to provide guardrail protection for Agent behavior.
            |    |  |        +-----^--------+
            |    |  |              |Report
   +--------V----V--V-+      +-----|-------+
-  |Network Management|      |    Agent    |
+  |   Autonomous     |      |    Agent    |
   |     Agent        +------>Observability|
   +------------------+      |   Process   |
                             +-------------+
