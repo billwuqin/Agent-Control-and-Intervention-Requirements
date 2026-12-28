@@ -1074,3 +1074,4 @@ Moussa, Giuseppe Fioccola, Yuanyuan Yang for review and comments.
     * Add Measurable Verification Criteria requirement and Behavioral and Performance Drift Detection requirement
     * Support Latency bounded Intervention
     * Support multi-level agent supervisory
+    * Address IAB received comments on Security,Privacy and Generalization vs Network Specific.
