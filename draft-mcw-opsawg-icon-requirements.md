@@ -74,12 +74,11 @@ and Intervention for Autonomous Agents. The Autonomous Agents can be any Agents 
 Agents or Security Agents.
 
 It identifies gaps in existing mechanisms and specifies required interaction capabilities
-between Agent supervision systems and Autonomous Agents (such as Network Management Agents) across multi-vendor
-environments, specifically observability, control, and runtime intervention. The
-requirements aim to guarantee comprehensive, lifecycle control over Autonomous Agents and enable
-observation, constraint, intervention, and correction to ensure network operational
-resilience and continuity.
-
+between Agent Supervisory Systems and Autonomous Agents across multi-vendor environments,
+covering observability, control, and runtime intervention. While network and security operations
+serve as primary motivating use cases and illustrative deployment targets, the resulting architecture
+and requirements are designed to be domain-agnostic so operators can maintain lifecycle oversight and
+operational resilience across diverse infrastructure environments.
 
 --- middle
 
@@ -110,6 +109,11 @@ This document builds upon those identified gaps to specify a set of essential re
 supervisors need when deploying agents in real networks for agent observability, control, and
 intervention. Furthermore, it also defines an architecture for ICON — Intervention, Control, and
 Observability for Autonomous Agents.
+
+Although network management and AI data center operations serve as the primary motivating use cases
+and illustrative examples throughout this document, the architectural roles and functional requirements
+specified herein are intended to be application-neutral and applicable to autonomous agents operating
+across broader infrastructure and service domains.
 
 This document specifies the architecture and communication requirements between the agent and
 the supervision system. It does not standardize the internal LLM architecture, planning
@@ -985,7 +989,8 @@ any of the following mechanisms:
 # Security Considerations
 
 This document defines a set of functional requirements for observability, control,
-and intervention of Autonomous Agents in the context of network management.
+and intervention of Autonomous Agents, primarily motivated by network and infrastructure
+management scenarios.
 
 The requirements themselves do not introduce additional security vulnerabilities.
 Rather, this document requires some security safeguards such as access control,
