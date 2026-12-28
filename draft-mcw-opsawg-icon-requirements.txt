@@ -5,7 +5,7 @@
 Network Working Group                                              Q. Wu
 Internet-Draft                                                    Huawei
 Intended status: Informational                             D. Ceccarelli
-Expires: 30 June 2027                                              Cisco
+Expires: 1 July 2027                                               Cisco
                                                          L. M. Contreras
                                                               Telefonica
                                                                  D. King
@@ -14,7 +14,7 @@ Expires: 30 June 2027                                              Cisco
                                                                   Huawei
                                                                  C. Zhou
                                                             China Mobile
-                                                        27 December 2026
+                                                        28 December 2026
 
 
    Architecture and Requirements for Autonomous Agent Observability,
@@ -60,7 +60,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 30 June 2027.
+   This Internet-Draft will expire on 1 July 2027.
 
 Copyright Notice
 
@@ -306,6 +306,14 @@ Table of Contents
    retain authoritative network context and local execution control,
    while exposing standardized ICON interfaces for federated, cross-
    domain supervision.
+
+   Across administrative or trust boundaries, a Supervisory System MUST
+   NOT reach inside an external organization's private execution
+   environment to directly terminate or inspect a third-party agent's
+   internal runtime.  Instead, cross-boundary supervision and
+   enforcement take place strictly at domain-owned gateways and
+   enforcement planes, which govern what external or unmanaged agents
+   can observe, invoke, or modify within local resources.
 
 4.1.  Human Oversight
 
@@ -949,6 +957,11 @@ Table of Contents
    while adhering to deterministic degraded-mode behaviors (CTL-16) if
    cross-domain supervisory connectivity is interrupted.
 
+  Cross-domain supervisory interactions MUST be mediated through local enforcement
+  boundaries; an external supervisory plane may request or enforce constraints on
+  actions targeting local domain resources, but MUST NOT assume direct control over
+  an external domain's internal agent runtime.
+
 5.3.  Intervention Requirements
 
    The intervention requirements are organized into the following
@@ -974,6 +987,14 @@ Table of Contents
             further action), as well as a hard stop that terminates
             execution with or without instant configuration rollback
             when an agent is actively causing network instability.
+
+         For externally hosted or cross-domain agents outside the local
+         administrative trust boundary, execution interruption applies
+         at the local enforcement plane—for example, by revoking
+         delegated credentials, terminating active sessions, and
+         blocking subsequent tool or API invocations targeting local
+         infrastructure rather than directly terminating the remote
+         agent process.
 
       *  Emergency Intervention  Emergency intervention operations
             (e.g., pausing, terminating) must be executed independently
