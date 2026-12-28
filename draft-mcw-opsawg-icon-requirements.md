@@ -265,6 +265,10 @@ guarantees - such as tool-call mediation, credential revocation, and boundary ev
 enforced out-of-band at independent enforcement planes and mediating gateways rather than relying
 solely on self-reporting or voluntary compliance by the supervised agent.
 
+Note that ICON observability is strictly limited to autonomous agent actions, authorization decisions,
+and infrastructure state changes. It is not intended to monitor, profile, or track the personal behavior
+of human end-users or operators interacting with agent systems.
+
 ## Human Oversight
 
 Human oversight represents the top-level authority of the agent management. It provides the
@@ -493,13 +497,16 @@ The observability requirements are organized into the following categories:
      of execution trajectories.
      This ensures the integrity and completeness of observability data.
 
-  OBS-8: Privacy Protection
-  :  The framework must apply dynamic redaction to sensitive data,
-     including prompt text, network topology information, Personally
-     Identifiable Information (PII), and credentials before telemetry
-     data is persisted or exported. The redaction process must be
-     context-aware and applied only when disclosing views. It must not
-     impede the diagnostic value of the telemetry for authorized operators.
+  OBS-8: Privacy Protection and Anti-Surveillance Safeguards
+  :  The framework MUST enforce data minimization and purpose limitation so observability
+     cannot be used for pervasive monitoring or behavioral profiling of human users
+     ({{?RFC7258}}). Telemetry capture MUST exclude unrelated user conversations and strip
+     or pseudonymize human end-user identifiers unless explicitly required for authorized
+     operational accountability (OBS-9). Additionally, the framework MUST apply dynamic,
+     context-aware redaction to sensitive payloads - including raw prompts, credentials,
+     network topology secrets, and Personally Identifiable Information (PII) - before
+     persistence or export, while preserving sufficient operational context for authorized
+     fault diagnosis.
 
   OBS-9: Accountability
   :  The framework must support immutable audit logging of agent
@@ -1024,11 +1031,13 @@ threats across three primary dimensions:
   deterministic authority precedence, alongside cryptographic integrity, confidentiality,
   and replay protection for all control and intervention signaling.
 
-- Telemetry Exposure and Privacy Risks: Observability streams capturing execution trajectories,
-  tool parameters, and infrastructure context may expose sensitive credentials, network topology
-  details, or Personally Identifiable Information (PII). Implementations MUST enforce dynamic
-  context-aware redaction, data minimization, and strict access controls on telemetry pipelines
-  to prevent unauthorized surveillance or information leakage in accordance with {{?RFC7258}}.
+- Pervasive Monitoring and User Privacy Risks: Because agents act on behalf of human operators
+  or end-users, unfiltered trajectory logs could be misused to surveil human users or infer
+  sensitive personal behavior ({{?RFC7258}}). To mitigate this risk, ICON restricts telemetry
+  scope to agent-to-infrastructure interactions, mandates collection-time data minimization and
+  pseudonymization of human identities, requires dynamic context-aware redaction, and enforces
+  strict role-based access controls and bounded retention on all observability databases and
+  storage systems.
 
 # IANA Considerations
 
