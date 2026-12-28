@@ -876,7 +876,6 @@ INT-1: Execution Interruption
     by revoking delegated credentials, terminating active sessions, and blocking subsequent
     tool or API invocations targeting local infrastructure rather than directly terminating
     the remote agent process.
-  
   * Emergency Intervention
   : Emergency intervention operations (e.g., pausing, terminating) must be executed
     independently of the agent's internal LLM reasoning state or responsiveness or
