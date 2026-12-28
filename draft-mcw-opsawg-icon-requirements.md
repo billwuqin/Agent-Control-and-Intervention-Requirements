@@ -248,6 +248,12 @@ agents may operate inside independently administered domain controllers that ret
 network context and local execution control, while exposing standardized ICON interfaces for
 federated, cross-domain supervision.
 
+Across administrative or trust boundaries, a Supervisory System MUST NOT reach inside an external
+organization's private execution environment to directly terminate or inspect a third-party agent's
+internal runtime. Instead, cross-boundary supervision and enforcement take place strictly at
+domain-owned gateways and enforcement planes, which govern what external or unmanaged agents can
+observe, invoke, or modify within local resources.
+
 ## Human Oversight
 
 Human oversight represents the top-level authority of the agent management. It provides the
@@ -836,6 +842,11 @@ to the record ICON keeps of it.
       degraded-mode behaviors (CTL-16) if cross-domain supervisory connectivity is
       interrupted.
 
+      Cross-domain supervisory interactions MUST be mediated through local enforcement
+      boundaries; an external supervisory plane may request or enforce constraints on
+      actions targeting local domain resources, but MUST NOT assume direct control over
+      an external domain's internal agent runtime.
+
 ## Intervention Requirements
 
 The intervention requirements are organized into the following categories:
@@ -859,6 +870,12 @@ INT-1: Execution Interruption
     state (e.g., giving human operators time to analyze before  deciding on further action),
     as well as a hard stop that terminates execution with or without instant configuration
     rollback when an agent is actively causing network instability.
+
+    For externally hosted or cross-domain agents outside the local administrative trust
+    boundary, execution interruption applies at the local enforcement plane—for example,
+    by revoking delegated credentials, terminating active sessions, and blocking subsequent
+    tool or API invocations targeting local infrastructure rather than directly terminating
+    the remote agent process.
   * Emergency Intervention
   : Emergency intervention operations (e.g., pausing, terminating) must be executed
     independently of the agent's internal LLM reasoning state or responsiveness or
