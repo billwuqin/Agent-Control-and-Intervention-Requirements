@@ -258,6 +258,13 @@ internal runtime. Instead, cross-boundary supervision and enforcement take place
 domain-owned gateways and enforcement planes, which govern what external or unmanaged agents can
 observe, invoke, or modify within local resources.
 
+ICON does not assume that supervised agents are always cooperative or well-behaved. Deployments MUST
+account for misbehaving, compromised, or rogue agents that attempt to suppress telemetry, tamper with
+local logs, or ignore in-band guardrail signals. Accordingly, critical enforcement and observability
+guarantees - such as tool-call mediation, credential revocation, and boundary event capture - MUST be
+enforced out-of-band at independent enforcement planes and mediating gateways rather than relying
+solely on self-reporting or voluntary compliance by the supervised agent.
+
 ## Human Oversight
 
 Human oversight represents the top-level authority of the agent management. It provides the
@@ -880,6 +887,7 @@ INT-1: Execution Interruption
     by revoking delegated credentials, terminating active sessions, and blocking subsequent
     tool or API invocations targeting local infrastructure rather than directly terminating
     the remote agent process.
+
   * Emergency Intervention
   : Emergency intervention operations (e.g., pausing, terminating) must be executed
     independently of the agent's internal LLM reasoning state or responsiveness or
@@ -887,6 +895,7 @@ INT-1: Execution Interruption
     emergency pause or kill-switch signals with bound intervention latency in cases
     where an agent encounters a major failure (e.g., infinite reasoning loops, deadlocks)
     or becomes totally unresponsive without affecting the other agent's runtime execution.
+
   * Verification and reporting
   : The framework must support explicit acknowledgement and effect reporting for
     intervention commands (e.g., termination, pause, stop), distinguishing between
@@ -918,6 +927,7 @@ INT-2: Rollback and Recovery
      for localized errors. For example, When an agent is onboarding a network
      device, the supervisor rolls back only a failed post-configuration script
      execution step while keeping the successfully downloaded boot image.
+
   * Agent Task Level
   : Reverts an entire task execution, performing a comprehensive rollback of all
   network operations introduced since the initiation of the task. This is used as
@@ -925,6 +935,7 @@ INT-2: Rollback and Recovery
   failed. For example, when an agent fails to provision a network service, the
   supervisor triggers a full task rollback to wipe out the entire provisioning
   attempts across all affected nodes.
+
   * Agent Context Level
   : Reverts all network operations across multiple related tasks bound by the
   same context. This acts as an ultimate rollback mechanism to reset the entire
@@ -988,14 +999,36 @@ any of the following mechanisms:
 
 # Security Considerations
 
-This document defines a set of functional requirements for observability, control,
-and intervention of Autonomous Agents, primarily motivated by network and infrastructure
-management scenarios.
+This document defines architectural roles and functional requirements for observability,
+control, and runtime intervention of Autonomous Agents, primarily motivated by network
+and infrastructure management scenarios. Because ICON interfaces govern both high-privilege
+operational actions and runtime kill-switch mechanisms, deployments face distinct security
+threats across three primary dimensions:
 
-The requirements themselves do not introduce additional security vulnerabilities.
-Rather, this document requires some security safeguards such as access control,
-identity authentication, and integrity guarantees that should be enforced by the
-implementation and deployed systems.
+- Non-Cooperative, Compromised, or Rogue Agents: An autonomous agent may become compromised
+  (e.g., via prompt injection or supply-chain tampering) and actively attempt to disable its
+  own telemetry, falsify reasoning provenance, or bypass runtime guardrails. Under a
+  non-cooperative threat model, internal agent self-reporting (such as CoT reasoning logs
+  under OBS-1) cannot be treated as authoritative. Instead, security guarantees rely on
+  agent-independent enforcement and capture at mediating gateways and Function Modules & Tools
+  boundaries (Section 4.3), tamper-evident logging, independent clock/synchronization
+  observation (OBS-11), and out-of-band capability revocation or session termination (INT-1)
+  that execute without requiring the agent's cooperation.
+
+- Supervisory Control and Intervention Channel Abuse: An interface capable of dynamically
+  altering operational guardrails, redirecting workflows, or terminating active agents is
+  an attractive target for attackers. Unauthorized access to the supervisory channel could
+  allow an adversary to execute a Denial-of-Service (DoS) attack by halting legitimate
+  remediation agents during an incident, or to weaken guardrails and hijack agent execution.
+  Implementations MUST enforce mutual authentication, strict role-based authorization, and
+  deterministic authority precedence, alongside cryptographic integrity, confidentiality,
+  and replay protection for all control and intervention signaling.
+
+- Telemetry Exposure and Privacy Risks: Observability streams capturing execution trajectories,
+  tool parameters, and infrastructure context may expose sensitive credentials, network topology
+  details, or Personally Identifiable Information (PII). Implementations MUST enforce dynamic
+  context-aware redaction, data minimization, and strict access controls on telemetry pipelines
+  to prevent unauthorized surveillance or information leakage in accordance with {{?RFC7258}}.
 
 # IANA Considerations
 
