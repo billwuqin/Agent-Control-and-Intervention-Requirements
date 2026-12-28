@@ -1513,6 +1513,9 @@ local logs, or ignore in-band guardrail signals. Accordingly, critical enforceme
 guarantees - such as tool-call mediation, credential revocation, and boundary event capture - <span class="bcp14">MUST</span> be
 enforced out-of-band at independent enforcement planes and mediating gateways rather than relying
 solely on self-reporting or voluntary compliance by the supervised agent.<a href="#section-4-5" class="pilcrow">¶</a></p>
+<p id="section-4-6">Note that ICON observability is strictly limited to autonomous agent actions, authorization decisions,
+and infrastructure state changes. It is not intended to monitor, profile, or track the personal behavior
+of human end-users or operators interacting with agent systems.<a href="#section-4-6" class="pilcrow">¶</a></p>
 <div id="human-oversight">
 <section id="section-4.1">
         <h3 id="name-human-oversight">
@@ -1835,14 +1838,17 @@ of execution trajectories.
 This ensures the integrity and completeness of observability data.<a href="#section-5.1.2-1.4.1" class="pilcrow">¶</a></p>
 </dd>
             <dd class="break"></dd>
-<dt id="section-5.1.2-1.5">OBS-8: Privacy Protection</dt>
+<dt id="section-5.1.2-1.5">OBS-8: Privacy Protection and Anti-Surveillance Safeguards</dt>
             <dd style="margin-left: 1.5em" id="section-5.1.2-1.6">
-              <p id="section-5.1.2-1.6.1">The framework must apply dynamic redaction to sensitive data,
-including prompt text, network topology information, Personally
-Identifiable Information (PII), and credentials before telemetry
-data is persisted or exported. The redaction process must be
-context-aware and applied only when disclosing views. It must not
-impede the diagnostic value of the telemetry for authorized operators.<a href="#section-5.1.2-1.6.1" class="pilcrow">¶</a></p>
+              <p id="section-5.1.2-1.6.1">The framework <span class="bcp14">MUST</span> enforce data minimization and purpose limitation so observability
+cannot be used for pervasive monitoring or behavioral profiling of human users
+(<span>[<a href="#RFC7258" class="cite xref">RFC7258</a>]</span>). Telemetry capture <span class="bcp14">MUST</span> exclude unrelated user conversations and strip
+or pseudonymize human end-user identifiers unless explicitly required for authorized
+operational accountability (OBS-9). Additionally, the framework <span class="bcp14">MUST</span> apply dynamic,
+context-aware redaction to sensitive payloads - including raw prompts, credentials,
+network topology secrets, and Personally Identifiable Information (PII) - before
+persistence or export, while preserving sufficient operational context for authorized
+fault diagnosis.<a href="#section-5.1.2-1.6.1" class="pilcrow">¶</a></p>
 </dd>
             <dd class="break"></dd>
 <dt id="section-5.1.2-1.7">OBS-9: Accountability</dt>
@@ -2557,11 +2563,13 @@ deterministic authority precedence, alongside cryptographic integrity, confident
 and replay protection for all control and intervention signaling.<a href="#section-6-2.2.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-6-2.3">
-          <p id="section-6-2.3.1">Telemetry Exposure and Privacy Risks: Observability streams capturing execution trajectories,
-tool parameters, and infrastructure context may expose sensitive credentials, network topology
-details, or Personally Identifiable Information (PII). Implementations <span class="bcp14">MUST</span> enforce dynamic
-context-aware redaction, data minimization, and strict access controls on telemetry pipelines
-to prevent unauthorized surveillance or information leakage in accordance with <span>[<a href="#RFC7258" class="cite xref">RFC7258</a>]</span>.<a href="#section-6-2.3.1" class="pilcrow">¶</a></p>
+          <p id="section-6-2.3.1">Pervasive Monitoring and User Privacy Risks: Because agents act on behalf of human operators
+or end-users, unfiltered trajectory logs could be misused to surveil human users or infer
+sensitive personal behavior (<span>[<a href="#RFC7258" class="cite xref">RFC7258</a>]</span>). To mitigate this risk, ICON restricts telemetry
+scope to agent-to-infrastructure interactions, mandates collection-time data minimization and
+pseudonymization of human identities, requires dynamic context-aware redaction, and enforces
+strict role-based access controls and bounded retention on all observability databases and
+storage systems.<a href="#section-6-2.3.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
 </section>
