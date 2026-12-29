@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-24T04:59:20.811393+00:00",
+  "timestamp": "2026-12-29T06:01:05.717347+00:00",
   "repo": "billwuqin/Agent-Control-and-Intervention-Requirements",
   "labels": [
     {
@@ -148,15 +148,15 @@
       "id": "I_kwDOScGbnM8AAAABNM20Uw",
       "title": "Agent Management Plane",
       "url": "https://github.com/billwuqin/Agent-Control-and-Intervention-Requirements/issues/20",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "QiufangMa",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
       "body": "1. Seek a better term, the current is confusing. AAIF is currently working on a taxonomy document, maybe check that as well.\n2.  Check if the doc has clarified the deployment location of agent management plane",
       "createdAt": "2026-08-18T10:39:52Z",
-      "updatedAt": "2026-12-07T01:21:09Z",
-      "closedAt": null,
+      "updatedAt": "2026-12-28T00:25:07Z",
+      "closedAt": "2026-12-28T00:25:07Z",
       "comments": []
     },
     {
@@ -557,6 +557,70 @@
       "createdAt": "2026-12-11T02:11:44Z",
       "updatedAt": "2026-12-17T12:38:03Z",
       "closedAt": "2026-12-17T12:38:03Z",
+      "comments": []
+    },
+    {
+      "number": 80,
+      "id": "I_kwDOScGbnM8AAAABtEkpbA",
+      "title": "IAB comment on General or Network Specific",
+      "url": "https://github.com/billwuqin/Agent-Control-and-Intervention-Requirements/issues/80",
+      "state": "CLOSED",
+      "author": "billwuqin",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "2. General or network-specific. The BoF request and charter are written for AI agents in general, but the problem statement and requirements drafts largely make the case for network management agents. Getting this right consistently is important.",
+      "createdAt": "2026-12-27T23:51:33Z",
+      "updatedAt": "2026-12-28T00:24:46Z",
+      "closedAt": "2026-12-28T00:24:46Z",
+      "comments": []
+    },
+    {
+      "number": 81,
+      "id": "I_kwDOScGbnM8AAAABtElOBg",
+      "title": "IAB comment on Trust Boundary",
+      "url": "https://github.com/billwuqin/Agent-Control-and-Intervention-Requirements/issues/81",
+      "state": "CLOSED",
+      "author": "billwuqin",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "1. Trust boundary. The BoF request refers to supervision \"across vendor and management boundaries\", and the charter to \"trust and management boundaries\" and \"unmanaged or external agents\". What does crossing a management boundary mean in ICON? An operator constraining an external agent at its own gateway is very different from an outside supervisor intervening in an agent run by someone else. Is the latter in scope? If so, what is the authorization and trust model? If not, please say so explicitly.",
+      "createdAt": "2026-12-27T23:52:15Z",
+      "updatedAt": "2026-12-28T00:14:01Z",
+      "closedAt": "2026-12-28T00:14:01Z",
+      "comments": []
+    },
+    {
+      "number": 84,
+      "id": "I_kwDOScGbnM8AAAABtFuBJA",
+      "title": "IAB Comment on Rogue agents",
+      "url": "https://github.com/billwuqin/Agent-Control-and-Intervention-Requirements/issues/84",
+      "state": "CLOSED",
+      "author": "billwuqin",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "3. Rogue agents. Recent news reports mention agents disabling their own\nmonitoring. Does ICON assume well-behaved agents, or should it still work\nwhen an agent actively tries to evade its guardrails? The charter's text on\ncapturing records independently of the agent is a good start, but the\nthreat model should be explicit, including which guarantees hold when an\nagent does not cooperate. The Security Considerations in the drafts also\nneed work: a channel that can stop or redirect agents is itself an\nattractive target.",
+      "createdAt": "2026-12-28T01:14:43Z",
+      "updatedAt": "2026-12-28T01:29:00Z",
+      "closedAt": "2026-12-28T01:29:00Z",
+      "comments": []
+    },
+    {
+      "number": 86,
+      "id": "I_kwDOScGbnM8AAAABtF8gZg",
+      "title": "IAB Comment on Privacy and surveillance",
+      "url": "https://github.com/billwuqin/Agent-Control-and-Intervention-Requirements/issues/86",
+      "state": "CLOSED",
+      "author": "billwuqin",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "6. Privacy and surveillance. Please be explicit about how ICON avoids\nbecoming a tool for pervasive monitoring or surveillance of the people\nusing these agents.",
+      "createdAt": "2026-12-28T01:31:14Z",
+      "updatedAt": "2026-12-28T01:52:17Z",
+      "closedAt": "2026-12-28T01:52:17Z",
       "comments": []
     }
   ],
@@ -2471,6 +2535,193 @@
       "mergedBy": "billwuqin",
       "mergeCommit": {
         "oid": "b896d998e873f3b5f0b4a30485b0c5d3314f069b"
+      },
+      "comments": [],
+      "reviews": []
+    },
+    {
+      "number": 79,
+      "id": "PR_kwDOScGbnM8AAAABate6Fw",
+      "title": "Remove network management agent based on Dhruv's comments",
+      "url": "https://github.com/billwuqin/Agent-Control-and-Intervention-Requirements/pull/79",
+      "state": "MERGED",
+      "author": "billwuqin",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "",
+      "createdAt": "2026-12-27T23:48:40Z",
+      "updatedAt": "2026-12-27T23:53:50Z",
+      "baseRepository": "billwuqin/Agent-Control-and-Intervention-Requirements",
+      "baseRefName": "main",
+      "baseRefOid": "b896d998e873f3b5f0b4a30485b0c5d3314f069b",
+      "headRepository": "billwuqin/Agent-Control-and-Intervention-Requirements",
+      "headRefName": "billwuqin-patch-29",
+      "headRefOid": "a40d37156550d0ca9da7de994b030cf0cdd26b81",
+      "closedAt": "2026-12-27T23:53:50Z",
+      "mergedAt": "2026-12-27T23:53:50Z",
+      "mergedBy": "billwuqin",
+      "mergeCommit": {
+        "oid": "1d47f2fc8156e5a9b0307b232032b16f86b7815b"
+      },
+      "comments": [],
+      "reviews": []
+    },
+    {
+      "number": 82,
+      "id": "PR_kwDOScGbnM8AAAABatvZOw",
+      "title": "Trust Boundary",
+      "url": "https://github.com/billwuqin/Agent-Control-and-Intervention-Requirements/pull/82",
+      "state": "MERGED",
+      "author": "billwuqin",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "",
+      "createdAt": "2026-12-28T00:12:19Z",
+      "updatedAt": "2026-12-28T00:14:00Z",
+      "baseRepository": "billwuqin/Agent-Control-and-Intervention-Requirements",
+      "baseRefName": "main",
+      "baseRefOid": "1d47f2fc8156e5a9b0307b232032b16f86b7815b",
+      "headRepository": "billwuqin/Agent-Control-and-Intervention-Requirements",
+      "headRefName": "billwuqin-patch-30",
+      "headRefOid": "35fc06344f776c97088daf311c69e8c7cd6c7d77",
+      "closedAt": "2026-12-28T00:14:00Z",
+      "mergedAt": "2026-12-28T00:14:00Z",
+      "mergedBy": "billwuqin",
+      "mergeCommit": {
+        "oid": "b84d607dce2bf18bac359fda17f1d379beb8b34b"
+      },
+      "comments": [],
+      "reviews": [
+        {
+          "id": "PRR_kwDOScGbnM8AAAABhOWiDg",
+          "commit": {
+            "abbreviatedOid": "8d3491d"
+          },
+          "author": "github-actions",
+          "authorAssociation": "CONTRIBUTOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-12-28T00:12:55Z",
+          "updatedAt": "2026-12-28T00:12:55Z",
+          "comments": [
+            {
+              "originalPosition": 43,
+              "body": "````suggestion\n\n````",
+              "createdAt": "2026-12-28T00:12:55Z",
+              "updatedAt": "2026-12-28T00:12:55Z"
+            },
+            {
+              "originalPosition": 35,
+              "body": "````suggestion\n\n````",
+              "createdAt": "2026-12-28T00:12:55Z",
+              "updatedAt": "2026-12-28T00:12:55Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOScGbnM8AAAABhOWtgg",
+          "commit": {
+            "abbreviatedOid": "1496d1b"
+          },
+          "author": "github-actions",
+          "authorAssociation": "CONTRIBUTOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-12-28T00:13:33Z",
+          "updatedAt": "2026-12-28T00:13:33Z",
+          "comments": [
+            {
+              "originalPosition": 35,
+              "body": "````suggestion\n\n````",
+              "createdAt": "2026-12-28T00:13:33Z",
+              "updatedAt": "2026-12-28T00:13:33Z"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 83,
+      "id": "PR_kwDOScGbnM8AAAABat3asg",
+      "title": "General vs Network Specific Clarification",
+      "url": "https://github.com/billwuqin/Agent-Control-and-Intervention-Requirements/pull/83",
+      "state": "MERGED",
+      "author": "billwuqin",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "",
+      "createdAt": "2026-12-28T00:22:57Z",
+      "updatedAt": "2026-12-28T00:24:45Z",
+      "baseRepository": "billwuqin/Agent-Control-and-Intervention-Requirements",
+      "baseRefName": "main",
+      "baseRefOid": "b84d607dce2bf18bac359fda17f1d379beb8b34b",
+      "headRepository": "billwuqin/Agent-Control-and-Intervention-Requirements",
+      "headRefName": "billwuqin-patch-31",
+      "headRefOid": "41d59e191d3f348ba8f395b4e15033fbbd5e8631",
+      "closedAt": "2026-12-28T00:24:45Z",
+      "mergedAt": "2026-12-28T00:24:45Z",
+      "mergedBy": "billwuqin",
+      "mergeCommit": {
+        "oid": "e203f617f80777e944c49ccc50f240404863370c"
+      },
+      "comments": [],
+      "reviews": []
+    },
+    {
+      "number": 85,
+      "id": "PR_kwDOScGbnM8AAAABaumiJQ",
+      "title": "Address IAB comment on Rogue Agents",
+      "url": "https://github.com/billwuqin/Agent-Control-and-Intervention-Requirements/pull/85",
+      "state": "MERGED",
+      "author": "billwuqin",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "",
+      "createdAt": "2026-12-28T01:27:38Z",
+      "updatedAt": "2026-12-28T01:28:59Z",
+      "baseRepository": "billwuqin/Agent-Control-and-Intervention-Requirements",
+      "baseRefName": "main",
+      "baseRefOid": "e203f617f80777e944c49ccc50f240404863370c",
+      "headRepository": "billwuqin/Agent-Control-and-Intervention-Requirements",
+      "headRefName": "billwuqin-patch-32",
+      "headRefOid": "8f1845a0ed210daa336a34cc5308b91e1209c9b2",
+      "closedAt": "2026-12-28T01:28:59Z",
+      "mergedAt": "2026-12-28T01:28:59Z",
+      "mergedBy": "billwuqin",
+      "mergeCommit": {
+        "oid": "f550c213fac5ac16b4be61f271dbd4879ca618c6"
+      },
+      "comments": [],
+      "reviews": []
+    },
+    {
+      "number": 87,
+      "id": "PR_kwDOScGbnM8AAAABau3WGA",
+      "title": "Address Privacy and surveillance comment from IAB",
+      "url": "https://github.com/billwuqin/Agent-Control-and-Intervention-Requirements/pull/87",
+      "state": "MERGED",
+      "author": "billwuqin",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "",
+      "createdAt": "2026-12-28T01:51:27Z",
+      "updatedAt": "2026-12-28T01:52:16Z",
+      "baseRepository": "billwuqin/Agent-Control-and-Intervention-Requirements",
+      "baseRefName": "main",
+      "baseRefOid": "f550c213fac5ac16b4be61f271dbd4879ca618c6",
+      "headRepository": "billwuqin/Agent-Control-and-Intervention-Requirements",
+      "headRefName": "billwuqin-patch-33",
+      "headRefOid": "c3163dfb112c544c2e1d7aab9eaee019dc2eb9db",
+      "closedAt": "2026-12-28T01:52:16Z",
+      "mergedAt": "2026-12-28T01:52:16Z",
+      "mergedBy": "billwuqin",
+      "mergeCommit": {
+        "oid": "ce88622b690faaed485449b529d1d9b1e4c90146"
       },
       "comments": [],
       "reviews": []
